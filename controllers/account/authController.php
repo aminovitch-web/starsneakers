@@ -1,4 +1,9 @@
 <?php
+
+require_once __DIR__ . '/../../models/account/userModel.php';
+require_once __DIR__ . '/../../models/account/roleModel.php';
+require_once __DIR__ . '/../../services/mail.php';
+
 // Traite l'inscription d'un nouvel utilisateur.
 function handleRegister(PDO $db, string $appUrl): void
 {

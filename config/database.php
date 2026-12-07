@@ -1,8 +1,16 @@
 
 <?php
 
-// Chargement des variables d'environnement
-$env = parse_ini_file(__DIR__ . '/../.env', false, INI_SCANNER_RAW);
+// Chargement des variables d'environnement : utilise d'abord le .env du projet,
+// puis celui situé à la racine du dépôt (configuration locale XAMPP).
+$envPath = __DIR__ . '/../.env';
+if (!is_readable($envPath)) {
+    $envPath = __DIR__ . '/../../.env';
+}
+
+$env = is_readable($envPath)
+    ? parse_ini_file($envPath, false, INI_SCANNER_RAW)
+    : false;
 
 if ($env === false) {
     throw new RuntimeException('Impossible de lire le fichier .env.');
@@ -12,7 +20,7 @@ if ($env === false) {
 $host = $env['DB_HOST'];
 $port = $env['DB_PORT'];
 $dbName = $env['DB_NAME'];
-$username = $env['DB_USER'];
+$username = trim($env['DB_USER']);
 $password = $env['DB_PASSWORD'];
 
 // Adresse de connexion à la base de données

@@ -1,6 +1,10 @@
 <?php
 session_start(); // Démarre la session pour garder les demandes pendant la navigation.
 
+
+require_once __DIR__ . '/../config/database.php';// Charge la configuration de la base de données.
+require_once __DIR__ . '/../services/certificatePdf.php'; // Charge le générateur PDF des certificats.
+
 if (!isset($_SESSION['expertises'])) { // Vérifie si cette session contient déjà des demandes.
     $_SESSION['expertises'] = []; // Crée une liste vide lors de la première visite.
 }
@@ -22,14 +26,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { // Traite les actions uniquement ap
         $description = trim($_POST['description'] ?? ''); // Lit et nettoie les détails facultatifs.
 
         if ($marque !== '' && $modele !== '' && $pointure !== '') { // Les trois champs principaux sont obligatoires.
-            $id = count($_SESSION['expertises']) + 1; // Fabrique un numéro simple pour cette demande.
+            $requete = $db->prepare(
+                'INSERT INTO expertise (brand, model, size, description, status)
+                 VALUES (:brand, :model, :size, :description, :status)'
+            ); // Prépare une insertion sécurisée dans la table expertise.
+            $requete->execute([
+                'brand' => $marque,
+                'model' => $modele,
+                'size' => $pointure,
+                'description' => $description,
+                'status' => 'pending',
+            ]); // Enregistre les valeurs du formulaire dans la base.
+
+            $id = (int) $db->lastInsertId(); // Récupère l'identifiant généré par MySQL.
             $_SESSION['expertises'][$id] = [ // Enregistre la demande dans la session du navigateur.
                 'id' => $id, // Garde le numéro de la demande.
                 'marque' => $marque, // Garde la marque de la paire.
                 'modele' => $modele, // Garde le modèle de la paire.
                 'pointure' => $pointure, // Garde la pointure de la paire.
                 'description' => $description, // Garde les informations fournies par le client.
-                'statut' => 'Demande reçue', // Définit le premier statut du parcours.
+                'statut' => 'Demande reçue', // Affiche le statut initial correspondant à pending en base.
                 'observations' => '', // Prépare les observations que l'expert écrira plus tard.
                 'resultat' => '', // Prépare la conclusion qui sera enregistrée après examen.
                 'date_resultat' => '', // Prépare la date de la conclusion.
@@ -57,6 +73,47 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { // Traite les actions uniquement ap
 
             if ($resultat === 'Authentique') { // Un certificat est créé uniquement pour une paire authentique.
                 $_SESSION['expertises'][$id]['numero_certificat'] = 'SS-' . date('Y') . '-' . str_pad((string) $id, 4, '0', STR_PAD_LEFT); // Crée un numéro lisible et unique dans cette session.
+                $numeroCertificat = $_SESSION['expertises'][$id]['numero_certificat'];
+
+                $verifierCertificat = $db->prepare(
+                    'SELECT id, pdf_path FROM certificates WHERE certificate_number = :certificate_number LIMIT 1'
+                ); // Évite de créer plusieurs lignes pour le même certificat.
+                $verifierCertificat->execute(['certificate_number' => $numeroCertificat]);
+                $certificatEnBase = $verifierCertificat->fetch();
+
+                $nomPdf = $numeroCertificat . '.pdf';
+                $cheminFichierPdf = __DIR__ . '/../public/certificates/' . $nomPdf;
+                $cheminPdfEnBase = '../public/certificates/' . $nomPdf;
+
+                if ($certificatEnBase === false || $certificatEnBase['pdf_path'] === '' || !is_file($cheminFichierPdf)) {
+                    createCertificatePdf($cheminFichierPdf, [
+                        'Numero : ' . $numeroCertificat,
+                        'Marque : ' . $_SESSION['expertises'][$id]['marque'],
+                        'Modele : ' . $_SESSION['expertises'][$id]['modele'],
+                        'Pointure : ' . $_SESSION['expertises'][$id]['pointure'],
+                        'Conclusion : Authentique',
+                        'Date : ' . $_SESSION['expertises'][$id]['date_resultat'],
+                    ]);
+
+                    if ($certificatEnBase === false) {
+                        $insererCertificat = $db->prepare(
+                            'INSERT INTO certificates (pdf_path, certificate_number)
+                             VALUES (:pdf_path, :certificate_number)'
+                        ); // accepted et date utilisent leurs valeurs par défaut dans la table.
+                        $insererCertificat->execute([
+                            'pdf_path' => $cheminPdfEnBase,
+                            'certificate_number' => $numeroCertificat,
+                        ]);
+                    } else {
+                        $mettreAJourCertificat = $db->prepare(
+                            'UPDATE certificates SET pdf_path = :pdf_path WHERE id = :id'
+                        );
+                        $mettreAJourCertificat->execute([
+                            'pdf_path' => $cheminPdfEnBase,
+                            'id' => $certificatEnBase['id'],
+                        ]);
+                    }
+                }
             } else { // Ce bloc s'exécute si la paire n'est pas authentique.
                 $_SESSION['expertises'][$id]['numero_certificat'] = ''; // Retire un ancien certificat si la conclusion a changé.
             } // Termine la création conditionnelle du certificat.

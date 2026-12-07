@@ -4,7 +4,13 @@
 function sendEmail(string $email, string $subject, string $message): bool
 {
     // Chargement de la configuration Brevo
-    $env = parse_ini_file(__DIR__ . '/../.env', false, INI_SCANNER_RAW);
+    $envPath = __DIR__ . '/../.env';
+    if (!is_readable($envPath)) {
+        $envPath = __DIR__ . '/../../.env';
+    }
+    $env = is_readable($envPath)
+        ? parse_ini_file($envPath, false, INI_SCANNER_RAW)
+        : false;
 
     if ($env === false) {
         throw new RuntimeException('Impossible de lire le fichier .env.');

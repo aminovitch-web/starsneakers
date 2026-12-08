@@ -37,6 +37,85 @@ function handleRegister(PDO $db, string $appUrl): void
         // Détermination de l'état de la page.
         $isPending = ($_GET['pending'] ?? '') === '1';
 
+        // Vérification du contexte de l'inscription en attente.
+        if ($isPending) {
+
+            $pendingUserId =
+                $_SESSION['pendingRegistrationUserId'] ?? null;
+
+            $pendingEmail =
+                $_SESSION['registrationEmail'] ?? '';
+
+            // Vérification de l'existence du contexte dans la session.
+            $isValidPending = false;
+
+            if (
+                is_int($pendingUserId) &&
+                $pendingUserId > 0 &&
+                is_string($pendingEmail) &&
+                $pendingEmail !== ''
+            ) {
+
+                try {
+
+                    // Vérification de l'état actuel du compte.
+                    $user = getUserByEmail($db, $pendingEmail);
+
+                    $role = getRoleByName($db, 'client');
+
+                    $isValidPending =
+                        $user !== false &&
+                        $role !== false &&
+                        (int) $user['id'] === $pendingUserId &&
+                        (int) $user['role_id'] === (int) $role['id'] &&
+                        $user['email_verification_date'] === null &&
+                        (
+                            $user['token_expiration'] === null ||
+                            $user['token_expiration'] > gmdate(
+                                'Y-m-d H:i:s',
+                                time() - 86400
+                            )
+                        );
+
+                } catch (PDOException $exception) {
+
+                    error_log(
+                        'Erreur SQL pendant la verification de l inscription.'
+                    );
+
+                    http_response_code(500);
+
+                    $isPending = false;
+
+                    $errorMessage =
+                        'Une erreur est survenue. Veuillez réessayer.';
+
+                    require __DIR__
+                        . '/../../views/account/auth/register.php';
+
+                    return;
+                }
+            }
+
+            // Refus de l'accès si l'inscription n'est plus récupérable.
+            if (!$isValidPending) {
+
+                // Suppression du contexte de confirmation obsolète.
+                unset(
+                    $_SESSION['pendingRegistrationUserId'],
+                    $_SESSION['registrationEmail'],
+                    $_SESSION['registrationMessage']
+                );
+
+                $_SESSION['authMessage'] =
+                    'Connectez-vous pour reprendre votre inscription ou créez un nouveau compte si elle a expiré.';
+
+                header('Location: ?page=login', true, 303);
+
+                exit;
+            }
+        }
+
         // Récupération du message temporaire.
         $registrationMessage =
             $_SESSION['registrationMessage'] ?? '';
@@ -90,6 +169,7 @@ function handleRegister(PDO $db, string $appUrl): void
     $lastName = is_string($lastName) ? trim($lastName) : '';
     $email = is_string($email) ? trim($email) : '';
     $password = is_string($password) ? $password : '';
+
     $confirmPassword = is_string($confirmPassword)
         ? $confirmPassword
         : '';
@@ -149,21 +229,7 @@ function handleRegister(PDO $db, string $appUrl): void
 
     try {
 
-        // Vérification de l'existence du compte.
-        $user = getUserByEmail($db, $email);
-
-        if ($user !== false) {
-
-            $errorMessage =
-                'Impossible de créer le compte avec les informations fournies.';
-
-            require __DIR__
-                . '/../../views/account/auth/register.php';
-
-            return;
-        }
-
-        // Récupération du rôle client.
+        // Récupération du rôle client avant toute suppression.
         $role = getRoleByName($db, 'client');
 
         if ($role === false) {
@@ -180,6 +246,61 @@ function handleRegister(PDO $db, string $appUrl): void
         }
 
         $roleId = (int) $role['id'];
+
+        // Démarrage de la transaction pour sécuriser
+        // la suppression et la création du compte.
+        $db->beginTransaction();
+
+        // Suppression de l'ancienne inscription si son
+        // délai de conservation est dépassé.
+        deleteExpiredUnverifiedUserByEmail($db, $email);
+
+        // Vérification de l'existence du compte
+        // après le nettoyage ciblé.
+        $user = getUserByEmail($db, $email);
+
+        if ($user !== false) {
+
+            $db->rollBack();
+
+            // Autorisation de reprendre une inscription
+            // uniquement avec les identifiants corrects.
+            if (
+                (int) $user['role_id'] === $roleId &&
+                $user['email_verification_date'] === null &&
+                password_verify($password, $user['password'])
+            ) {
+
+                // Conservation du contexte de confirmation.
+                $_SESSION['pendingRegistrationUserId'] =
+                    (int) $user['id'];
+
+                $_SESSION['registrationEmail'] =
+                    $user['email'];
+
+                $_SESSION['registrationMessage'] =
+                    'Veuillez confirmer votre adresse e-mail. Vous pouvez demander un nouveau lien.';
+
+                // Redirection vers l'inscription en attente.
+                header(
+                    'Location: ?page=register&pending=1',
+                    true,
+                    303
+                );
+
+                exit;
+            }
+
+            // Ne révèle pas l'état du compte
+            // sans identifiants corrects.
+            $errorMessage =
+                'Impossible de créer le compte avec les informations fournies.';
+
+            require __DIR__
+                . '/../../views/account/auth/register.php';
+
+            return;
+        }
 
         // Hachage du mot de passe.
         $hashedPassword = password_hash(
@@ -211,6 +332,9 @@ function handleRegister(PDO $db, string $appUrl): void
 
         if (!$isCreated) {
 
+            // Annulation de la transaction.
+            $db->rollBack();
+
             $errorMessage =
                 'Impossible de créer le compte.';
 
@@ -220,10 +344,30 @@ function handleRegister(PDO $db, string $appUrl): void
             return;
         }
 
-    } catch (PDOException $exception) {
+        // Récupération de l'identifiant du compte créé.
+        $createdUser = getUserByEmail($db, $email);
+
+        if ($createdUser === false) {
+            throw new RuntimeException(
+                'Compte créé introuvable.'
+            );
+        }
+
+        // Validation de la transaction avant l'envoi de l'e-mail.
+        $db->commit();
+
+    } catch (Throwable $exception) {
+
+        // Annulation de la transaction en cas d'erreur.
+        if ($db->inTransaction()) {
+            $db->rollBack();
+        }
 
         // Gestion des doublons et des erreurs SQL.
-        if ((int) ($exception->errorInfo[1] ?? 0) === 1062) {
+        if (
+            $exception instanceof PDOException &&
+            (int) ($exception->errorInfo[1] ?? 0) === 1062
+        ) {
 
             $errorMessage =
                 'Impossible de créer le compte avec les informations fournies.';
@@ -231,7 +375,7 @@ function handleRegister(PDO $db, string $appUrl): void
         } else {
 
             error_log(
-                'Erreur SQL pendant l’inscription.'
+                'Erreur pendant l’inscription.'
             );
 
             http_response_code(500);
@@ -280,7 +424,10 @@ function handleRegister(PDO $db, string $appUrl): void
         $isSent = false;
     }
 
-    // Conservation de l'adresse e-mail dans la session.
+    // Conservation du contexte de confirmation dans la session.
+    $_SESSION['pendingRegistrationUserId'] =
+        (int) $createdUser['id'];
+
     $_SESSION['registrationEmail'] = $email;
 
     // Préparation du message après inscription.
@@ -304,7 +451,6 @@ function handleRegister(PDO $db, string $appUrl): void
 
     exit;
 }
-
 
 
 // Traite la connexion d'un utilisateur.
@@ -407,7 +553,8 @@ function handleLogin(PDO $db): void
 
         http_response_code(500);
 
-        $errorMessage = 'Connexion momentanément indisponible.';
+        $errorMessage =
+            'Connexion momentanément indisponible.';
 
         require __DIR__
             . '/../../views/account/auth/login.php';
@@ -431,7 +578,76 @@ function handleLogin(PDO $db): void
     // Vérification de la confirmation de l'adresse e-mail.
     if ($user['email_verification_date'] === null) {
 
-        $errorMessage = 'Veuillez confirmer votre adresse e-mail.';
+        try {
+
+            // Récupération du rôle client.
+            $role = getRoleByName($db, 'client');
+
+        } catch (PDOException $exception) {
+
+            error_log(
+                'Erreur SQL pendant la vérification du rôle.'
+            );
+
+            http_response_code(500);
+
+            $errorMessage =
+                'Connexion momentanément indisponible.';
+
+            require __DIR__
+                . '/../../views/account/auth/login.php';
+
+            return;
+        }
+
+        // Gestion des inscriptions clients non confirmées.
+        if (
+            $role !== false &&
+            (int) $user['role_id'] === (int) $role['id']
+        ) {
+
+            // Vérification du délai de conservation.
+            if (
+                $user['token_expiration'] !== null &&
+                $user['token_expiration'] <= gmdate(
+                    'Y-m-d H:i:s',
+                    time() - 86400
+                )
+            ) {
+                $errorMessage =
+                    'Votre inscription a expiré. Veuillez créer un nouveau compte.';
+
+                require __DIR__
+                    . '/../../views/account/auth/login.php';
+
+                return;
+            }
+
+            // Conservation du contexte de confirmation
+            // sans ouvrir de session authentifiée.
+            $_SESSION['pendingRegistrationUserId'] =
+                (int) $user['id'];
+
+            $_SESSION['registrationEmail'] =
+                $user['email'];
+
+            $_SESSION['registrationMessage'] =
+                'Veuillez confirmer votre adresse e-mail. Vous pouvez demander un nouveau lien.';
+
+            // Redirection vers l'étape de confirmation.
+            header(
+                'Location: ?page=register&pending=1',
+                true,
+                303
+            );
+
+            exit;
+        }
+
+        // Conservation du comportement existant
+        // pour les autres rôles.
+        $errorMessage =
+            'Veuillez confirmer votre adresse e-mail.';
 
         require __DIR__
             . '/../../views/account/auth/login.php';
@@ -444,7 +660,8 @@ function handleLogin(PDO $db): void
 
         http_response_code(500);
 
-        $errorMessage = 'Impossible de démarrer votre session.';
+        $errorMessage =
+            'Impossible de démarrer votre session.';
 
         require __DIR__
             . '/../../views/account/auth/login.php';
@@ -457,6 +674,13 @@ function handleLogin(PDO $db): void
     $_SESSION['first_name'] = $user['first_name'];
     $_SESSION['role_id'] = (int) $user['role_id'];
 
+    // Suppression du contexte de confirmation devenu inutile.
+    unset(
+        $_SESSION['pendingRegistrationUserId'],
+        $_SESSION['registrationEmail'],
+        $_SESSION['registrationMessage']
+    );
+
     // Renouvellement du jeton CSRF.
     $_SESSION['csrfToken'] = bin2hex(random_bytes(32));
 
@@ -465,7 +689,6 @@ function handleLogin(PDO $db): void
 
     exit;
 }
-
 
 
 // Traite la confirmation de l'adresse e-mail.
@@ -495,8 +718,11 @@ function handleEmailVerification(PDO $db): void
 
     // Récupération du jeton de confirmation.
     if ($method === 'GET') {
+
         $token = $_GET['token'] ?? '';
+
     } else {
+
         $token = $_POST['token'] ?? '';
 
         // Vérification du jeton CSRF.
@@ -507,10 +733,12 @@ function handleEmailVerification(PDO $db): void
             !hash_equals($csrfToken, $submittedToken)
         ) {
             http_response_code(403);
+
             $errorMessage = 'Requête invalide.';
 
             require __DIR__
                 . '/../../views/account/auth/verify_email.php';
+
             return;
         }
     }
@@ -524,6 +752,7 @@ function handleEmailVerification(PDO $db): void
 
         require __DIR__
             . '/../../views/account/auth/verify_email.php';
+
         return;
     }
 
@@ -531,6 +760,7 @@ function handleEmailVerification(PDO $db): void
     $hashedToken = hash('sha256', $token);
 
     try {
+
         // Recherche de l'utilisateur.
         $user = getUserByToken($db, $hashedToken);
 
@@ -539,12 +769,16 @@ function handleEmailVerification(PDO $db): void
             $user === false ||
             $user['email_verification_date'] !== null
         ) {
-            $errorMessage = 'Lien invalide ou déjà utilisé.';
+            $errorMessage =
+                'Lien invalide ou déjà utilisé. Connectez-vous ou recommencez votre inscription si nécessaire.';
+
         } elseif (
             $user['token_expiration'] === null ||
             $user['token_expiration'] <= gmdate('Y-m-d H:i:s')
         ) {
-            $errorMessage = 'Le lien de confirmation a expiré.';
+            $errorMessage =
+                'Le lien de confirmation a expiré. Connectez-vous pour demander un nouveau lien ou recommencez votre inscription si nécessaire.';
+
         } elseif ($method === 'POST') {
 
             // Confirmation de l'adresse e-mail.
@@ -555,19 +789,38 @@ function handleEmailVerification(PDO $db): void
             );
 
             if ($isVerified) {
+
+                // Suppression du contexte de confirmation
+                // s'il correspond au compte confirmé.
+                if (
+                    ($_SESSION['pendingRegistrationUserId'] ?? null)
+                    === (int) $user['id']
+                ) {
+                    unset(
+                        $_SESSION['pendingRegistrationUserId'],
+                        $_SESSION['registrationEmail'],
+                        $_SESSION['registrationMessage']
+                    );
+                }
+
                 $_SESSION['authMessage'] =
                     'Votre adresse e-mail a été confirmée.';
 
                 header('Location: ?page=login', true, 303);
+
                 exit;
             }
 
-            $errorMessage = 'Impossible de confirmer ce lien.';
+            $errorMessage =
+                'Impossible de confirmer ce lien.';
         }
+
     } catch (PDOException $exception) {
+
         error_log('Erreur SQL pendant la confirmation.');
 
         http_response_code(500);
+
         $errorMessage = 'Une erreur est survenue.';
     }
 
@@ -577,15 +830,15 @@ function handleEmailVerification(PDO $db): void
 }
 
 
-
-
 // Traite le renvoi du lien de confirmation.
 function handleResendVerification(PDO $db, string $appUrl): void
 {
     // Vérification de la méthode HTTP.
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+
         header('Allow: POST');
         http_response_code(405);
+
         return;
     }
 
@@ -602,13 +855,13 @@ function handleResendVerification(PDO $db, string $appUrl): void
         return;
     }
 
-    // Récupération de l'adresse e-mail.
+    // Récupération de l'adresse e-mail transmise.
     $email = $_POST['email'] ?? '';
     $email = is_string($email) ? trim($email) : '';
 
     // Message générique pour protéger les comptes.
     $_SESSION['registrationMessage'] =
-        'Si un compte non confirmé correspond à cette adresse, un nouveau lien pourra vous être envoyé.';
+        'Si votre inscription est toujours en cours, un nouveau lien pourra vous être envoyé. Si elle a expiré, veuillez vous réinscrire.';
 
     // Validation de l'adresse e-mail.
     if (
@@ -624,8 +877,8 @@ function handleResendVerification(PDO $db, string $appUrl): void
         exit;
     }
 
-    // Conservation de l'adresse pour préremplir le formulaire.
-    $_SESSION['registrationEmail'] = $email;
+    // L'adresse de l'inscription conservée dans la session
+    // ne doit jamais être remplacée par une donnée du formulaire.
 
     // Vérification du délai entre deux demandes.
     $lastRequest = $_SESSION['lastVerificationRequest'] ?? 0;
@@ -649,23 +902,48 @@ function handleResendVerification(PDO $db, string $appUrl): void
         // Recherche de l'utilisateur.
         $user = getUserByEmail($db, $email);
 
+        // Initialisation de l'autorisation de renvoi.
+        $canResend = false;
+
         // Vérification de l'existence et de l'état du compte.
         if (
             $user !== false &&
             $user['email_verification_date'] === null
         ) {
 
+            // Récupération du rôle client.
+            $role = getRoleByName($db, 'client');
+
+            if ($role !== false) {
+
+                $isClient =
+                    (int) $user['role_id'] === (int) $role['id'];
+
+                // Pour un client, vérification que la session
+                // correspond bien à l'inscription en cours.
+                $canResend = !$isClient ||
+                    ($_SESSION['pendingRegistrationUserId'] ?? null)
+                    === (int) $user['id'];
+            }
+        }
+
+        // Traitement du renvoi uniquement s'il est autorisé.
+        if ($canResend) {
+
             // Génération d'un nouveau jeton.
             $token = bin2hex(random_bytes(32));
             $hashedToken = hash('sha256', $token);
 
-            // Définition de la date d'expiration.
+            // Définition de la nouvelle date d'expiration.
             $tokenExpiration = gmdate(
                 'Y-m-d H:i:s',
                 time() + 86400
             );
 
-            // Mise à jour du jeton dans la base de données.
+            // Le modèle contrôle le délai de conservation
+            // et la limitation des renvois.
+            // Aucun e-mail n'est envoyé si le renouvellement
+            // est refusé.
             $isUpdated = updateVerificationToken(
                 $db,
                 (int) $user['id'],
@@ -731,15 +1009,15 @@ function handleResendVerification(PDO $db, string $appUrl): void
 }
 
 
-
-
 // Traite la déconnexion de l'utilisateur.
 function handleLogout(): void
 {
     // Vérification de la méthode HTTP.
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+
         header('Allow: POST');
         http_response_code(405);
+
         return;
     }
 
@@ -780,6 +1058,6 @@ function handleLogout(): void
 
     // Redirection vers la page d'accueil.
     header('Location: ?page=home', true, 303);
+
     exit;
 }
-

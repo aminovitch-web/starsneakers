@@ -1,4 +1,3 @@
-
 <?php if (!$isPending): ?>
 
     <h1>Inscription</h1>
@@ -100,11 +99,7 @@
 
     </form>
 
-    <p>
-        <a href="?page=register&pending=1">
-            Confirmer une inscription existante
-        </a>
-    </p>
+    <!-- Accès à la page de connexion. -->
 
     <p>
         Vous avez déjà un compte ?
@@ -123,7 +118,20 @@
         Le lien de confirmation est valable pendant 24 heures.
     </p>
 
+    <!-- Information sur la conservation de l'inscription. -->
+
+    <p>
+        Sans confirmation ni demande de renvoi,
+        votre inscription sera supprimée 48 heures
+        après l'envoi du dernier lien.
+    </p>
+
     <h2>Vous n'avez pas reçu votre e-mail ?</h2>
+
+    <p>
+        Pensez à vérifier vos courriers indésirables
+        avant de demander un nouveau lien.
+    </p>
 
     <!-- Formulaire de renvoi du lien. -->
 
@@ -137,11 +145,14 @@
 
         <label for="resend_email">Adresse e-mail</label>
 
+        <!-- L'adresse correspond à l'inscription en cours. -->
+
         <input
             type="email"
             id="resend_email"
             name="email"
             value="<?= htmlspecialchars($resendEmail, ENT_QUOTES, 'UTF-8') ?>"
+            readonly
             required
         >
 
@@ -150,6 +161,15 @@
         </button>
 
     </form>
+
+    <!-- Retour vers la connexion. -->
+
+    <p>
+        Vous avez déjà confirmé votre adresse e-mail ?
+        <a href="?page=login">Se connecter</a>
+    </p>
+
+    <!-- Retour vers une nouvelle inscription. -->
 
     <p>
         <a href="?page=register">

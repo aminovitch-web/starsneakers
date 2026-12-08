@@ -101,18 +101,31 @@ function verifyUserEmail(
     return $stmt->rowCount() === 1;
 }
 
-// Renouvelle le jeton de confirmation et sa date d'expiration.
+
+// Renouvelle le jeton de confirmation et son expiration.
 function updateVerificationToken(
     PDO $db,
     int $userId,
     string $hashedToken,
-    string $tokenExpiration
+    string $tokenExpiration,
+    bool $limitResend = false
 ): bool {
     $sql = "UPDATE users
             SET verification_token = :token,
                 token_expiration = :expiration
             WHERE id = :id
             AND email_verification_date IS NULL";
+
+    // Limitation des renouvellements à une fois par minute.
+    if ($limitResend) {
+        $sql .= " AND (
+            token_expiration IS NULL
+            OR token_expiration <= DATE_ADD(
+                UTC_TIMESTAMP(),
+                INTERVAL 86340 SECOND
+            )
+        )";
+    }
 
     $stmt = $db->prepare($sql);
 
@@ -124,3 +137,4 @@ function updateVerificationToken(
 
     return $stmt->rowCount() === 1;
 }
+

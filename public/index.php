@@ -16,9 +16,24 @@ switch ($page) {
         handleLogin($db);
         break;
 
-    case 'home':
-        echo '<h1>Star Sneakers</h1>';
+    case 'verifyEmail':
+        handleEmailVerification($db);
         break;
+    
+    case 'resendVerification':
+    handleResendVerification(
+        $db,
+        'http://127.0.0.1:8000'
+    );
+    break;
+
+    case 'home':
+    require __DIR__ . '/../views/home.php';
+    break;
+
+    case 'logout':
+    handleLogout();
+    break;
 
     default:
         http_response_code(404);

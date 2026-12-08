@@ -15,6 +15,7 @@
     <?php include __DIR__ . '/../views/layouts/carrousel-teams.php'; ?>
     <?php include __DIR__ . '/../views/layouts/carrousel-players.php'; ?>
     <?php include __DIR__ . '/../views/layouts/carrousel-sneakers.php'; ?>
+    <?php include __DIR__ . '/../views/layouts/footer.php'; ?>
     <script src="../public/js/carroussel.js"></script>
 </body>
 </html>

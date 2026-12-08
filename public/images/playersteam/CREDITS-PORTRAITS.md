@@ -1,0 +1,5 @@
+# Crédits des portraits remplacés
+
+- **Rodrigue Beaubois** — portrait NBA publié sur ESPN : https://www.espn.com/nba/player/_/id/3963/rodrigue-beaubois (image : https://a.espncdn.com/i/headshots/nba/players/full/3963.png). Les droits de réutilisation ne sont pas indiqués sur cette page.
+- **Ronny Turiaf** — portrait publié par Basketball Network : https://www.basketballnetwork.net/old-school/they-are-gonna-have-to-f-ing-kill-me-how-ronny-turiaf-overcame-open-heart-surgery-to-get-on-the-court-for-the-los-angeles-lakers (image : https://www.basketballnetwork.net/.image/w_1200%2Ch_675%2Cg_auto%2Cc_fill/MTkwNTM4NzEwNTc4NjM1OTAw/ronny-turiaf-lakers.jpg). Les droits de réutilisation ne sont pas indiqués sur cette page.
+- **Mickaël Piétrus** — « Pietrus 2.jpg », auteur dérivé Ytoyoda, source originale Greg Ma, licence CC BY 2.0 : https://commons.wikimedia.org/wiki/File:Pietrus_2.jpg. Attribution et lien vers la licence : https://creativecommons.org/licenses/by/2.0/.

@@ -45,10 +45,8 @@ $equipes = glob($dossierImages . '/*', GLOB_ONLYDIR);
 </head>
 <!-- Contient le contenu visible dans la fenêtre du navigateur. -->
 <body>
-<nav>
-    <a href="players.php">Joueurs</a>
-    <a href="teams.php">Équipes</a>
-</nav>
+<?php require_once __DIR__ . '/../views/layouts/navbar.php'; ?>
+  
 
 <!-- Affiche le titre principal de la page. -->
     <h1>Liste des joueurs</h1>

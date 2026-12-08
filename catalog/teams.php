@@ -53,6 +53,10 @@ $equipes = glob($dossierImages . '/*', GLOB_ONLYDIR);
 </head>
 <!-- Contient les éléments visibles de la page. -->
 <body>
+
+<?php require_once __DIR__ . '/../views/layouts/navbar.php'; ?>
+
+
     <!-- Affiche le titre principal de la page. -->
     <h1>Liste des équipes</h1>
     <!-- Présente les logos des équipes trouvées dans playersteam. -->

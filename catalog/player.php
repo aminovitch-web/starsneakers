@@ -88,6 +88,10 @@ if ($joueur === null) {
 </head>
 <!-- Contient les informations visibles de la fiche. -->
 <body>
+
+<?php require_once __DIR__ . '/../views/layouts/navbar.php'; ?>
+
+
     <?php if ($joueur === null): ?>
         <!-- Indique que le joueur demandé n'a pas été trouvé. -->
         <h1>Joueur introuvable</h1>

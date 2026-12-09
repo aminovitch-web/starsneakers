@@ -7,8 +7,8 @@ require_once __DIR__ . '/../controllers/account/authController.php';
 require_once __DIR__ . '/../controllers/expertise/expertiseController.php';
 
 
-// Adresse de l'application.
-$appUrl = 'http://127.0.0.1:8000';
+// Adresse de l'application utilisée dans les liens envoyés par e-mail.
+$appUrl = trim($env['APP_URL'] ?? '') ?: 'http://127.0.0.1:8000';
 
 
 // Récupération de la page demandée.

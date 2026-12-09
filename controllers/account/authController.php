@@ -838,6 +838,8 @@ function handleResendVerification(PDO $db, string $appUrl): void
 
         header('Allow: POST');
         http_response_code(405);
+        $errorMessage = 'Utilisez le bouton de renvoi sur l’écran de confirmation de votre inscription.';
+        require __DIR__ . '/../../views/account/auth/resend_verification.php';
 
         return;
     }
@@ -852,6 +854,9 @@ function handleResendVerification(PDO $db, string $appUrl): void
         !hash_equals($csrfToken, $submittedToken)
     ) {
         http_response_code(403);
+        $errorMessage = 'La demande de renvoi est invalide. Rouvrez l’écran de confirmation puis réessayez.';
+        require __DIR__ . '/../../views/account/auth/resend_verification.php';
+
         return;
     }
 

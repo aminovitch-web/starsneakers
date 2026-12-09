@@ -923,8 +923,9 @@ function testResendVerification(
                 preg_match(
                     '/^Allow:[ \t]*POST[ \t]*\r?$/mi',
                     $response['headers']
-                ) === 1,
-                'Renvoi : ' . $method . ' refuse'
+                ) === 1 &&
+                str_contains($response['body'], 'Renvoyer le lien de confirmation'),
+                'Renvoi : ' . $method . ' refuse avec une page d’aide'
             );
         }
 
@@ -939,8 +940,9 @@ function testResendVerification(
         );
 
         checkTest(
-            $response['status'] === 403,
-            'Renvoi sans CSRF refuse'
+            $response['status'] === 403 &&
+            str_contains($response['body'], 'Renvoyer le lien de confirmation'),
+            'Renvoi sans CSRF refuse avec une page d’aide'
         );
 
         // Renvoi avec faux CSRF.
@@ -955,8 +957,9 @@ function testResendVerification(
         );
 
         checkTest(
-            $response['status'] === 403,
-            'Renvoi avec faux CSRF refuse'
+            $response['status'] === 403 &&
+            str_contains($response['body'], 'Renvoyer le lien de confirmation'),
+            'Renvoi avec faux CSRF refuse avec une page d’aide'
         );
 
         // Création d'une inscription récupérable.

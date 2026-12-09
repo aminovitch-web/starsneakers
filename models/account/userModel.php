@@ -1,11 +1,11 @@
-
 <?php
 
 // Recherche un utilisateur par son adresse e-mail.
 function getUserByEmail(PDO $db, string $email): array|false
 {
     $sql = "SELECT id, first_name, email, password,
-                   role_id, email_verification_date
+                   role_id, email_verification_date,
+                   token_expiration
             FROM users
             WHERE email = :email";
 
@@ -17,6 +17,7 @@ function getUserByEmail(PDO $db, string $email): array|false
 
     return $stmt->fetch();
 }
+
 
 // Enregistre un nouveau compte utilisateur.
 function createUser(
@@ -60,6 +61,7 @@ function createUser(
     ]);
 }
 
+
 // Recherche un utilisateur par l'empreinte de son jeton.
 function getUserByToken(PDO $db, string $hashedToken): array|false
 {
@@ -76,6 +78,7 @@ function getUserByToken(PDO $db, string $hashedToken): array|false
     return $stmt->fetch();
 }
 
+
 // Confirme l'adresse e-mail et supprime le jeton.
 function verifyUserEmail(
     PDO $db,
@@ -83,12 +86,12 @@ function verifyUserEmail(
     string $hashedToken
 ): bool {
     $sql = "UPDATE users
-            SET email_verification_date = NOW(),
+            SET email_verification_date = UTC_TIMESTAMP(),
                 verification_token = NULL,
                 token_expiration = NULL
             WHERE id = :id
             AND verification_token = :token
-            AND token_expiration > NOW()
+            AND token_expiration > UTC_TIMESTAMP()
             AND email_verification_date IS NULL";
 
     $stmt = $db->prepare($sql);
@@ -101,12 +104,14 @@ function verifyUserEmail(
     return $stmt->rowCount() === 1;
 }
 
-// Renouvelle le jeton de confirmation et sa date d'expiration.
+
+// Renouvelle le jeton de confirmation et son expiration.
 function updateVerificationToken(
     PDO $db,
     int $userId,
     string $hashedToken,
-    string $tokenExpiration
+    string $tokenExpiration,
+    bool $limitResend = false
 ): bool {
     $sql = "UPDATE users
             SET verification_token = :token,
@@ -114,12 +119,89 @@ function updateVerificationToken(
             WHERE id = :id
             AND email_verification_date IS NULL";
 
+    // Empêche le renouvellement des inscriptions clients
+    // dont le jeton a expiré depuis au moins 24 heures.
+    $sql .= " AND (
+        token_expiration IS NULL
+        OR token_expiration > DATE_SUB(
+            UTC_TIMESTAMP(),
+            INTERVAL 24 HOUR
+        )
+        OR role_id NOT IN (
+            SELECT id FROM roles
+            WHERE name = 'client'
+        )
+    )";
+
+    // Limitation des renouvellements à une fois par minute.
+    if ($limitResend) {
+        $sql .= " AND (
+            token_expiration IS NULL
+            OR token_expiration <= DATE_ADD(
+                UTC_TIMESTAMP(),
+                INTERVAL 86340 SECOND
+            )
+        )";
+    }
+
     $stmt = $db->prepare($sql);
 
     $stmt->execute([
         'token' => $hashedToken,
         'expiration' => $tokenExpiration,
         'id' => $userId
+    ]);
+
+    return $stmt->rowCount() === 1;
+}
+
+
+// Supprime les comptes clients non confirmés dont
+// le jeton a expiré depuis au moins 24 heures.
+// Retourne le nombre de comptes supprimés.
+function deleteExpiredUnverifiedUsers(PDO $db): int
+{
+    $sql = "DELETE FROM users
+            WHERE email_verification_date IS NULL
+            AND token_expiration <= DATE_SUB(
+                UTC_TIMESTAMP(),
+                INTERVAL 24 HOUR
+            )
+            AND role_id IN (
+                SELECT id FROM roles
+                WHERE name = 'client'
+            )";
+
+    $stmt = $db->prepare($sql);
+
+    $stmt->execute();
+
+    return $stmt->rowCount();
+}
+
+
+// Supprime une inscription client abandonnée à partir
+// de son adresse e-mail afin de permettre une réinscription.
+function deleteExpiredUnverifiedUserByEmail(
+    PDO $db,
+    string $email
+): bool {
+    $sql = "DELETE FROM users
+            WHERE email = :email
+            AND email_verification_date IS NULL
+            AND token_expiration <= DATE_SUB(
+                UTC_TIMESTAMP(),
+                INTERVAL 24 HOUR
+            )
+            AND role_id IN (
+                SELECT id FROM roles
+                WHERE name = 'client'
+            )";
+
+    $stmt = $db->prepare($sql);
+
+    $stmt->execute([
+        'email' => $email
     ]);
 
     return $stmt->rowCount() === 1;

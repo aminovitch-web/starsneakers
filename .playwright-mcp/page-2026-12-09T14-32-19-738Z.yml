@@ -1,0 +1,16 @@
+- generic [active] [ref=f4e1]:
+  - banner [ref=f4e2]:
+    - link "Accueil Star Sneakers" [ref=f4e3] [cursor=pointer]:
+      - /url: "?page=home"
+      - img "Star Sneakers" [ref=f4e4]
+  - navigation "Navigation principale" [ref=f4e5]:
+    - link "Accueil" [ref=f4e6] [cursor=pointer]:
+      - /url: "?page=home"
+    - link "Se connecter" [ref=f4e7] [cursor=pointer]:
+      - /url: "?page=login"
+    - link "S'inscrire" [ref=f4e8] [cursor=pointer]:
+      - /url: "?page=register"
+  - heading "Confirmation de votre adresse e-mail" [level=1] [ref=f4e9]
+  - paragraph [ref=f4e10]: Lien invalide ou déjà utilisé. Connectez-vous ou recommencez votre inscription si nécessaire.
+  - link "Retour à la connexion" [ref=f4e11] [cursor=pointer]:
+    - /url: "?page=login"

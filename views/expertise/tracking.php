@@ -1,0 +1,112 @@
+
+<?php
+$escape = static fn ($value): string => htmlspecialchars(
+    (string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'
+);
+
+// Libellés correspondant aux trois statuts SQL.
+$statusLabels = [
+    'pending' => 'En attente',
+    'in_progress' => 'En cours',
+    'completed' => 'Terminée'
+];
+
+// Indexe les certificats du client par identifiant d'expertise.
+$certificatesByExpertise = array_column($certificates, null, 'expertise_id');
+?>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Suivi des expertises - Star Sneakers</title>
+</head>
+<body>
+<?php require __DIR__ . '/../layouts/header.php'; ?>
+<main>
+    <h1><?= $role === 'expert' ? 'Gestion des expertises' : 'Mes expertises' ?></h1>
+
+    <?php if ($successMessage !== ''): ?>
+        <p role="status"><?= $escape($successMessage) ?></p>
+    <?php endif; ?>
+
+    <?php if ($role === 'client'): ?>
+        <p><a href="?page=expertiseRequest">Créer une demande</a></p>
+    <?php elseif ($role === 'expert'): ?>
+        <section>
+            <h2>Demandes disponibles</h2>
+            <?php if ($pendingExpertises === []): ?>
+                <p>Aucune demande disponible.</p>
+            <?php endif; ?>
+
+            <?php foreach ($pendingExpertises as $pending): ?>
+                <article>
+                    <h3>Demande n° <?= (int) $pending['id'] ?></h3>
+                    <p><?= $escape($pending['brand']) ?> <?= $escape($pending['model']) ?></p>
+                    <p>Pointure : <?= $escape($pending['size']) ?></p>
+                    <p>Description : <?= nl2br($escape($pending['description'])) ?></p>
+
+                    <form method="post" action="?page=expertiseAssignment">
+                        <input type="hidden" name="csrf_token" value="<?= $escape($csrfToken) ?>">
+                        <input type="hidden" name="id" value="<?= (int) $pending['id'] ?>">
+                        <button type="submit">Prendre en charge</button>
+                    </form>
+                </article>
+                <hr>
+            <?php endforeach; ?>
+        </section>
+    <?php endif; ?>
+
+    <section>
+        <h2><?= $role === 'expert' ? 'Demandes attribuées' : 'Mes demandes' ?></h2>
+        <?php if ($expertises === []): ?>
+            <p>Aucune expertise à afficher.</p>
+        <?php endif; ?>
+
+        <?php foreach ($expertises as $item): ?>
+            <?php $id = (int) $item['id']; ?>
+            <article>
+                <h3>Demande n° <?= $id ?></h3>
+                <p><?= $escape($item['brand']) ?> <?= $escape($item['model']) ?></p>
+                <p>Pointure : <?= $escape($item['size']) ?></p>
+                <p>Description : <?= nl2br($escape($item['description'])) ?></p>
+                <p>Statut : <?= $escape($statusLabels[$item['status']] ?? 'Inconnu') ?></p>
+
+                <?php if ($role === 'expert' && $item['status'] === 'in_progress'): ?>
+                    <form method="post" action="?page=expertiseCompletion">
+                        <input type="hidden" name="csrf_token" value="<?= $escape($csrfToken) ?>">
+                        <input type="hidden" name="id" value="<?= $id ?>">
+                        <fieldset>
+                            <legend>Résultat de l'expertise</legend>
+                            <label>
+                                <input type="radio" name="result" value="authentic" required>
+                                Authentique
+                            </label><br>
+                            <label>
+                                <input type="radio" name="result" value="not_authentic" disabled>
+                                Non authentique (indisponible actuellement)
+                            </label>
+                            <p>
+                                <label for="observations-<?= $id ?>">Observations (350 caractères maximum)</label><br>
+                                <textarea id="observations-<?= $id ?>" name="observations"
+                                          rows="4" maxlength="350" required></textarea>
+                            </p>
+                            <button type="submit">Finaliser et créer le certificat</button>
+                        </fieldset>
+                    </form>
+                <?php elseif ($item['status'] === 'completed'): ?>
+                    <?php if ($role === 'expert' || isset($certificatesByExpertise[$id])): ?>
+                        <p><a href="?page=expertiseCertificate&amp;id=<?= $id ?>">Consulter le certificat</a></p>
+                    <?php else: ?>
+                        <p>Aucun certificat disponible.</p>
+                    <?php endif; ?>
+                <?php endif; ?>
+            </article>
+            <hr>
+        <?php endforeach; ?>
+    </section>
+
+    <p><a href="?page=home">Retour à l'accueil</a></p>
+</main>
+</body>
+</html>

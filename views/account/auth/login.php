@@ -1,3 +1,4 @@
+<?php require __DIR__ . '/../../layouts/header.php'; ?>
 
 <h1>Connexion</h1>
 

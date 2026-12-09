@@ -1,4 +1,5 @@
 <?php
+session_start();
 $nomRecherche = isset($_GET['nom']) && is_string($_GET['nom']) ? $_GET['nom'] : '';
 $dossierImages = __DIR__ . '/../public/images/playersteam';
 $equipes = glob($dossierImages . '/*', GLOB_ONLYDIR) ?: [];
@@ -41,7 +42,6 @@ if ($joueur === null) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= $joueur ? htmlspecialchars($joueur['nom'], ENT_QUOTES, 'UTF-8') : 'Joueur introuvable' ?></title>
-    <link rel="stylesheet" href="../public/style/style.css">
     <style>
         .fiche-joueur img {
             display: block;
@@ -53,8 +53,10 @@ if ($joueur === null) {
     </style>
 </head>
 <body>
-    <?php require_once __DIR__ . '/../views/layouts/header.php'; ?>
-    <?php require_once __DIR__ . '/../views/layouts/navbar.php'; ?>
+    <?php
+    $sitePublicPath = '../public/';
+    require __DIR__ . '/../views/layouts/header.php';
+    ?>
 
     <?php if ($joueur === null): ?>
         <main>

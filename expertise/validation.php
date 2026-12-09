@@ -104,6 +104,10 @@ $expertises = $_SESSION['expertises']; // Récupère la liste des demandes gard�
     <title>Suivi et traitement des demandes</title> <!-- Définit le titre de l'onglet. -->
 </head> <!-- Termine les informations de la page. -->
 <body> <!-- Commence le contenu visible de la page. -->
+    <?php
+    $sitePublicPath = '../public/';
+    require __DIR__ . '/../views/layouts/header.php';
+    ?>
     <h1>Suivi et traitement des demandes</h1> <!-- Affiche le titre de la page. -->
 
     <?php if ($message !== ''): ?> <!-- Vérifie si un message doit être affiché. -->

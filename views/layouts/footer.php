@@ -1,3 +1,8 @@
-<footer>
-    <p>&copy; 2023 Starsneakers. Tous droits réservés.</p>
+<footer class="site-footer">
+
+    <p>
+        &copy; <?= date('Y') ?> Star Sneakers.
+        Tous droits réservés.
+    </p>
+
 </footer>

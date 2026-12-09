@@ -1,0 +1,330 @@
+- generic [active] [ref=f2e1]:
+  - banner [ref=f2e2]:
+    - link "Accueil Star Sneakers" [ref=f2e3] [cursor=pointer]:
+      - /url: ../public/?page=home
+      - img "Star Sneakers" [ref=f2e4]
+  - navigation "Navigation principale" [ref=f2e5]:
+    - link "Accueil" [ref=f2e6] [cursor=pointer]:
+      - /url: ../public/?page=home
+    - link "Se connecter" [ref=f2e7] [cursor=pointer]:
+      - /url: ../public/?page=login
+    - link "S'inscrire" [ref=f2e8] [cursor=pointer]:
+      - /url: ../public/?page=register
+  - heading "Catalogue Star Sneakers" [level=1] [ref=f2e9]
+  - heading "Teams" [level=2] [ref=f2e10]
+  - generic [ref=f2e11]:
+    - button "Défiler les équipes vers la gauche" [ref=f2e12] [cursor=pointer]: ❮
+    - generic [ref=f2e13]:
+      - article [ref=f2e14]:
+        - link "Voir la fiche de Timothé Luwawu-Cabarrot" [ref=f2e15] [cursor=pointer]:
+          - /url: player.php?nom=Timoth%C3%A9+Luwawu-Cabarrot
+          - img "Logo des Brooklyn Nets" [ref=f2e16]
+        - heading "Brooklyn Nets" [level=3] [ref=f2e17]
+      - article [ref=f2e18]:
+        - link "Voir la fiche de Moussa Diabaté" [ref=f2e19] [cursor=pointer]:
+          - /url: player.php?nom=Moussa+Diabat%C3%A9
+          - img "Logo des Charlotte Hornets" [ref=f2e20]
+        - heading "Charlotte Hornets" [level=3] [ref=f2e21]
+      - article [ref=f2e22]:
+        - link "Voir la fiche de Joakim Noah" [ref=f2e23] [cursor=pointer]:
+          - /url: player.php?nom=Joakim+Noah
+          - img "Logo des Chicago Bulls" [ref=f2e24]
+        - heading "Chicago Bulls" [level=3] [ref=f2e25]
+      - article [ref=f2e26]:
+        - link "Voir la fiche de Rodrigue Beaubois" [ref=f2e27] [cursor=pointer]:
+          - /url: player.php?nom=Rodrigue+Beaubois
+          - img "Logo des Dallas Mavericks" [ref=f2e28]
+        - heading "Dallas Mavericks" [level=3] [ref=f2e29]
+      - article [ref=f2e30]:
+        - link "Voir la fiche de Killian Hayes" [ref=f2e31] [cursor=pointer]:
+          - /url: player.php?nom=Killian+Hayes
+          - img "Logo des Detroit Pistons" [ref=f2e32]
+        - heading "Detroit Pistons" [level=3] [ref=f2e33]
+      - article [ref=f2e34]:
+        - link "Voir la fiche de Mickaël Piétrus" [ref=f2e35] [cursor=pointer]:
+          - /url: player.php?nom=Micka%C3%ABl+Pi%C3%A9trus
+          - img "Logo des Golden State Warriors" [ref=f2e36]
+        - heading "Golden State Warriors" [level=3] [ref=f2e37]
+      - article [ref=f2e38]:
+        - link "Voir la fiche de Ian Mahinmi" [ref=f2e39] [cursor=pointer]:
+          - /url: player.php?nom=Ian+Mahinmi
+          - img "Logo des Indiana Pacers" [ref=f2e40]
+        - heading "Indiana Pacers" [level=3] [ref=f2e41]
+      - article [ref=f2e42]:
+        - link "Voir la fiche de Ronny Turiaf" [ref=f2e43] [cursor=pointer]:
+          - /url: player.php?nom=Ronny+Turiaf
+          - img "Logo des Los Angeles Lakers" [ref=f2e44]
+        - heading "Los Angeles Lakers" [level=3] [ref=f2e45]
+      - article [ref=f2e46]:
+        - link "Voir la fiche de Alexis Ajinça" [ref=f2e47] [cursor=pointer]:
+          - /url: player.php?nom=Alexis+Ajin%C3%A7a
+          - img "Logo des New Orleans Pelicans" [ref=f2e48]
+        - heading "New Orleans Pelicans" [level=3] [ref=f2e49]
+      - article [ref=f2e50]:
+        - link "Voir la fiche de Frank Ntilikina" [ref=f2e51] [cursor=pointer]:
+          - /url: player.php?nom=Frank+Ntilikina
+          - img "Logo des New York Knicks" [ref=f2e52]
+        - heading "New York Knicks" [level=3] [ref=f2e53]
+      - article [ref=f2e54]:
+        - link "Voir la fiche de Ousmane Dieng" [ref=f2e55] [cursor=pointer]:
+          - /url: player.php?nom=Ousmane+Dieng
+          - img "Logo des Oklahoma City Thunder" [ref=f2e56]
+        - heading "Oklahoma City Thunder" [level=3] [ref=f2e57]
+      - article [ref=f2e58]:
+        - link "Voir la fiche de Evan Fournier" [ref=f2e59] [cursor=pointer]:
+          - /url: player.php?nom=Evan+Fournier
+          - img "Logo des Orlando Magic" [ref=f2e60]
+        - heading "Orlando Magic" [level=3] [ref=f2e61]
+      - article [ref=f2e62]:
+        - link "Voir la fiche de Nicolas Batum" [ref=f2e63] [cursor=pointer]:
+          - /url: player.php?nom=Nicolas+Batum
+          - img "Logo des Portland Trail Blazers" [ref=f2e64]
+        - heading "Portland Trail Blazers" [level=3] [ref=f2e65]
+      - article [ref=f2e66]:
+        - link "Voir la fiche de Boris Diaw" [ref=f2e67] [cursor=pointer]:
+          - /url: player.php?nom=Boris+Diaw
+          - img "Logo des San Antonio Spurs" [ref=f2e68]
+        - heading "San Antonio Spurs" [level=3] [ref=f2e69]
+      - article [ref=f2e70]:
+        - link "Voir la fiche de Rudy Gobert" [ref=f2e71] [cursor=pointer]:
+          - /url: player.php?nom=Rudy+Gobert
+          - img "Logo des Utah Jazz" [ref=f2e72]
+        - heading "Utah Jazz" [level=3] [ref=f2e73]
+      - article [ref=f2e74]:
+        - link "Voir la fiche de Alexandre Sarr" [ref=f2e75] [cursor=pointer]:
+          - /url: player.php?nom=Alexandre+Sarr
+          - img "Logo des Washington Wizards" [ref=f2e76]
+        - heading "Washington Wizards" [level=3] [ref=f2e77]
+    - button "Défiler les équipes vers la droite" [ref=f2e78] [cursor=pointer]: ❯
+  - heading "Players" [level=2] [ref=f2e79]
+  - generic [ref=f2e80]:
+    - button "Défiler les joueurs vers la gauche" [ref=f2e81] [cursor=pointer]: ❮
+    - generic [ref=f2e82]:
+      - link [ref=f2e83] [cursor=pointer]:
+        - /url: player.php?nom=Timoth%C3%A9+Luwawu-Cabarrot
+        - img "Timothé Luwawu-Cabarrot" [ref=f2e84]
+        - heading "Timothé Luwawu-Cabarrot" [level=3] [ref=f2e85]
+        - paragraph [ref=f2e86]: "Équipe : Brooklyn Nets"
+      - link [ref=f2e87] [cursor=pointer]:
+        - /url: player.php?nom=Moussa+Diabat%C3%A9
+        - img "Moussa Diabaté" [ref=f2e88]
+        - heading "Moussa Diabaté" [level=3] [ref=f2e89]
+        - paragraph [ref=f2e90]: "Équipe : Charlotte Hornets"
+      - link [ref=f2e91] [cursor=pointer]:
+        - /url: player.php?nom=Joakim+Noah
+        - img "Joakim Noah" [ref=f2e92]
+        - heading "Joakim Noah" [level=3] [ref=f2e93]
+        - paragraph [ref=f2e94]: "Équipe : Chicago Bulls"
+      - link [ref=f2e95] [cursor=pointer]:
+        - /url: player.php?nom=Rodrigue+Beaubois
+        - img "Rodrigue Beaubois" [ref=f2e96]
+        - heading "Rodrigue Beaubois" [level=3] [ref=f2e97]
+        - paragraph [ref=f2e98]: "Équipe : Dallas Mavericks"
+      - link [ref=f2e99] [cursor=pointer]:
+        - /url: player.php?nom=Killian+Hayes
+        - img "Killian Hayes" [ref=f2e100]
+        - heading "Killian Hayes" [level=3] [ref=f2e101]
+        - paragraph [ref=f2e102]: "Équipe : Detroit Pistons"
+      - link [ref=f2e103] [cursor=pointer]:
+        - /url: player.php?nom=Micka%C3%ABl+Pi%C3%A9trus
+        - img "Mickaël Piétrus" [ref=f2e104]
+        - heading "Mickaël Piétrus" [level=3] [ref=f2e105]
+        - paragraph [ref=f2e106]: "Équipe : Golden State Warriors"
+      - link [ref=f2e107] [cursor=pointer]:
+        - /url: player.php?nom=Ian+Mahinmi
+        - img "Ian Mahinmi" [ref=f2e108]
+        - heading "Ian Mahinmi" [level=3] [ref=f2e109]
+        - paragraph [ref=f2e110]: "Équipe : Indiana Pacers"
+      - link [ref=f2e111] [cursor=pointer]:
+        - /url: player.php?nom=Ronny+Turiaf
+        - img "Ronny Turiaf" [ref=f2e112]
+        - heading "Ronny Turiaf" [level=3] [ref=f2e113]
+        - paragraph [ref=f2e114]: "Équipe : Los Angeles Lakers"
+      - link [ref=f2e115] [cursor=pointer]:
+        - /url: player.php?nom=Alexis+Ajin%C3%A7a
+        - img "Alexis Ajinça" [ref=f2e116]
+        - heading "Alexis Ajinça" [level=3] [ref=f2e117]
+        - paragraph [ref=f2e118]: "Équipe : New Orleans Pelicans"
+      - link [ref=f2e119] [cursor=pointer]:
+        - /url: player.php?nom=Frank+Ntilikina
+        - img "Frank Ntilikina" [ref=f2e120]
+        - heading "Frank Ntilikina" [level=3] [ref=f2e121]
+        - paragraph [ref=f2e122]: "Équipe : New York Knicks"
+      - link [ref=f2e123] [cursor=pointer]:
+        - /url: player.php?nom=Ousmane+Dieng
+        - img "Ousmane Dieng" [ref=f2e124]
+        - heading "Ousmane Dieng" [level=3] [ref=f2e125]
+        - paragraph [ref=f2e126]: "Équipe : Oklahoma City Thunder"
+      - link [ref=f2e127] [cursor=pointer]:
+        - /url: player.php?nom=Th%C3%A9o+Maledon
+        - img "Théo Maledon" [ref=f2e128]
+        - heading "Théo Maledon" [level=3] [ref=f2e129]
+        - paragraph [ref=f2e130]: "Équipe : Oklahoma City Thunder"
+      - link [ref=f2e131] [cursor=pointer]:
+        - /url: player.php?nom=Evan+Fournier
+        - img "Evan Fournier" [ref=f2e132]
+        - heading "Evan Fournier" [level=3] [ref=f2e133]
+        - paragraph [ref=f2e134]: "Équipe : Orlando Magic"
+      - link [ref=f2e135] [cursor=pointer]:
+        - /url: player.php?nom=Nicolas+Batum
+        - img "Nicolas Batum" [ref=f2e136]
+        - heading "Nicolas Batum" [level=3] [ref=f2e137]
+        - paragraph [ref=f2e138]: "Équipe : Portland Trail Blazers"
+      - link [ref=f2e139] [cursor=pointer]:
+        - /url: player.php?nom=Boris+Diaw
+        - img "Boris Diaw" [ref=f2e140]
+        - heading "Boris Diaw" [level=3] [ref=f2e141]
+        - paragraph [ref=f2e142]: "Équipe : San Antonio Spurs"
+      - link [ref=f2e143] [cursor=pointer]:
+        - /url: player.php?nom=Tony+Parker
+        - img "Tony Parker" [ref=f2e144]
+        - heading "Tony Parker" [level=3] [ref=f2e145]
+        - paragraph [ref=f2e146]: "Équipe : San Antonio Spurs"
+      - link [ref=f2e147] [cursor=pointer]:
+        - /url: player.php?nom=Victor+Wembanyama
+        - img "Victor Wembanyama" [ref=f2e148]
+        - heading "Victor Wembanyama" [level=3] [ref=f2e149]
+        - paragraph [ref=f2e150]: "Équipe : San Antonio Spurs"
+      - link [ref=f2e151] [cursor=pointer]:
+        - /url: player.php?nom=Rudy+Gobert
+        - img "Rudy Gobert" [ref=f2e152]
+        - heading "Rudy Gobert" [level=3] [ref=f2e153]
+        - paragraph [ref=f2e154]: "Équipe : Utah Jazz"
+      - link [ref=f2e155] [cursor=pointer]:
+        - /url: player.php?nom=Alexandre+Sarr
+        - img "Alexandre Sarr" [ref=f2e156]
+        - heading "Alexandre Sarr" [level=3] [ref=f2e157]
+        - paragraph [ref=f2e158]: "Équipe : Washington Wizards"
+      - link [ref=f2e159] [cursor=pointer]:
+        - /url: player.php?nom=Bilal+Coulibaly
+        - img "Bilal Coulibaly" [ref=f2e160]
+        - heading "Bilal Coulibaly" [level=3] [ref=f2e161]
+        - paragraph [ref=f2e162]: "Équipe : Washington Wizards"
+    - button "Défiler les joueurs vers la droite" [ref=f2e163] [cursor=pointer]: ❯
+  - heading "Sneakers" [level=2] [ref=f2e164]
+  - generic [ref=f2e165]:
+    - button "Défiler les sneakers vers la gauche" [ref=f2e166] [cursor=pointer]: ❮
+    - generic [ref=f2e167]:
+      - article [ref=f2e168]:
+        - link "Voir la sneaker de Timothé Luwawu-Cabarrot" [ref=f2e169] [cursor=pointer]:
+          - /url: player.php?nom=Timoth%C3%A9+Luwawu-Cabarrot
+          - img "Chaussure associée à Timothé Luwawu-Cabarrot" [ref=f2e170]
+        - heading "Timothé Luwawu-Cabarrot" [level=3] [ref=f2e171]
+        - paragraph [ref=f2e172]: "Équipe : Brooklyn Nets"
+      - article [ref=f2e173]:
+        - link "Voir la sneaker de Moussa Diabaté" [ref=f2e174] [cursor=pointer]:
+          - /url: player.php?nom=Moussa+Diabat%C3%A9
+          - img "Chaussure associée à Moussa Diabaté" [ref=f2e175]
+        - heading "Moussa Diabaté" [level=3] [ref=f2e176]
+        - paragraph [ref=f2e177]: "Équipe : Charlotte Hornets"
+      - article [ref=f2e178]:
+        - link "Voir la sneaker de Joakim Noah" [ref=f2e179] [cursor=pointer]:
+          - /url: player.php?nom=Joakim+Noah
+          - img "Chaussure associée à Joakim Noah" [ref=f2e180]
+        - heading "Joakim Noah" [level=3] [ref=f2e181]
+        - paragraph [ref=f2e182]: "Équipe : Chicago Bulls"
+      - article [ref=f2e183]:
+        - link "Voir la sneaker de Rodrigue Beaubois" [ref=f2e184] [cursor=pointer]:
+          - /url: player.php?nom=Rodrigue+Beaubois
+          - img "Chaussure associée à Rodrigue Beaubois" [ref=f2e185]
+        - heading "Rodrigue Beaubois" [level=3] [ref=f2e186]
+        - paragraph [ref=f2e187]: "Équipe : Dallas Mavericks"
+      - article [ref=f2e188]:
+        - link "Voir la sneaker de Killian Hayes" [ref=f2e189] [cursor=pointer]:
+          - /url: player.php?nom=Killian+Hayes
+          - img "Chaussure associée à Killian Hayes" [ref=f2e190]
+        - heading "Killian Hayes" [level=3] [ref=f2e191]
+        - paragraph [ref=f2e192]: "Équipe : Detroit Pistons"
+      - article [ref=f2e193]:
+        - link "Voir la sneaker de Mickaël Piétrus" [ref=f2e194] [cursor=pointer]:
+          - /url: player.php?nom=Micka%C3%ABl+Pi%C3%A9trus
+          - img "Chaussure associée à Mickaël Piétrus" [ref=f2e195]
+        - heading "Mickaël Piétrus" [level=3] [ref=f2e196]
+        - paragraph [ref=f2e197]: "Équipe : Golden State Warriors"
+      - article [ref=f2e198]:
+        - link "Voir la sneaker de Ian Mahinmi" [ref=f2e199] [cursor=pointer]:
+          - /url: player.php?nom=Ian+Mahinmi
+          - img "Chaussure associée à Ian Mahinmi" [ref=f2e200]
+        - heading "Ian Mahinmi" [level=3] [ref=f2e201]
+        - paragraph [ref=f2e202]: "Équipe : Indiana Pacers"
+      - article [ref=f2e203]:
+        - link "Voir la sneaker de Ronny Turiaf" [ref=f2e204] [cursor=pointer]:
+          - /url: player.php?nom=Ronny+Turiaf
+          - img "Chaussure associée à Ronny Turiaf" [ref=f2e205]
+        - heading "Ronny Turiaf" [level=3] [ref=f2e206]
+        - paragraph [ref=f2e207]: "Équipe : Los Angeles Lakers"
+      - article [ref=f2e208]:
+        - link "Voir la sneaker de Alexis Ajinça" [ref=f2e209] [cursor=pointer]:
+          - /url: player.php?nom=Alexis+Ajin%C3%A7a
+          - img "Chaussure associée à Alexis Ajinça" [ref=f2e210]
+        - heading "Alexis Ajinça" [level=3] [ref=f2e211]
+        - paragraph [ref=f2e212]: "Équipe : New Orleans Pelicans"
+      - article [ref=f2e213]:
+        - link "Voir la sneaker de Frank Ntilikina" [ref=f2e214] [cursor=pointer]:
+          - /url: player.php?nom=Frank+Ntilikina
+          - img "Chaussure associée à Frank Ntilikina" [ref=f2e215]
+        - heading "Frank Ntilikina" [level=3] [ref=f2e216]
+        - paragraph [ref=f2e217]: "Équipe : New York Knicks"
+      - article [ref=f2e218]:
+        - link "Voir la sneaker de Ousmane Dieng" [ref=f2e219] [cursor=pointer]:
+          - /url: player.php?nom=Ousmane+Dieng
+          - img "Chaussure associée à Ousmane Dieng" [ref=f2e220]
+        - heading "Ousmane Dieng" [level=3] [ref=f2e221]
+        - paragraph [ref=f2e222]: "Équipe : Oklahoma City Thunder"
+      - article [ref=f2e223]:
+        - link "Voir la sneaker de Théo Maledon" [ref=f2e224] [cursor=pointer]:
+          - /url: player.php?nom=Th%C3%A9o+Maledon
+          - img "Chaussure associée à Théo Maledon" [ref=f2e225]
+        - heading "Théo Maledon" [level=3] [ref=f2e226]
+        - paragraph [ref=f2e227]: "Équipe : Oklahoma City Thunder"
+      - article [ref=f2e228]:
+        - link "Voir la sneaker de Evan Fournier" [ref=f2e229] [cursor=pointer]:
+          - /url: player.php?nom=Evan+Fournier
+          - img "Chaussure associée à Evan Fournier" [ref=f2e230]
+        - heading "Evan Fournier" [level=3] [ref=f2e231]
+        - paragraph [ref=f2e232]: "Équipe : Orlando Magic"
+      - article [ref=f2e233]:
+        - link "Voir la sneaker de Nicolas Batum" [ref=f2e234] [cursor=pointer]:
+          - /url: player.php?nom=Nicolas+Batum
+          - img "Chaussure associée à Nicolas Batum" [ref=f2e235]
+        - heading "Nicolas Batum" [level=3] [ref=f2e236]
+        - paragraph [ref=f2e237]: "Équipe : Portland Trail Blazers"
+      - article [ref=f2e238]:
+        - link "Voir la sneaker de Boris Diaw" [ref=f2e239] [cursor=pointer]:
+          - /url: player.php?nom=Boris+Diaw
+          - img "Chaussure associée à Boris Diaw" [ref=f2e240]
+        - heading "Boris Diaw" [level=3] [ref=f2e241]
+        - paragraph [ref=f2e242]: "Équipe : San Antonio Spurs"
+      - article [ref=f2e243]:
+        - link "Voir la sneaker de Tony Parker" [ref=f2e244] [cursor=pointer]:
+          - /url: player.php?nom=Tony+Parker
+          - img "Chaussure associée à Tony Parker" [ref=f2e245]
+        - heading "Tony Parker" [level=3] [ref=f2e246]
+        - paragraph [ref=f2e247]: "Équipe : San Antonio Spurs"
+      - article [ref=f2e248]:
+        - link "Voir la sneaker de Victor Wembanyama" [ref=f2e249] [cursor=pointer]:
+          - /url: player.php?nom=Victor+Wembanyama
+          - img "Chaussure associée à Victor Wembanyama" [ref=f2e250]
+        - heading "Victor Wembanyama" [level=3] [ref=f2e251]
+        - paragraph [ref=f2e252]: "Équipe : San Antonio Spurs"
+      - article [ref=f2e253]:
+        - link "Voir la sneaker de Rudy Gobert" [ref=f2e254] [cursor=pointer]:
+          - /url: player.php?nom=Rudy+Gobert
+          - img "Chaussure associée à Rudy Gobert" [ref=f2e255]
+        - heading "Rudy Gobert" [level=3] [ref=f2e256]
+        - paragraph [ref=f2e257]: "Équipe : Utah Jazz"
+      - article [ref=f2e258]:
+        - link "Voir la sneaker de Alexandre Sarr" [ref=f2e259] [cursor=pointer]:
+          - /url: player.php?nom=Alexandre+Sarr
+          - img "Chaussure associée à Alexandre Sarr" [ref=f2e260]
+        - heading "Alexandre Sarr" [level=3] [ref=f2e261]
+        - paragraph [ref=f2e262]: "Équipe : Washington Wizards"
+      - article [ref=f2e263]:
+        - link "Voir la sneaker de Bilal Coulibaly" [ref=f2e264] [cursor=pointer]:
+          - /url: player.php?nom=Bilal+Coulibaly
+          - img "Chaussure associée à Bilal Coulibaly" [ref=f2e265]
+        - heading "Bilal Coulibaly" [level=3] [ref=f2e266]
+        - paragraph [ref=f2e267]: "Équipe : Washington Wizards"
+    - button "Défiler les sneakers vers la droite" [ref=f2e268] [cursor=pointer]: ❯
+  - contentinfo [ref=f2e269]:
+    - paragraph [ref=f2e270]: © 2026 Star Sneakers. Tous droits réservés.

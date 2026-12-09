@@ -1,0 +1,35 @@
+- generic [active] [ref=f3e1]:
+  - banner [ref=f3e2]:
+    - link "Accueil Star Sneakers" [ref=f3e3] [cursor=pointer]:
+      - /url: ../public/?page=home
+      - img "Star Sneakers" [ref=f3e4]
+  - navigation "Navigation principale" [ref=f3e5]:
+    - link "Accueil" [ref=f3e6] [cursor=pointer]:
+      - /url: ../public/?page=home
+    - link "Se connecter" [ref=f3e7] [cursor=pointer]:
+      - /url: ../public/?page=login
+    - link "S'inscrire" [ref=f3e8] [cursor=pointer]:
+      - /url: ../public/?page=register
+  - heading "Service Sneaker Check" [level=1] [ref=f3e9]
+  - paragraph [ref=f3e10]: Une expertise nécessite l’envoi physique de la paire. Le résultat est enregistré après son examen.
+  - heading "Demander une expertise" [level=2] [ref=f3e11]
+  - generic [ref=f3e12]:
+    - paragraph [ref=f3e13]:
+      - text: "Marque :"
+      - textbox "Marque :" [ref=f3e14]
+    - paragraph [ref=f3e15]:
+      - text: "Modèle :"
+      - textbox "Modèle :" [ref=f3e16]
+    - paragraph [ref=f3e17]:
+      - text: "Pointure :"
+      - textbox "Pointure :" [ref=f3e18]
+    - paragraph [ref=f3e19]:
+      - text: "Adresse e-mail du client :"
+      - textbox "Adresse e-mail du client :" [ref=f3e20]
+    - paragraph [ref=f3e21]:
+      - text: "Informations fournies :"
+      - textbox "Informations fournies :" [ref=f3e22]
+    - button "Envoyer la demande" [ref=f3e23]
+  - paragraph [ref=f3e24]:
+    - link "Suivi et traitement des demandes" [ref=f3e25] [cursor=pointer]:
+      - /url: validation.php

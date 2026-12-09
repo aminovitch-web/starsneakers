@@ -1,3 +1,4 @@
+<?php require __DIR__ . '/../../layouts/header.php'; ?>
 
 <h1>Confirmation de votre adresse e-mail</h1>
 

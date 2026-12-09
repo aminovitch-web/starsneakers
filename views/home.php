@@ -1,38 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
 
-<h1>Star Sneakers</h1>
+<head>
 
-<?php if (isset($_SESSION['user_id'])): ?>
+    <meta charset="UTF-8">
 
-    <p>
-        Bienvenue,
-        <?= htmlspecialchars(
-            $_SESSION['first_name'],
-            ENT_QUOTES,
-            'UTF-8'
-        ) ?>
-    </p>
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
 
-    <form method="POST" action="?page=logout">
+    <title>Accueil - Star Sneakers</title>
 
-        <input
-            type="hidden"
-            name="csrf_token"
-            value="<?= htmlspecialchars(
-                $_SESSION['csrfToken'],
-                ENT_QUOTES,
-                'UTF-8'
-            ) ?>"
-        >
 
-        <button type="submit">
-            Se déconnecter
-        </button>
+</head>
 
-    </form>
+<body>
 
-<?php else: ?>
+    <?php require __DIR__ . '/layouts/header.php'; ?>
 
-    <a href="?page=login">Se connecter</a>
-    <a href="?page=register">S'inscrire</a>
+    <main>
 
-<?php endif; ?>
+        <h1>Bienvenue sur Star Sneakers</h1>
+
+        <?php if (isset($_SESSION['user_id'])): ?>
+
+            <p>
+                Bonjour,
+                <?= htmlspecialchars(
+                    (string) ($_SESSION['first_name'] ?? ''),
+                    ENT_QUOTES | ENT_SUBSTITUTE,
+                    'UTF-8'
+                ) ?>
+            </p>
+
+        <?php else: ?>
+
+            <p>
+                Découvrez notre catalogue de sneakers
+                et notre service d'expertise.
+            </p>
+
+        <?php endif; ?>
+
+    </main>
+
+    <?php require __DIR__ . '/layouts/footer.php'; ?>
+
+</body>
+
+</html>

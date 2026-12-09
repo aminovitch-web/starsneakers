@@ -1,3 +1,4 @@
+<?php require __DIR__ . '/../../layouts/header.php'; ?>
 <?php if (!$isPending): ?>
 
     <h1>Inscription</h1>

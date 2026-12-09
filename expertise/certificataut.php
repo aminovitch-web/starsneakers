@@ -70,6 +70,10 @@ if ($certificatDisponible) { // Prépare le message uniquement si le certificat 
     <title>Certificat d’authenticité</title> <!-- Définit le titre de l'onglet. -->
 </head> <!-- Termine les informations de la page. -->
 <body> <!-- Commence le contenu visible de la page. -->
+    <?php
+    $sitePublicPath = '../public/';
+    require __DIR__ . '/../views/layouts/header.php';
+    ?>
     <?php if ($messageStatut !== ''): ?> <!-- Vérifie s'il y a un message de réussite ou d'échec à afficher. -->
         <p><?= e($messageStatut) ?></p> <!-- Affiche ce message en protégeant son contenu. -->
     <?php endif; ?> <!-- Termine l'affichage du message temporaire. -->

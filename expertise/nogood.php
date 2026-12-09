@@ -56,6 +56,10 @@ if ($expertise === null || ($expertise['resultat'] ?? '') !== 'Non authentique')
     <title>Notifier le client</title> <!-- Définit le titre de l'onglet. -->
 </head> <!-- Termine les informations de la page. -->
 <body> <!-- Commence le contenu visible de la page. -->
+    <?php
+    $sitePublicPath = '../public/';
+    require __DIR__ . '/../views/layouts/header.php';
+    ?>
     <h1>Notifier le client</h1> <!-- Affiche le titre de la page de notification. -->
 
     <?php if ($messageStatut !== ''): ?> <!-- Vérifie si un résultat d'envoi doit être affiché. -->

@@ -79,6 +79,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'deman
     <title>Demander une expertise</title> <!-- Définit le titre de l'onglet. -->
 </head> <!-- Termine les informations de la page. -->
 <body> <!-- Commence le contenu visible de la page. -->
+    <?php
+    $sitePublicPath = '../public/';
+    require __DIR__ . '/../views/layouts/header.php';
+    ?>
     <h1>Service Sneaker Check</h1> <!-- Affiche le nom du service. -->
     <p>Une expertise nécessite l’envoi physique de la paire. Le résultat est enregistré après son examen.</p> <!-- Explique le fonctionnement de l'expertise. -->
 

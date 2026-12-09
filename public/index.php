@@ -4,12 +4,32 @@ session_start();
 
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../controllers/account/authController.php';
+require_once __DIR__ . '/../controllers/expertise/expertiseController.php';
 
+
+// Adresse de l'application.
+$appUrl = 'http://127.0.0.1:8000';
+
+
+// Récupération de la page demandée.
 $page = $_GET['page'] ?? 'home';
 
+
+// Vérification du paramètre de routage.
+if (!is_string($page)) {
+    http_response_code(400);
+    exit('Requête invalide.');
+}
+
+
 switch ($page) {
+
+    // ========================================
+    // AUTHENTIFICATION ET GESTION DU COMPTE
+    // ========================================
+
     case 'register':
-        handleRegister($db, 'http://127.0.0.1:8000');
+        handleRegister($db, $appUrl);
         break;
 
     case 'login':
@@ -19,21 +39,62 @@ switch ($page) {
     case 'verifyEmail':
         handleEmailVerification($db);
         break;
-    
-    case 'resendVerification':
-    handleResendVerification(
-        $db,
-        'http://127.0.0.1:8000'
-    );
-    break;
 
-    case 'home':
-    require __DIR__ . '/../views/home.php';
-    break;
+    case 'resendVerification':
+        handleResendVerification($db, $appUrl);
+        break;
 
     case 'logout':
-    handleLogout();
-    break;
+        handleLogout();
+        break;
+
+
+    // ========================================
+    // GESTION DES EXPERTISES
+    // ========================================
+
+    case 'expertiseRequest':
+        handleExpertiseRequest($db);
+        break;
+
+    case 'expertiseTracking':
+        handleExpertiseTracking($db);
+        break;
+
+    case 'expertiseAssignment':
+        handleExpertiseAssignment($db);
+        break;
+
+    case 'expertiseCompletion':
+        handleExpertiseCompletion($db);
+        break;
+
+    case 'expertiseCertificate':
+        handleExpertiseCertificate($db);
+        break;
+
+    case 'expertiseNotification':
+        handleExpertiseNotification($db);
+        break;
+
+    case 'expertiseDownload':
+        handleExpertiseDownload($db);
+        break;
+
+
+    // ========================================
+    // PAGE D'ACCUEIL
+    // ========================================
+
+    case 'home':
+        require __DIR__ . '/../views/home.php';
+
+        break;
+
+
+    // ========================================
+    // GESTION DES PAGES INEXISTANTES
+    // ========================================
 
     default:
         http_response_code(404);

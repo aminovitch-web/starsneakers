@@ -68,8 +68,10 @@ if ($certificatDisponible) { // Prépare le message uniquement si le certificat 
     <meta charset="UTF-8"> <!-- Permet d'afficher correctement les accents. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Adapte la page aux téléphones et tablettes. -->
     <title>Certificat d’authenticité</title> <!-- Définit le titre de l'onglet. -->
+    <link rel="stylesheet" href="../public/style/style.css">
 </head> <!-- Termine les informations de la page. -->
 <body> <!-- Commence le contenu visible de la page. -->
+    <?php include __DIR__ . '/../views/layouts/header.php'; ?> <!-- Affiche l'en-tête commun à toutes les pages. -->   
     <?php if ($messageStatut !== ''): ?> <!-- Vérifie s'il y a un message de réussite ou d'échec à afficher. -->
         <p><?= e($messageStatut) ?></p> <!-- Affiche ce message en protégeant son contenu. -->
     <?php endif; ?> <!-- Termine l'affichage du message temporaire. -->

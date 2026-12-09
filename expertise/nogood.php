@@ -1,6 +1,7 @@
 <?php // Ouvre la partie PHP de la page.
 session_start(); // Récupère les données de l'expertise conservées dans la session.
-require_once __DIR__ . '/../services/mail.php'; // Charge la fonction d'envoi d'e-mail.
+require_once __DIR__ . '/../services/mail.php';
+require_once __DIR__ . '/../config/database.php'; // Charge la connexion a la base.
 
 function e($texte) // Déclare une fonction qui sécurise les textes affichés.
 { // Ouvre la fonction.
@@ -12,7 +13,18 @@ $expertise = $_SESSION['expertises'][$id] ?? null; // Cherche la demande corresp
 $messageStatut = $_SESSION['message'] ?? ''; // Récupère un message temporaire s'il existe.
 unset($_SESSION['message']); // Supprime le message temporaire après sa récupération.
 $erreur = ''; // Prépare une variable pour les erreurs à afficher.
-$corps = ''; // Prépare le texte du message destiné au client.
+$corps = '';
+
+// Une demande terminee sans certificat correspond a une expertise refusee.
+$requeteRefusees = $db->query(
+    "SELECT e.id, e.brand, e.model, e.size, e.description
+     FROM expertise AS e
+     LEFT JOIN certificates AS c
+       ON c.certificate_number LIKE CONCAT('SS-%-', LPAD(e.id, 4, '0'))
+     WHERE e.status = 'completed' AND c.id IS NULL
+     ORDER BY e.id DESC"
+);
+$demandesRefusees = $requeteRefusees->fetchAll(); // Prépare le texte du message destiné au client.
 
 if ($expertise === null || ($expertise['resultat'] ?? '') !== 'Non authentique') { // Vérifie que cette demande a bien un résultat non authentique.
     http_response_code(404); // Signale que la demande de notification est introuvable ou invalide.
@@ -81,5 +93,20 @@ if ($expertise === null || ($expertise['resultat'] ?? '') !== 'Non authentique')
     <?php endif; ?> <!-- Termine l'affichage conditionnel du formulaire. -->
 
     <p><a href="validation.php">Retour au suivi des demandes</a></p> <!-- Permet de revenir à la page de suivi. -->
+    <section>
+        <h2>Demandes refus&eacute;es</h2>
+        <?php if (!$demandesRefusees): ?>
+            <p>Aucune demande refus&eacute;e.</p>
+        <?php else: ?>
+            <?php foreach ($demandesRefusees as $demandeRefusee): ?>
+                <article>
+                    <h3>Demande n&deg;<?= e($demandeRefusee['id']) ?> &mdash; <?= e($demandeRefusee['brand']) ?> <?= e($demandeRefusee['model']) ?></h3>
+                    <p>Pointure : <?= e($demandeRefusee['size']) ?></p>
+                    <p>Informations : <?= e($demandeRefusee['description'] ?: 'Aucune') ?></p>
+                    <p>Statut : Non authentique</p>
+                </article>
+            <?php endforeach; ?>
+        <?php endif; ?>
+    </section>
 </body> <!-- Termine le contenu visible de la page. -->
 </html> <!-- Termine le document HTML. -->

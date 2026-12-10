@@ -88,6 +88,33 @@ function getExpertiseForActor(PDO $db, int $expertiseId, int $userId, string $ro
 }
 
 
+// Récupère le client confirmé et unique associé à la demande.
+function getExpertiseRecipient(PDO $db, int $expertiseId): array|false
+{
+    $sql = "SELECT u.first_name, u.email, u.email_verification_date, r.name AS role_name
+            FROM `request` req
+            LEFT JOIN users u ON u.id = req.user_id
+            LEFT JOIN roles r ON r.id = u.role_id
+            WHERE req.expertise_id = :expertise_id
+            LIMIT 2";
+
+    $stmt = $db->prepare($sql);
+    $stmt->execute(['expertise_id' => $expertiseId]);
+    $recipients = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    if (count($recipients) !== 1) {
+        return false;
+    }
+
+    $recipient = $recipients[0];
+    if ($recipient['role_name'] !== 'client' || $recipient['email_verification_date'] === null) {
+        return false;
+    }
+
+    return ['first_name' => $recipient['first_name'], 'email' => $recipient['email']];
+}
+
+
 // Crée une demande et l'associe au client dans une même transaction.
 function createExpertise(
     PDO $db,
@@ -180,6 +207,148 @@ function linkExpertiseToClient(
     $stmt->execute([
         'expertise_id' => $expertiseId,
         'user_id' => $clientId
+    ]);
+
+    return $stmt->rowCount() === 1;
+}
+
+// Attribue une demande d'expertise à un expert.
+function assignExpertToExpertise(
+    PDO $db,
+    int $expertiseId,
+    int $expertId
+): bool {
+    $db->beginTransaction();
+
+    try {
+
+        // Verrouille la demande pendant son attribution.
+        $stmt = $db->prepare(
+            "SELECT id
+             FROM expertise
+             WHERE id = :id
+               AND status = 'pending'
+             FOR UPDATE"
+        );
+
+        $stmt->execute([
+            'id' => $expertiseId
+        ]);
+
+        if ($stmt->fetchColumn() === false) {
+            $db->rollBack();
+            return false;
+        }
+
+        // Vérifie le rôle de l'expert, l'existence du client
+        // et l'absence d'une attribution précédente.
+        $sql = "INSERT INTO assess (user_id, expertise_id)
+                SELECT u.id, e.id
+                FROM users u
+                INNER JOIN roles r ON r.id = u.role_id
+                INNER JOIN expertise e ON e.id = :expertise_id
+                WHERE u.id = :user_id
+                  AND r.name = 'expert'
+                  AND u.email_verification_date IS NOT NULL
+                  AND EXISTS (
+                      SELECT 1
+                      FROM `request` req
+                      INNER JOIN users c ON c.id = req.user_id
+                      INNER JOIN roles cr ON cr.id = c.role_id
+                      WHERE req.expertise_id = e.id
+                        AND cr.name = 'client'
+                        AND c.email_verification_date IS NOT NULL
+                  )
+                  AND NOT EXISTS (
+                      SELECT 1
+                      FROM assess a
+                      WHERE a.expertise_id = e.id
+                  )";
+
+        $stmt = $db->prepare($sql);
+
+        $stmt->execute([
+            'expertise_id' => $expertiseId,
+            'user_id' => $expertId
+        ]);
+
+        // Vérifie l'insertion et met à jour le statut.
+        if (
+            $stmt->rowCount() !== 1 ||
+            !updateExpertiseStatus(
+                $db,
+                $expertiseId,
+                $expertId,
+                'in_progress'
+            )
+        ) {
+            $db->rollBack();
+            return false;
+        }
+
+        $db->commit();
+
+        return true;
+
+    } catch (Throwable $exception) {
+
+        if ($db->inTransaction()) {
+            $db->rollBack();
+        }
+
+        throw $exception;
+    }
+}
+
+// Modifie le statut d'une expertise attribuée à un expert.
+function updateExpertiseStatus(
+    PDO $db,
+    int $expertiseId,
+    int $expertId,
+    string $newStatus
+): bool {
+    // Vérifie qu'une transaction est active.
+    if (!$db->inTransaction()) {
+        throw new LogicException(
+            'Une transaction est nécessaire.'
+        );
+    }
+
+    // Autorise uniquement les transitions prévues.
+    $previousStatus = match ($newStatus) {
+
+        'in_progress' => 'pending',
+
+        'completed' => 'in_progress',
+
+        default => throw new InvalidArgumentException(
+            'Statut non autorisé.'
+        )
+    };
+
+    // Vérifie le statut actuel et l'attribution de l'expert.
+    $sql = "UPDATE expertise e
+            SET e.status = :new_status
+            WHERE e.id = :expertise_id
+              AND e.status = :previous_status
+              AND EXISTS (
+                  SELECT 1
+                  FROM assess a
+                  INNER JOIN users u ON u.id = a.user_id
+                  INNER JOIN roles r ON r.id = u.role_id
+                  WHERE a.expertise_id = e.id
+                    AND a.user_id = :user_id
+                    AND r.name = 'expert'
+                    AND u.email_verification_date IS NOT NULL
+              )";
+
+    $stmt = $db->prepare($sql);
+
+    $stmt->execute([
+        'new_status' => $newStatus,
+        'expertise_id' => $expertiseId,
+        'previous_status' => $previousStatus,
+        'user_id' => $expertId
     ]);
 
     return $stmt->rowCount() === 1;

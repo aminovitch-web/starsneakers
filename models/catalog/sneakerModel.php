@@ -1,12 +1,15 @@
 <?php 
-function getAllSneakers(PDO $db):array {
-    $query = "SELECT image FROM products";
+function getAllSneakers(PDO $db): array
+{
+    $query = "SELECT id, image, name FROM products";
     $stmt = $db->prepare($query);
     $stmt->execute();
-    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    $sneakers = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    return $sneakers;
 }
 function getSneakerById(PDO $db, int $id): ?array {
-    $query = "SELECT * FROM products WHERE :id";
+    $query = "SELECT * FROM products WHERE id = :id";
     $stmt = $db->prepare($query);
     $stmt->bindParam(':id', $id, PDO::PARAM_INT);
     $stmt->execute();

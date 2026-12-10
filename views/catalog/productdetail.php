@@ -1,22 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Détail de la sneaker</title>
 </head>
 <body>
+    <?php if ($sneaker === null): ?>
+        <h1>Sneaker introuvable</h1>
+    <?php else: ?>
+        <h1><?= htmlspecialchars($sneaker['name'], ENT_QUOTES, 'UTF-8') ?></h1>
 
-<?php if (empty($sneakerdetail)): ?>
-    <p>Sneaker introuvable.</p>
-<?php else: ?>
-   <?php foreach ($sneakerdetail as $sneaker): ?>
-        <h1>Détail du Sneaker</h1>
-        <img src="<?= htmlspecialchars($sneaker['image'], ENT_QUOTES, 'UTF-8') ?>" alt="Sneaker">
-        <p>Nom: <?= htmlspecialchars($sneaker['name'], ENT_QUOTES, 'UTF-8') ?></p>
-        <p>Description: <?= htmlspecialchars($sneaker['description'], ENT_QUOTES, 'UTF-8') ?></p>
-        <p>Prix: <?= htmlspecialchars($sneaker['price'], ENT_QUOTES, 'UTF-8') ?> €</p>
-    <?php endforeach; ?>
-<?php endif; ?>
+        <img
+            src="<?= htmlspecialchars($sneaker['image'], ENT_QUOTES, 'UTF-8') ?>"
+            alt="<?= htmlspecialchars($sneaker['name'], ENT_QUOTES, 'UTF-8') ?>"
+        >
+
+        <p><?= htmlspecialchars($sneaker['description'], ENT_QUOTES, 'UTF-8') ?></p>
+        <p>Prix : <?= htmlspecialchars((string) $sneaker['price'], ENT_QUOTES, 'UTF-8') ?> €</p>
+    <?php endif; ?>
 </body>
 </html>

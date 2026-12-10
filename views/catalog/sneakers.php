@@ -22,12 +22,17 @@
             <p>Aucune sneaker disponible.</p>
         <?php else: ?>
             <?php foreach ($sneakers as $sneaker): ?>
-                <article class="carousel-card">
-                    <img src="<?= htmlspecialchars($sneaker['image'], ENT_QUOTES, 'UTF-8') ?>" alt="Sneaker">
-                    <h3>Sneaker</h3>
-                </article>
-            <?php endforeach; ?>
-        <?php endif; ?>
+    <article class="carousel-card">
+        <a href="?page=sneakerDetail&amp;id=<?= (int) $sneaker['id'] ?>">
+            <img
+                src="<?= htmlspecialchars($sneaker['image'], ENT_QUOTES, 'UTF-8') ?>"
+                alt="<?= htmlspecialchars($sneaker['name'], ENT_QUOTES, 'UTF-8') ?>"
+            >
+            <h3><?= htmlspecialchars($sneaker['name'], ENT_QUOTES, 'UTF-8') ?></h3>
+        </a>
+    </article>
+     <?php endforeach; ?>
+     <?php endif; ?>
     </div>
     <button class="bouton-carousel" type="button" onclick="defiler('catalog-sneakers', 1)" aria-label="Défiler vers la droite">&#10095;</button>
 </div>

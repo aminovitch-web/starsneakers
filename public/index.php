@@ -92,6 +92,11 @@ switch ($page) {
         handleCatalog($db);
         break;
 
+    case 'sneakerDetail':
+        $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
+        handleSneakerDetail($db, $id);
+        break;
+
 
     // ========================================
     // PAGE D'ACCUEIL

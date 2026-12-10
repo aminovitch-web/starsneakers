@@ -19,7 +19,7 @@ $isConnected = isset($_SESSION['user_id']);
             <a href="<?= $sitePublicPath ?>?page=expertiseTracking">
                 Mes expertises
             </a>
-
+           
         <?php elseif ($navigationRole === 'expert'): ?>
 
             <a href="<?= $sitePublicPath ?>?page=expertiseTracking">
@@ -55,6 +55,10 @@ $isConnected = isset($_SESSION['user_id']);
         <a href="<?= $sitePublicPath ?>?page=login">Se connecter</a>
 
         <a href="<?= $sitePublicPath ?>?page=register">S'inscrire</a>
+
+         
+        <a href="<?= $sitePublicPath ?>?page=catalog">Catalogue</a>    
+
 
     <?php endif; ?>
 

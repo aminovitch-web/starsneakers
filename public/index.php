@@ -5,6 +5,7 @@ session_start();
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../controllers/account/authController.php';
 require_once __DIR__ . '/../controllers/expertise/expertiseController.php';
+require_once __DIR__ . '/../controllers/catalog/catalogController.php';
 
 
 // Adresse de l'application utilisée dans les liens envoyés par e-mail.
@@ -79,6 +80,10 @@ switch ($page) {
 
     case 'expertiseDownload':
         handleExpertiseDownload($db);
+        break;
+
+    case 'catalog':
+        handleCatalog($db);
         break;
 
 

@@ -82,6 +82,12 @@ switch ($page) {
         handleExpertiseDownload($db);
         break;
 
+
+
+    // ========================================
+    // GESTION DU CATALOGUE DE PRODUITS
+    // ========================================
+   
     case 'catalog':
         handleCatalog($db);
         break;

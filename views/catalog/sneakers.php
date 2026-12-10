@@ -6,28 +6,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>catalog</title>
+
+<script src="js/carroussel.js" defer></script>
+<link rel="stylesheet" href="style/carrousels.css">
+
 </head>
 <body>
     
 <h1>Catalog</h1>
 
-<?php
-if (empty($sneakers)) {
-    echo "<p>No sneakers found.</p>";
-} else {
-    echo "<ul>";
-    foreach ($sneakers as $sneaker) {
-        echo "<li>";
-        echo "<h2>" . htmlspecialchars($sneaker['name']) . "</h2>";
-        echo "<p>Price: $" . htmlspecialchars($sneaker['price']) . "</p>";
-        echo "<p>Description: " . htmlspecialchars($sneaker['description']) . "</p>";
-        echo "<img src='" . htmlspecialchars($sneaker['image']) . "' alt='" . htmlspecialchars($sneaker['name']) . "'>";
-        echo "</li>";
-    }
-    echo "</ul>";
-}
+<div class="carousel">
+    <button class="bouton-carousel" type="button" onclick="defiler('catalog-sneakers', -1)" aria-label="Défiler vers la gauche">&#10094;</button>
+    <div class="carousel-track" id="catalog-sneakers">
+        <?php if (empty($sneakers)): ?>
+            <p>Aucune sneaker disponible.</p>
+        <?php else: ?>
+            <?php foreach ($sneakers as $sneaker): ?>
+                <article class="carousel-card">
+                    <img src="<?= htmlspecialchars($sneaker['image'], ENT_QUOTES, 'UTF-8') ?>" alt="Sneaker">
+                    <h3>Sneaker</h3>
+                </article>
+            <?php endforeach; ?>
+        <?php endif; ?>
+    </div>
+    <button class="bouton-carousel" type="button" onclick="defiler('catalog-sneakers', 1)" aria-label="Défiler vers la droite">&#10095;</button>
+</div>
 
-?>
 
 </body>
 </html>

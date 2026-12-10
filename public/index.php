@@ -97,6 +97,16 @@ switch ($page) {
         handleSneakerDetail($db, $id);
         break;
 
+    case 'players':
+    handlePlayers($db);
+    break;
+
+    case 'sneakersbyplayer':
+        $playerId = isset($_GET['id']) ? (int)$_GET['id'] : 0;
+        handleAllSneakersbyPlayerId($db, $playerId);
+        break;
+
+
 
     // ========================================
     // PAGE D'ACCUEIL

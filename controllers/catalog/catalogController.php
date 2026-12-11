@@ -22,6 +22,7 @@ function handlePlayers(PDO $db): void
 }
 function handleAllSneakersbyPlayerId(PDO $db, int $playerId): void
 {
+    $player = getPlayerById($db, $playerId);
     $sneakers = getAllSneakersByPlayerId($db, $playerId);
     require __DIR__ . '/../../views/catalog/playerModel.php';
 }

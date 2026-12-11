@@ -12,6 +12,18 @@ function getAllPlayers(PDO $db): array
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
+function getPlayerById(PDO $db, int $playerId): ?array
+{
+    $sql = 'SELECT id, first_name, last_name, image
+            FROM players
+            WHERE id = :playerId';
+
+    $stmt = $db->prepare($sql);
+    $stmt->execute(['playerId' => $playerId]);
+
+    return $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
+}
+
 function getAllSneakersByPlayerId(PDO $db, int $playerId): array
 {
     $sql = 'SELECT id, name, image, size, color, brand, price, description

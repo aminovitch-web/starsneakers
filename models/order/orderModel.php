@@ -77,8 +77,12 @@ function createOrderFromCart(PDO $db, int $userId, string $shippingAddress): arr
 function getUserOrders(PDO $db, int $userId): array
 {
     $stmt = $db->prepare(
-        'SELECT id, order_number, order_date, total_amount, status, shipping_address
-         FROM orders WHERE user_id = :userId ORDER BY order_date DESC, id DESC'
+        'SELECT o.id, o.order_number, o.order_date, o.total_amount,
+                o.status, o.shipping_address, r.id AS review_id
+         FROM orders AS o
+         LEFT JOIN reviews AS r ON r.order_id = o.id
+         WHERE o.user_id = :userId
+         ORDER BY o.order_date DESC, o.id DESC'
     );
     $stmt->execute(['userId' => $userId]);
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -87,8 +91,11 @@ function getUserOrders(PDO $db, int $userId): array
 function getUserOrder(PDO $db, int $userId, int $orderId): ?array
 {
     $stmt = $db->prepare(
-        'SELECT id, order_number, order_date, total_amount, status, shipping_address
-         FROM orders WHERE id = :orderId AND user_id = :userId'
+        'SELECT o.id, o.order_number, o.order_date, o.total_amount,
+                o.status, o.shipping_address, r.id AS review_id
+         FROM orders AS o
+         LEFT JOIN reviews AS r ON r.order_id = o.id
+         WHERE o.id = :orderId AND o.user_id = :userId'
     );
     $stmt->execute(['orderId' => $orderId, 'userId' => $userId]);
     return $stmt->fetch(PDO::FETCH_ASSOC) ?: null;

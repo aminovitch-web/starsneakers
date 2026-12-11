@@ -32,6 +32,11 @@
             <?php endforeach; ?>
         </ul>
         <p class="order-total">Total : <?= number_format((float) $createdOrder['total_amount'], 2, ',', ' ') ?> €</p>
+        <?php if (in_array($createdOrder['status'], ['pending', 'paid'], true) && $createdOrder['review_id'] === null): ?>
+            <p><a href="?page=review&amp;id=<?= (int) $createdOrder['id'] ?>">Laisser un avis sur cette commande</a></p>
+        <?php elseif ($createdOrder['review_id'] !== null): ?>
+            <p><a href="?page=review&amp;id=<?= (int) $createdOrder['id'] ?>">Voir mon avis</a></p>
+        <?php endif; ?>
         <p><a href="?page=commande">Voir toutes mes commandes</a> · <a href="?page=sneakers">Retour au catalogue</a></p>
     <?php elseif ($products === []): ?>
         <p>Votre panier est vide. <a href="?page=sneakers">Choisissez des sneakers</a> avant de préparer une commande.</p>
@@ -63,7 +68,14 @@
                 <?php foreach ($orders as $order): ?>
                     <li class="order-item">
                         <a href="?page=commande&amp;id=<?= (int) $order['id'] ?>"><?= htmlspecialchars($order['order_number'], ENT_QUOTES, 'UTF-8') ?></a>
-                        <span><?= htmlspecialchars($order['status'], ENT_QUOTES, 'UTF-8') ?> — <?= number_format((float) $order['total_amount'], 2, ',', ' ') ?> €</span>
+                        <span>
+                            <?= htmlspecialchars($order['status'], ENT_QUOTES, 'UTF-8') ?> — <?= number_format((float) $order['total_amount'], 2, ',', ' ') ?> €
+                            <?php if (in_array($order['status'], ['pending', 'paid'], true) && $order['review_id'] === null): ?>
+                                · <a href="?page=review&amp;id=<?= (int) $order['id'] ?>">Laisser un avis</a>
+                            <?php elseif ($order['review_id'] !== null): ?>
+                                · <a href="?page=review&amp;id=<?= (int) $order['id'] ?>">Voir l’avis</a>
+                            <?php endif; ?>
+                        </span>
                     </li>
                 <?php endforeach; ?>
             </ul>

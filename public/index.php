@@ -8,6 +8,7 @@ require_once __DIR__ . '/../controllers/expertise/expertiseController.php';
 require_once __DIR__ . '/../controllers/cart/cartController.php';
 require_once __DIR__ . '/../controllers/whishlist/whislistController.php';
 require_once __DIR__ . '/../controllers/catalog/catalogController.php';
+require_once __DIR__ . '/../controllers/review/reviewController.php';
 
 
 // Adresse de l'application utilisée dans les liens envoyés par e-mail.
@@ -133,6 +134,10 @@ switch ($page) {
 
     case 'commande':
         handleCommande($db);
+        break;
+
+    case 'review':
+        handleReview($db);
         break;
 
 

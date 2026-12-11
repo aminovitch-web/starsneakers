@@ -121,6 +121,18 @@ switch ($page) {
         handleAllSneakersbyPlayerId($db, $playerId);
         break;
 
+    case 'wishlist':
+        handleWishlist($db);
+        break;
+
+    case 'cart':
+        handleCart($db);
+        break;
+
+    case 'commande':
+        handleCommande($db);
+        break;
+
 
 
     // ========================================

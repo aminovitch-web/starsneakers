@@ -49,3 +49,24 @@
     margin: 0;
     font-size: 1rem;
 }
+
+.product-actions button,
+.shop-page button {
+    padding: .55rem .85rem;
+    border: 1px solid #222;
+    border-radius: 6px;
+    background: #fff;
+    cursor: pointer;
+}
+
+.product-actions button:hover,
+.shop-page button:hover {
+    background: #f0f0f0;
+}
+
+.product-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: .75rem;
+}

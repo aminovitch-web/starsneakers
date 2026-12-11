@@ -74,10 +74,13 @@
                     <p>Aucune sneaker disponible.</p>
                 <?php else: ?>
                     <?php foreach ($sneakers as $sneaker): ?>
-                        <a class="carousel-card" href="?page=sneakerDetail&amp;id=<?= (int) $sneaker['id'] ?>">
-                            <img src="<?= htmlspecialchars($sneaker['image'], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($sneaker['name'], ENT_QUOTES, 'UTF-8') ?>">
-                            <h3><?= htmlspecialchars($sneaker['name'], ENT_QUOTES, 'UTF-8') ?></h3>
-                        </a>
+                        <article class="carousel-card">
+                            <a href="?page=sneakerDetail&amp;id=<?= (int) $sneaker['id'] ?>">
+                                <img src="<?= htmlspecialchars($sneaker['image'], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($sneaker['name'], ENT_QUOTES, 'UTF-8') ?>">
+                                <h3><?= htmlspecialchars($sneaker['name'], ENT_QUOTES, 'UTF-8') ?></h3>
+                            </a>
+                            <?php $productId = (int) $sneaker['id']; require __DIR__ . '/../components/catalog/productActions.php'; ?>
+                        </article>
                     <?php endforeach; ?>
                 <?php endif; ?>
             </div>

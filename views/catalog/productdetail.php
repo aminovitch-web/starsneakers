@@ -1,3 +1,4 @@
+<?php require __DIR__ . '/../layouts/header.php'; ?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -18,6 +19,7 @@
 
         <p><?= htmlspecialchars($sneaker['description'], ENT_QUOTES, 'UTF-8') ?></p>
         <p>Prix : <?= htmlspecialchars((string) $sneaker['price'], ENT_QUOTES, 'UTF-8') ?> €</p>
+        <?php $productId = (int) $sneaker['id']; require __DIR__ . '/../components/catalog/productActions.php'; ?>
     <?php endif; ?>
 </body>
 </html>

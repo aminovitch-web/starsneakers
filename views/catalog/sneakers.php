@@ -30,6 +30,7 @@
             >
             <h3><?= htmlspecialchars($sneaker['name'], ENT_QUOTES, 'UTF-8') ?></h3>
         </a>
+        <?php $productId = (int) $sneaker['id']; require __DIR__ . '/../components/catalog/productActions.php'; ?>
     </article>
      <?php endforeach; ?>
      <?php endif; ?>

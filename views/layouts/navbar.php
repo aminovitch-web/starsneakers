@@ -8,6 +8,14 @@ $isConnected = isset($_SESSION['user_id']);
 
     <a href="<?= $sitePublicPath ?>?page=home">Accueil</a>
 
+    <a href="<?= $sitePublicPath ?>?page=wishlist">Mes favoris</a>
+    <a href="<?= $sitePublicPath ?>?page=cart">Mon panier</a>
+    <a href="<?= $sitePublicPath ?>?page=commande">Mes commandes</a>
+    <a href="<?= $sitePublicPath ?>?page=allCatalog">Catalogue complet</a>
+    <a href="<?= $sitePublicPath ?>?page=teams">Équipes</a>
+    <a href="<?= $sitePublicPath ?>?page=sneakers">Sneakers</a>  
+    <a href="<?= $sitePublicPath ?>?page=players">Joueurs</a>
+    
     <?php if ($isConnected): ?>
 
         <?php if ($navigationRole === 'client'): ?>
@@ -57,14 +65,6 @@ $isConnected = isset($_SESSION['user_id']);
         <a href="<?= $sitePublicPath ?>?page=register">S'inscrire</a>
 
          
-        <a href="<?= $sitePublicPath ?>?page=sneakers">Sneakers</a>    
-
-        <a href="<?= $sitePublicPath ?>?page=players">Joueurs</a>
-
-        <a href="<?= $sitePublicPath ?>?page=teams">Équipes</a>
-
-    <a href="<?= $sitePublicPath ?>?page=allCatalog">Catalogue complet</a>
-
     <?php endif; ?>
 
 </nav>

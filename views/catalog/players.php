@@ -19,15 +19,17 @@
             <p>Aucun joueur disponible.</p>
         <?php else: ?>
             <?php foreach ($players as $player): ?>
-    <article class="carousel-card">
-      <a href="?page=sneakersbyplayer&amp;id=<?= (int) $player['id'] ?>">
-            <img
-                src="<?= htmlspecialchars($player['image'], ENT_QUOTES, 'UTF-8') ?>"
-                alt="<?= htmlspecialchars($player['first_name'], ENT_QUOTES, 'UTF-8') ?> <?= htmlspecialchars($player['last_name'], ENT_QUOTES, 'UTF-8') ?>"
-                 >
-
-        </a>
-        </article>
+                <?php $playerName = $player['first_name'] . ' ' . $player['last_name']; ?>
+                <article class="carousel-card">
+                    <a href="?page=sneakersbyplayer&amp;id=<?= (int) $player['id'] ?>">
+                        <img
+                            src="<?= htmlspecialchars($player['image_pub'], ENT_QUOTES, 'UTF-8') ?>"
+                            alt="Portrait de <?= htmlspecialchars($playerName, ENT_QUOTES, 'UTF-8') ?>"
+                        >
+                        <h2><?= htmlspecialchars($playerName, ENT_QUOTES, 'UTF-8') ?></h2>
+                        <p>Équipe : <?= htmlspecialchars($player['team_name'] ?? 'Non renseignée', ENT_QUOTES, 'UTF-8') ?></p>
+                    </a>
+                </article>
         <?php endforeach; ?>
          <?php endif; ?>
      

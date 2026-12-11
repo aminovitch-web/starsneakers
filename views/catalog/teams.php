@@ -6,14 +6,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Équipes NBA</title>
-    <style>
-        .teams-page { width: min(1100px, 92%); margin: 2rem auto; }
-        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; }
-        .team-card { display: grid; place-items: center; gap: .75rem; min-height: 190px; padding: 1rem; border: 1px solid #ddd; border-radius: 12px; text-align: center; text-decoration: none; color: inherit; }
-        .team-card:hover, .team-card:focus-visible { border-color: #222; transform: translateY(-2px); }
-        .team-card img { width: 110px; height: 110px; object-fit: contain; }
-        .team-card h2 { margin: 0; font-size: 1rem; }
-    </style>
 </head>
 <body>
 <main class="teams-page">

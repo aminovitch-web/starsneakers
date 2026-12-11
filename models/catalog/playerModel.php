@@ -2,9 +2,11 @@
 
 function getAllPlayers(PDO $db): array
 {
-    $sql = 'SELECT id, first_name, last_name, image, image_pub
+    $sql = 'SELECT players.id, players.first_name, players.last_name,
+                   players.image, players.image_pub, teams.name AS team_name
             FROM players
-            ORDER BY last_name, first_name';
+            LEFT JOIN teams ON teams.id = players.team_id
+            ORDER BY players.last_name, players.first_name';
 
     $stmt = $db->prepare($sql);
     $stmt->execute();
@@ -14,7 +16,7 @@ function getAllPlayers(PDO $db): array
 
 function getPlayerById(PDO $db, int $playerId): ?array
 {
-    $sql = 'SELECT id, first_name, last_name, image
+    $sql = 'SELECT id, first_name, last_name, image, team_id
             FROM players
             WHERE id = :playerId';
 

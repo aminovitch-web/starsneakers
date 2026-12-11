@@ -1,0 +1,33 @@
+/* FOOTER SANS LOGO */
+
+.footer {
+    background: #080808;
+    border-top: 1px solid #444;
+    padding: 30px 5%;
+    text-align: center;
+    margin-top: auto;
+}
+
+.footer-liens {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 35px;
+}
+
+.footer-liens a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.footer-liens a:hover {
+    color: #d4af77;
+}
+
+.footer p {
+    color: #aaaaaa;
+    font-size: 13px;
+    margin-top: 25px;
+}

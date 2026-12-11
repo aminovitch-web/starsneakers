@@ -1,5 +1,3 @@
-<?php require __DIR__ . '/../layouts/header.php'; ?>
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -10,15 +8,26 @@
     <script src="js/carroussel.js" defer></script>
     <style>
         .all-catalog { padding: 1rem 0 3rem; }
+        .all-catalog { color: #222; font-family: Arial, Helvetica, sans-serif; }
         .catalog-section { margin: 2rem auto 3rem; }
         .catalog-section > h1, .catalog-section > h2, .catalog-section > p { width: min(1100px, 92%); margin-left: auto; margin-right: auto; }
-        .catalog-section .carousel-card { color: inherit; text-align: center; text-decoration: none; }
+        .all-catalog .carousel { display: flex; align-items: center; gap: .75rem; width: min(1100px, 92%); margin: 1rem auto; }
+        .all-catalog .carousel-track { display: flex; align-items: stretch; gap: 1rem; flex: 1; min-width: 0; overflow-x: auto; padding: .5rem; scroll-behavior: smooth; }
+        .catalog-section .carousel-card { display: block; flex: 0 0 190px; overflow: hidden; padding: .75rem; border: 1px solid #ddd; border-radius: 10px; color: inherit; text-align: center; text-decoration: none; }
         .catalog-section .carousel-card a { color: inherit; text-decoration: none; }
         .catalog-section .carousel-card h3 { margin: .75rem 0 0; font-size: 1rem; }
-        .catalog-section .carousel-card img { height: 170px; }
+        .catalog-section .carousel-card img { display: block; width: 100%; height: 170px; object-fit: contain; }
+        .all-catalog .bouton-carousel { flex: 0 0 42px; height: 42px; border: 1px solid #aaa; border-radius: 50%; background: #fff; cursor: pointer; }
+        .all-catalog .product-actions { justify-content: center; }
+        @media (max-width: 600px) {
+            .all-catalog .carousel { width: 96%; gap: .35rem; }
+            .catalog-section .carousel-card { flex-basis: 155px; }
+            .all-catalog .bouton-carousel { flex-basis: 32px; height: 32px; }
+        }
     </style>
 </head>
 <body>
+<?php require __DIR__ . '/../layouts/header.php'; ?>
 <main class="all-catalog">
     <h1 class="catalog-section" style="width:min(1100px,92%);margin:2rem auto 0">Catalogue Star Sneakers</h1>
 

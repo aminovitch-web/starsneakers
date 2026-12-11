@@ -91,7 +91,10 @@ switch ($page) {
 
         break;
 
-
+     case 'legalnotice':
+        require __DIR__ . '/../views/legalnotice.php';
+        
+        break;
     // ========================================
     // GESTION DES PAGES INEXISTANTES
     // ========================================

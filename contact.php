@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact - StarSneakers</title>
+
+    <link rel="stylesheet" href="commun.css">
+    <link rel="stylesheet" href="contact.css">
+</head>
+
+<body class="page-contact">
+
+    <?php include 'header.php'; ?>
+
+    <main class="contact">
+
+        <!-- TITRE -->
+
+        <section class="titre-contact">
+
+            <h1>Contactez-nous</h1>
+
+            <p>
+                Une passion commune, une équipe à votre écoute.
+            </p>
+
+            <div class="trait-blanc"></div>
+
+        </section>
+
+
+        <div class="conteneur-contact">
+
+            <!-- PARTIE GAUCHE -->
+
+            <section class="informations-contact">
+
+                <img
+                    src="public/images/sneakers/rodrigue-beaubois.webp"
+                    alt="Sneaker de Rodrigue Beaubois"
+                    class="image-contact"
+                >
+
+                <div class="texte-contact">
+
+                    <h2>Parlons sneakers.</h2>
+
+                    <div class="petit-trait"></div>
+
+                    <p>
+                        Que vous soyez passionné ou collectionneur,
+                        notre équipe est là pour répondre à vos questions.
+                    </p>
+
+                    <p>
+                        Une question sur une paire, une commande
+                        ou une demande d'expertise ?
+                        N'hésitez pas à nous contacter.
+                    </p>
+
+                    <div class="services-contact">
+
+                        <div class="service-contact">
+
+                            <svg width="20" height="20"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.5">
+
+                                <rect x="3" y="5"
+                                    width="18" height="14" rx="2"/>
+
+                                <path d="M3 7l9 6 9-6"/>
+
+                            </svg>
+
+                            <span>Service client StarSneakers</span>
+
+                        </div>
+
+                        <div class="service-contact">
+
+                            <svg width="20" height="20"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.5">
+
+                                <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+
+                                <path d="M9 12l2 2 4-4"/>
+
+                            </svg>
+
+                            <span>Expertise et authenticité</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FORMULAIRE À DROITE -->
+
+            <section class="formulaire-contact">
+
+                <h2>Écrivez-nous</h2>
+
+                <form action="contact.php" method="POST">
+
+                    <div class="ligne-formulaire">
+
+                        <div class="champ">
+
+                            <label for="nom">Nom</label>
+
+                            <input
+                                type="text"
+                                id="nom"
+                                name="nom"
+                                placeholder="Votre nom"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="champ">
+
+                            <label for="prenom">Prénom</label>
+
+                            <input
+                                type="text"
+                                id="prenom"
+                                name="prenom"
+                                placeholder="Votre prénom"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="champ">
+
+                        <label for="email">Adresse e-mail</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Votre adresse e-mail"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="champ">
+
+                        <label for="sujet">Sujet</label>
+
+                        <select id="sujet" name="sujet" required>
+
+                            <option value="">
+                                Sélectionnez un sujet
+                            </option>
+
+                            <option value="commande">
+                                Ma commande
+                            </option>
+
+                            <option value="sneakers">
+                                Informations sur une paire
+                            </option>
+
+                            <option value="expertise">
+                                Expertise et authentification
+                            </option>
+
+                            <option value="certificat">
+                                Certificat d'authenticité
+                            </option>
+
+                            <option value="remboursement">
+                                Retour et remboursement
+                            </option>
+
+                            <option value="autre">
+                                Autre demande
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="champ">
+
+                        <label for="message">Votre message</label>
+
+                        <textarea
+                            id="message"
+                            name="message"
+                            placeholder="Écrivez votre message..."
+                            rows="5"
+                            required
+                        ></textarea>
+
+                    </div>
+
+
+                    <div class="confidentialite-contact">
+
+                        <input
+                            type="checkbox"
+                            id="confidentialite"
+                            name="confidentialite"
+                            value="1"
+                            required
+                        >
+
+                        <label for="confidentialite">
+
+                            J'ai pris connaissance des informations
+                            relatives à la protection des données
+                            dans les
+
+                            <a href="mentions-legales.php">
+                                mentions légales.
+                            </a>
+
+                        </label>
+
+                    </div>
+
+
+                    <button type="submit" class="bouton-envoyer">
+
+                        Envoyer le message →
+
+                    </button>
+
+                </form>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <?php include 'footer.php'; ?>
+
+</body>
+
+</html>

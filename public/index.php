@@ -5,6 +5,8 @@ session_start();
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../controllers/account/authController.php';
 require_once __DIR__ . '/../controllers/expertise/expertiseController.php';
+require_once __DIR__ . '/../controllers/cart/cartController.php';
+require_once __DIR__ . '/../controllers/whishlist/whislistController.php';
 require_once __DIR__ . '/../controllers/catalog/catalogController.php';
 
 

@@ -1,9 +1,9 @@
 <?php
 
-require_once __DIR__ . '/../../models/expertise/expertiseModel.php';
-require_once __DIR__ . '/../../models/expertise/certificateModel.php';
-require_once __DIR__ . '/../../services/mail.php';
-require_once __DIR__ . '/../../services/certificatePdf.php';
+require_once __DIR__ . '/../../../models/admin/expertise/expertiseModel.php';
+require_once __DIR__ . '/../../../models/admin/expertise/certificateModel.php';
+require_once __DIR__ . '/../../../services/mail.php';
+require_once __DIR__ . '/../../../services/certificatePdf.php';
 
 
 // Affiche une erreur HTTP sans exposer de détails techniques.
@@ -138,7 +138,7 @@ function renderExpertiseEmail(string $template, array $data): string
 
     ob_start();
     try {
-        require __DIR__ . '/../../views/expertise/emails/' . $file;
+        require __DIR__ . '/../../../views/expertise/emails/' . $file;
         return (string) ob_get_contents();
     } finally {
         ob_end_clean();
@@ -176,7 +176,7 @@ function handleExpertiseRequest(PDO $db): void
         } catch (InvalidArgumentException $exception) {
             http_response_code(422);
             $errorMessage = $exception->getMessage();
-            require __DIR__ . '/../../views/expertise/request.php';
+            require __DIR__ . '/../../../views/expertise/request.php';
             return;
         }
 
@@ -188,7 +188,7 @@ function handleExpertiseRequest(PDO $db): void
             error_log('Erreur pendant la création d’une expertise.');
             http_response_code(500);
             $errorMessage = 'Impossible d’enregistrer votre demande.';
-            require __DIR__ . '/../../views/expertise/request.php';
+            require __DIR__ . '/../../../views/expertise/request.php';
             return;
         }
 
@@ -206,7 +206,7 @@ function handleExpertiseRequest(PDO $db): void
             : 'Votre demande est enregistrée, mais l’e-mail n’a pas pu être envoyé.');
     }
 
-    require __DIR__ . '/../../views/expertise/request.php';
+    require __DIR__ . '/../../../views/expertise/request.php';
 }
 
 
@@ -234,7 +234,7 @@ function handleExpertiseTracking(PDO $db): void
         expertiseFail(500, 'Impossible de charger les demandes.');
     }
 
-    require __DIR__ . '/../../views/expertise/tracking.php';
+    require __DIR__ . '/../../../views/expertise/tracking.php';
 }
 
 
@@ -266,7 +266,7 @@ function expertiseCertificatePath(string $number): string
         throw new RuntimeException('Numéro de certificat invalide.');
     }
 
-    $directory = dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . 'storage'
+    $directory = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'storage'
         . DIRECTORY_SEPARATOR . 'certificates';
 
     // Ce dossier doit exister et ne pas rediriger vers un autre emplacement.
@@ -455,7 +455,7 @@ function handleExpertiseCertificate(PDO $db): void
     $role = $actor['role_name'];
     $successMessage = expertiseTakeMessage();
 
-    require __DIR__ . '/../../views/expertise/certificate.php';
+    require __DIR__ . '/../../../views/expertise/certificate.php';
 }
 
 
@@ -491,7 +491,7 @@ function handleExpertiseNotification(PDO $db): void
             : 'Le certificat est enregistré, mais l’e-mail n’a pas pu être envoyé.', $expertiseId);
     }
 
-    require __DIR__ . '/../../views/expertise/notification.php';
+    require __DIR__ . '/../../../views/expertise/notification.php';
 }
 
 

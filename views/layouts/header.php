@@ -9,7 +9,7 @@ if ($navigationRole === null && is_int($navigationUserId) && $navigationUserId >
         if (!isset($db)) {
             require __DIR__ . '/../../config/database.php';
         }
-        require_once __DIR__ . '/../../models/expertise/expertiseModel.php';
+        require_once __DIR__ . '/../../models/admin/expertise/expertiseModel.php';
 
         $navigationAccount = getExpertiseAccountById($db, $navigationUserId);
         if ($navigationAccount !== false && (int) $navigationAccount['role_id'] === ($_SESSION['role_id'] ?? null)) {

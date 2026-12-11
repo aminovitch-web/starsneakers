@@ -39,6 +39,9 @@ $isConnected = isset($_SESSION['user_id']);
             <a href="<?= $sitePublicPath ?>?page=contentcreator">
                 Ajouter un produit
             </a>
+            <a href="<?= $sitePublicPath ?>?page=contentcreatorEdit">
+                Modifier un produit
+            </a>
 
         <?php endif; ?>
 

@@ -90,6 +90,10 @@ switch ($page) {
         handleContentCreator($db);
         break;
 
+    case 'contentcreatorEdit':
+        handleContentCreatorEdit($db);
+        break;
+
 
 
     // ========================================

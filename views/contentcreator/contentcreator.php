@@ -38,6 +38,16 @@
 
         <fieldset>
             <legend>Joueur</legend>
+            <label class="full-width" for="player_id">Joueur associé
+                <select id="player_id" name="player_id">
+                    <option value="">Créer un nouveau joueur</option>
+                    <?php foreach ($players as $existingPlayer): ?>
+                        <option value="<?= (int) $existingPlayer['id'] ?>" <?= (string) $existingPlayer['id'] === $formData['player_id'] ? 'selected' : '' ?>><?= htmlspecialchars($existingPlayer['first_name'] . ' ' . $existingPlayer['last_name'] . (!empty($existingPlayer['team_name']) ? ' — ' . $existingPlayer['team_name'] : ''), ENT_QUOTES, 'UTF-8') ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </label>
+            <div class="full-width" id="new-player-fields">
+            <div class="creator-form" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
             <label for="first_name">Prénom
                 <input id="first_name" name="first_name" maxlength="100" value="<?= htmlspecialchars($formData['first_name'], ENT_QUOTES, 'UTF-8') ?>" required>
             </label>
@@ -58,6 +68,8 @@
             <label class="full-width" for="player_image_pub">Image publicitaire du joueur (image_pub)
                 <input id="player_image_pub" type="file" name="player_image_pub" accept="image/jpeg,image/png,image/webp" required>
             </label>
+            </div>
+            </div>
         </fieldset>
 
         <fieldset>
@@ -95,8 +107,25 @@
             </label>
         </fieldset>
 
-        <button type="submit">Ajouter le joueur et le produit</button>
+        <button type="submit">Ajouter la sneaker</button>
     </form>
+    <p><a href="?page=contentcreatorEdit">Modifier un joueur ou un produit existant</a></p>
 </main>
+<script>
+    const playerSelector = document.getElementById('player_id');
+    const newPlayerFields = document.getElementById('new-player-fields');
+    const playerOnlyInputs = newPlayerFields.querySelectorAll('input, select');
+
+    function updatePlayerFields() {
+        const creatingPlayer = playerSelector.value === '';
+        newPlayerFields.hidden = !creatingPlayer;
+        playerOnlyInputs.forEach((field) => {
+            field.required = creatingPlayer;
+        });
+    }
+
+    playerSelector.addEventListener('change', updatePlayerFields);
+    updatePlayerFields();
+</script>
 </body>
 </html>

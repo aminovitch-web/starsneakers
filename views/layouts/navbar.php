@@ -34,6 +34,12 @@ $isConnected = isset($_SESSION['user_id']);
                 Gestion des expertises
             </a>
 
+        <?php elseif ($navigationRole === 'content_creator'): ?>
+
+            <a href="<?= $sitePublicPath ?>?page=contentcreator">
+                Ajouter un produit
+            </a>
+
         <?php endif; ?>
 
         <?php if (isset($_SESSION['csrfToken'])): ?>

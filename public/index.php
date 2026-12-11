@@ -5,6 +5,7 @@ session_start();
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../controllers/account/authController.php';
 require_once __DIR__ . '/../controllers/admin/expertise/expertiseController.php';
+require_once __DIR__ . '/../controllers/admin/contentcreator/contentcreatorController.php';
 require_once __DIR__ . '/../controllers/cart/cartController.php';
 require_once __DIR__ . '/../controllers/whishlist/whislistController.php';
 require_once __DIR__ . '/../controllers/catalog/catalogController.php';
@@ -83,6 +84,10 @@ switch ($page) {
 
     case 'expertiseDownload':
         handleExpertiseDownload($db);
+        break;
+
+    case 'contentcreator':
+        handleContentCreator($db);
         break;
 
 

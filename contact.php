@@ -8,8 +8,8 @@
 
     <title>Contact - StarSneakers</title>
 
-    <link rel="stylesheet" href="commun.css">
-    <link rel="stylesheet" href="contact.css">
+    <link rel="stylesheet" href="public/style/commun.css">
+    <link rel="stylesheet" href="public/style/contact.css">
 </head>
 
 <body class="page-contact">

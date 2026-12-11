@@ -8,8 +8,8 @@
 
     <title>À propos - StarSneakers</title>
 
-    <link rel="stylesheet" href="commun.css">
-    <link rel="stylesheet" href="a-propos.css?v=2">
+    <link rel="stylesheet" href="public/style/commun.css">
+    <link rel="stylesheet" href="public/style/a-propos.css?v=2">
 </head>
 
 <body class="page-a-propos">

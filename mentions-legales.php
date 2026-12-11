@@ -8,8 +8,8 @@
 
     <title>Mentions légales - StarSneakers</title>
 
-    <link rel="stylesheet" href="commun.css">
-    <link rel="stylesheet" href="mention-legales.css">
+    <link rel="stylesheet" href="public/style/commun.css">
+    <link rel="stylesheet" href="public/style/mention-legales.css">
 </head>
 
 <body class="page-mentions">

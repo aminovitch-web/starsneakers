@@ -7,6 +7,14 @@ require_once __DIR__ . '/../../models/catalog/teamModel.php';
 
 function handleCatalog(PDO $db): void
 {
+    $teams = getAllTeams($db);
+    $players = getAllPlayers($db);
+    $sneakers = getAllSneakers($db);
+    require __DIR__ . '/../../views/catalog/AllCatalog.php';
+}
+
+function handleSneakers(PDO $db): void
+{
     $sneakers = getAllSneakers($db);
     require __DIR__ . '/../../views/catalog/sneakers.php';
 }

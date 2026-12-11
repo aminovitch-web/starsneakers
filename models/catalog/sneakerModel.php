@@ -1,7 +1,7 @@
 <?php 
 function getAllSneakers(PDO $db): array
 {
-    $query = "SELECT id, image, name FROM products";
+    $query = "SELECT id, image, name FROM products WHERE is_active = 1 ORDER BY name";
     $stmt = $db->prepare($query);
     $stmt->execute();
 

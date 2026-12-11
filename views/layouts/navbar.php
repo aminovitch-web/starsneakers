@@ -57,14 +57,13 @@ $isConnected = isset($_SESSION['user_id']);
         <a href="<?= $sitePublicPath ?>?page=register">S'inscrire</a>
 
          
-        <a href="<?= $sitePublicPath ?>?page=catalog">Catalogue</a>    
+        <a href="<?= $sitePublicPath ?>?page=sneakers">Sneakers</a>    
 
         <a href="<?= $sitePublicPath ?>?page=players">Joueurs</a>
 
         <a href="<?= $sitePublicPath ?>?page=teams">Équipes</a>
 
-      
-
+    <a href="<?= $sitePublicPath ?>?page=allCatalog">Catalogue complet</a>
 
     <?php endif; ?>
 

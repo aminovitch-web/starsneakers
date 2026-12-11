@@ -89,7 +89,13 @@ switch ($page) {
     // ========================================
    
     case 'catalog':
+    case 'allCatalog':
         handleCatalog($db);
+        break;
+
+
+    case 'sneakers':
+        handleSneakers($db);
         break;
 
     case 'sneakerDetail':

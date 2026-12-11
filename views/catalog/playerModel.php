@@ -6,15 +6,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= $player ? 'Sneakers de ' . htmlspecialchars($player['first_name'] . ' ' . $player['last_name'], ENT_QUOTES, 'UTF-8') : 'Joueur introuvable' ?></title>
+    <link rel="stylesheet" href="style/carrousels.css">
+    <script src="js/carroussel.js" defer></script>
     <style>
-        .player-page, .sneaker-list { width: min(1100px, 92%); margin: 2rem auto; }
+        .player-page { margin: 2rem auto; }
         .player-heading { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 2rem; }
         .player-heading img { width: 110px; height: 110px; object-fit: cover; border-radius: 50%; }
-        .sneaker-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; }
-        .sneaker-card { padding: 1rem; border: 1px solid #ddd; border-radius: 12px; }
-        .sneaker-card img { width: 100%; height: 220px; object-fit: contain; }
-        .sneaker-card h2 { margin: .5rem 0; }
-        .sneaker-price { font-weight: 700; }
+        .sneaker-card { flex-basis: clamp(240px, 34vw, 320px); color: inherit; }
+        .sneaker-card a { color: inherit; text-decoration: none; }
+        .sneaker-card img { height: 180px; }
+        .sneaker-card h2 { margin: .5rem 0; font-size: 1.1rem; }
+        .sneaker-price { font-weight: 700; margin: .5rem 0; }
     </style>
 </head>
 <body>
@@ -32,19 +34,22 @@
         <?php if (empty($sneakers)): ?>
             <p>Aucune sneaker disponible pour ce joueur.</p>
         <?php else: ?>
-            <section class="sneaker-list" aria-label="Sneakers du joueur">
-                <?php foreach ($sneakers as $sneaker): ?>
-                    <article class="sneaker-card">
-                        <a href="?page=sneakerDetail&amp;id=<?= (int) $sneaker['id'] ?>">
-                            <img src="<?= htmlspecialchars($sneaker['image'], ENT_QUOTES, 'UTF-8') ?>"
-                                 alt="<?= htmlspecialchars($sneaker['name'], ENT_QUOTES, 'UTF-8') ?>">
-                        </a>
-                        <h2><a href="?page=sneakerDetail&amp;id=<?= (int) $sneaker['id'] ?>"><?= htmlspecialchars($sneaker['name'], ENT_QUOTES, 'UTF-8') ?></a></h2>
-                        <p class="sneaker-price">Prix : <?= htmlspecialchars((string) $sneaker['price'], ENT_QUOTES, 'UTF-8') ?> €</p>
-                        <p><?= nl2br(htmlspecialchars($sneaker['description'] ?? '', ENT_QUOTES, 'UTF-8')) ?></p>
-                    </article>
-                <?php endforeach; ?>
-            </section>
+            <div class="carousel">
+                <button class="bouton-carousel" type="button" onclick="defiler('player-sneakers', -1)" aria-label="Défiler les sneakers vers la gauche">&#10094;</button>
+                <div class="carousel-track" id="player-sneakers" aria-label="Sneakers du joueur">
+                    <?php foreach ($sneakers as $sneaker): ?>
+                        <article class="carousel-card sneaker-card">
+                            <a href="?page=sneakerDetail&amp;id=<?= (int) $sneaker['id'] ?>">
+                                <img src="<?= htmlspecialchars($sneaker['image'], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($sneaker['name'], ENT_QUOTES, 'UTF-8') ?>">
+                                <h2><?= htmlspecialchars($sneaker['name'], ENT_QUOTES, 'UTF-8') ?></h2>
+                            </a>
+                            <p class="sneaker-price">Prix : <?= htmlspecialchars((string) $sneaker['price'], ENT_QUOTES, 'UTF-8') ?> €</p>
+                            <p><?= nl2br(htmlspecialchars($sneaker['description'] ?? '', ENT_QUOTES, 'UTF-8')) ?></p>
+                        </article>
+                    <?php endforeach; ?>
+                </div>
+                <button class="bouton-carousel" type="button" onclick="defiler('player-sneakers', 1)" aria-label="Défiler les sneakers vers la droite">&#10095;</button>
+            </div>
         <?php endif; ?>
     <?php endif; ?>
 </main>

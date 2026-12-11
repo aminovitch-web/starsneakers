@@ -21,7 +21,8 @@ function getExpertiseAccountById(PDO $db, int $userId): array|false
 
 function getExpertisesByClientId(PDO $db, int $clientId): array
 {
-    $sql = "SELECT e.id, e.brand, e.model, e.size, e.description, e.status
+    $sql = "SELECT e.id, e.brand, e.model, e.size, e.description, e.status,
+                   e.result, e.observations
             FROM expertise e
             INNER JOIN `request` r ON r.expertise_id = e.id
             WHERE r.user_id = :user_id
@@ -36,7 +37,8 @@ function getExpertisesByClientId(PDO $db, int $clientId): array
 
 function getExpertisesByExpertId(PDO $db, int $expertId): array
 {
-    $sql = "SELECT e.id, e.brand, e.model, e.size, e.description, e.status
+    $sql = "SELECT e.id, e.brand, e.model, e.size, e.description, e.status,
+                   e.result, e.observations
             FROM expertise e
             INNER JOIN assess a ON a.expertise_id = e.id
             WHERE a.user_id = :user_id
@@ -76,7 +78,8 @@ function getExpertiseForActor(PDO $db, int $expertiseId, int $userId, string $ro
         return false;
     }
 
-    $sql = "SELECT e.id, e.brand, e.model, e.size, e.description, e.status
+    $sql = "SELECT e.id, e.brand, e.model, e.size, e.description, e.status,
+                   e.result, e.observations
             FROM expertise e
             INNER JOIN $relation a ON a.expertise_id = e.id
             WHERE e.id = :expertise_id AND a.user_id = :user_id";
@@ -305,7 +308,9 @@ function updateExpertiseStatus(
     PDO $db,
     int $expertiseId,
     int $expertId,
-    string $newStatus
+    string $newStatus,
+    ?string $result = null,
+    ?string $observations = null
 ): bool {
     // Vérifie qu'une transaction est active.
     if (!$db->inTransaction()) {
@@ -326,9 +331,27 @@ function updateExpertiseStatus(
         )
     };
 
+    $fields = 'e.status = :new_status';
+    $parameters = [
+        'new_status' => $newStatus,
+        'expertise_id' => $expertiseId,
+        'previous_status' => $previousStatus,
+        'user_id' => $expertId
+    ];
+
+    if ($newStatus === 'completed') {
+        if (!in_array($result, ['authentic', 'not_authentic'], true) || $observations === null) {
+            throw new InvalidArgumentException('Le résultat et les observations sont requis.');
+        }
+
+        $fields .= ', e.result = :result, e.observations = :observations';
+        $parameters['result'] = $result;
+        $parameters['observations'] = $observations;
+    }
+
     // Vérifie le statut actuel et l'attribution de l'expert.
     $sql = "UPDATE expertise e
-            SET e.status = :new_status
+            SET $fields
             WHERE e.id = :expertise_id
               AND e.status = :previous_status
               AND EXISTS (
@@ -342,14 +365,14 @@ function updateExpertiseStatus(
                     AND u.email_verification_date IS NOT NULL
               )";
 
-    $stmt = $db->prepare($sql);
+    if ($result === 'not_authentic') {
+        $sql .= " AND NOT EXISTS (
+                      SELECT 1 FROM `make` m WHERE m.expertise_id = e.id
+                  )";
+    }
 
-    $stmt->execute([
-        'new_status' => $newStatus,
-        'expertise_id' => $expertiseId,
-        'previous_status' => $previousStatus,
-        'user_id' => $expertId
-    ]);
+    $stmt = $db->prepare($sql);
+    $stmt->execute($parameters);
 
     return $stmt->rowCount() === 1;
 }

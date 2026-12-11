@@ -11,6 +11,11 @@ $statusLabels = [
     'completed' => 'Terminée'
 ];
 
+$resultLabels = [
+    'authentic' => 'Authentique',
+    'not_authentic' => 'Non authentique'
+];
+
 // Indexe les certificats du client par identifiant d'expertise.
 $certificatesByExpertise = array_column($certificates, null, 'expertise_id');
 ?>
@@ -64,13 +69,23 @@ $certificatesByExpertise = array_column($certificates, null, 'expertise_id');
         <?php endif; ?>
 
         <?php foreach ($expertises as $item): ?>
-            <?php $id = (int) $item['id']; ?>
+            <?php
+            $id = (int) $item['id'];
+            $result = $item['result'] ?? null;
+            ?>
             <article>
                 <h3>Demande n° <?= $id ?></h3>
                 <p><?= $escape($item['brand']) ?> <?= $escape($item['model']) ?></p>
                 <p>Pointure : <?= $escape($item['size']) ?></p>
                 <p>Description : <?= nl2br($escape($item['description'])) ?></p>
                 <p>Statut : <?= $escape($statusLabels[$item['status']] ?? 'Inconnu') ?></p>
+
+                <?php if ($item['status'] === 'completed' && isset($resultLabels[$result])): ?>
+                    <p>Résultat <strong><?= $resultLabels[$result] ?></strong></p>
+                    <?php if (($item['observations'] ?? '') !== ''): ?>
+                        <p>Observations : <?= nl2br($escape($item['observations'])) ?></p>
+                    <?php endif; ?>
+                <?php endif; ?>
 
                 <?php if ($role === 'expert' && $item['status'] === 'in_progress'): ?>
                     <form method="post" action="?page=expertiseCompletion">
@@ -83,18 +98,18 @@ $certificatesByExpertise = array_column($certificates, null, 'expertise_id');
                                 Authentique
                             </label><br>
                             <label>
-                                <input type="radio" name="result" value="not_authentic" disabled>
-                                Non authentique (indisponible actuellement)
+                                <input type="radio" name="result" value="not_authentic">
+                                Non authentique
                             </label>
                             <p>
                                 <label for="observations-<?= $id ?>">Observations (350 caractères maximum)</label><br>
                                 <textarea id="observations-<?= $id ?>" name="observations"
                                           rows="4" maxlength="350" required></textarea>
                             </p>
-                            <button type="submit">Finaliser et créer le certificat</button>
+                            <button type="submit">Finaliser l’expertise</button>
                         </fieldset>
                     </form>
-                <?php elseif ($item['status'] === 'completed'): ?>
+                <?php elseif ($item['status'] === 'completed' && $result !== 'not_authentic'): ?>
                     <?php if ($role === 'expert' || isset($certificatesByExpertise[$id])): ?>
                         <p><a href="?page=expertiseCertificate&amp;id=<?= $id ?>">Consulter le certificat</a></p>
                     <?php else: ?>

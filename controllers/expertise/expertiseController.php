@@ -287,7 +287,7 @@ function expertisePdfLines(string $text): array
 }
 
 
-// Finalise une expertise positive et enregistre son certificat.
+// Enregistre le verdict et génère le certificat pour une paire authentique.
 function handleExpertiseCompletion(PDO $db): void
 {
     $actor = requireExpertiseActor($db, ['expert'], ['POST']);
@@ -313,21 +313,12 @@ function handleExpertiseCompletion(PDO $db): void
         expertiseFail(409, 'Cette expertise n’est pas en cours.');
     }
 
-    // Ne jamais assimiler l'absence de certificat à une décision négative.
-    // La persistance des résultats négatifs reste à définir avec l'équipe.
-    if ($result === 'not_authentic') {
-        expertiseFail(409, 'Le résultat négatif ne peut pas encore être enregistré durablement.');
-    }
-
-    // Proposition : observations destinées au client conservées dans le PDF positif.
     try {
         $observations = expertiseReadText('observations', 350);
     } catch (InvalidArgumentException $exception) {
         expertiseFail(422, $exception->getMessage());
     }
 
-    $number = 'SS-' . gmdate('Y') . '-' . str_pad((string) $expertiseId, 4, '0', STR_PAD_LEFT);
-    $pdfPath = 'storage/certificates/' . $number . '.pdf';
     $absolutePath = null;
     $ownsFile = false;
     $commitAttempted = false;
@@ -335,46 +326,56 @@ function handleExpertiseCompletion(PDO $db): void
     try {
         $db->beginTransaction();
 
-        // Le modèle verrouille la demande et contrôle l'attribution de l'expert.
-        createCertificate($db, $expertiseId, $expertId, $number, $pdfPath);
+        if ($result === 'authentic') {
+            $number = 'SS-' . gmdate('Y') . '-' . str_pad((string) $expertiseId, 4, '0', STR_PAD_LEFT);
+            $pdfPath = 'storage/certificates/' . $number . '.pdf';
 
-        // Relit les données après verrouillage et contrôle le destinataire unique.
-        $expertise = getExpertiseForActor($db, $expertiseId, $expertId, 'expert');
-        $recipient = getExpertiseRecipient($db, $expertiseId);
-        $certificate = getCertificateByNumber($db, $number);
+            // Le modèle verrouille la demande et contrôle l'attribution de l'expert.
+            createCertificate($db, $expertiseId, $expertId, $number, $pdfPath);
 
-        if ($expertise === false || $recipient === false || $certificate === false) {
-            throw new RuntimeException('Données de certification incohérentes.');
+            // Relit les données après verrouillage et contrôle le destinataire unique.
+            $expertise = getExpertiseForActor($db, $expertiseId, $expertId, 'expert');
+            $recipient = getExpertiseRecipient($db, $expertiseId);
+            $certificate = getCertificateByNumber($db, $number);
+
+            if ($expertise === false || $recipient === false || $certificate === false) {
+                throw new RuntimeException('Données de certification incohérentes.');
+            }
+
+            $absolutePath = expertiseCertificatePath($number);
+
+            // Réserve un fichier neuf : ne jamais écraser un PDF existant.
+            $handle = @fopen($absolutePath, 'xb');
+            if ($handle === false) {
+                throw new RuntimeException('Impossible de réserver le fichier PDF.');
+            }
+            $ownsFile = true;
+            fclose($handle);
+
+            $lines = [
+                'Numéro : ' . $number,
+                ...expertisePdfLines('Marque : ' . $expertise['brand']),
+                ...expertisePdfLines('Modèle : ' . $expertise['model']),
+                ...expertisePdfLines('Pointure : ' . $expertise['size']),
+                'Conclusion : Authentique',
+                'Date : ' . $certificate['date'],
+                'Observations :',
+                ...expertisePdfLines($observations)
+            ];
+
+            createCertificatePdf($absolutePath, $lines);
+            clearstatcache(true, $absolutePath);
+            if (!is_file($absolutePath) || filesize($absolutePath) <= 0) {
+                throw new RuntimeException('Certificat PDF incomplet.');
+            }
         }
 
-        $absolutePath = expertiseCertificatePath($number);
+        if (!updateExpertiseStatus($db, $expertiseId, $expertId, 'completed', $result, $observations)) {
+            if ($result === 'not_authentic') {
+                $db->rollBack();
+                expertiseFail(409, 'Cette expertise n’est plus disponible pour la finalisation.');
+            }
 
-        // Réserve un fichier neuf : ne jamais écraser un PDF existant.
-        $handle = @fopen($absolutePath, 'xb');
-        if ($handle === false) {
-            throw new RuntimeException('Impossible de réserver le fichier PDF.');
-        }
-        $ownsFile = true;
-        fclose($handle);
-
-        $lines = [
-            'Numéro : ' . $number,
-            ...expertisePdfLines('Marque : ' . $expertise['brand']),
-            ...expertisePdfLines('Modèle : ' . $expertise['model']),
-            ...expertisePdfLines('Pointure : ' . $expertise['size']),
-            'Conclusion : Authentique',
-            'Date : ' . $certificate['date'],
-            'Observations :',
-            ...expertisePdfLines($observations)
-        ];
-
-        createCertificatePdf($absolutePath, $lines);
-        clearstatcache(true, $absolutePath);
-        if (!is_file($absolutePath) || filesize($absolutePath) <= 0) {
-            throw new RuntimeException('Certificat PDF incomplet.');
-        }
-
-        if (!updateExpertiseStatus($db, $expertiseId, $expertId, 'completed')) {
             throw new RuntimeException('Impossible de finaliser l’expertise.');
         }
 
@@ -402,6 +403,10 @@ function handleExpertiseCompletion(PDO $db): void
         expertiseFail(500, 'La finalisation a échoué ou son état doit être vérifié.');
     }
 
+    if ($result === 'not_authentic') {
+        expertiseRedirect('expertiseTracking', 'Expertise terminée. La paire a été déclarée non authentique.');
+    }
+
     expertiseRedirect('expertiseNotification', 'Le certificat a été créé.', $expertiseId);
 }
 
@@ -414,7 +419,9 @@ function loadAccessibleExpertiseCertificate(PDO $db, array $actor, int $expertis
         $expertise = getExpertiseForActor(
             $db, $expertiseId, (int) $actor['id'], $actor['role_name']
         );
-        $certificate = $expertise !== false && $expertise['status'] === 'completed'
+        $certificate = $expertise !== false
+            && $expertise['status'] === 'completed'
+            && $expertise['result'] !== 'not_authentic'
             ? getCertificateByExpertiseId($db, $expertiseId)
             : false;
 

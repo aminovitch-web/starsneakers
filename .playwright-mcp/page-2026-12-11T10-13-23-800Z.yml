@@ -1,0 +1,25 @@
+- generic [active] [ref=f4e1]:
+  - banner [ref=f4e2]:
+    - link "Accueil Star Sneakers" [ref=f4e3] [cursor=pointer]:
+      - /url: "?page=home"
+      - img "Star Sneakers" [ref=f4e4]
+  - navigation "Navigation principale" [ref=f4e5]:
+    - link "Accueil" [ref=f4e6] [cursor=pointer]:
+      - /url: "?page=home"
+    - link "Se connecter" [ref=f4e7] [cursor=pointer]:
+      - /url: "?page=login"
+    - link "S'inscrire" [ref=f4e8] [cursor=pointer]:
+      - /url: "?page=register"
+    - link "Sneakers" [ref=f4e9] [cursor=pointer]:
+      - /url: "?page=sneakers"
+    - link "Joueurs" [ref=f4e10] [cursor=pointer]:
+      - /url: "?page=players"
+    - link "Équipes" [ref=f4e11] [cursor=pointer]:
+      - /url: "?page=teams"
+    - link "Catalogue complet" [ref=f4e12] [cursor=pointer]:
+      - /url: "?page=allCatalog"
+  - main [ref=f4e13]:
+    - heading "Bienvenue sur Star Sneakers" [level=1] [ref=f4e14]
+    - paragraph [ref=f4e15]: Découvrez notre catalogue de sneakers et notre service d'expertise.
+  - contentinfo [ref=f4e16]:
+    - paragraph [ref=f4e17]: © 2026 Star Sneakers. Tous droits réservés.

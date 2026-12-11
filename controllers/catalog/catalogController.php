@@ -2,6 +2,7 @@
 
 require_once __DIR__ . '/../../models/catalog/sneakerModel.php';
 require_once __DIR__ . '/../../models/catalog/playerModel.php';
+require_once __DIR__ . '/../../models/catalog/teamModel.php';
 
 
 function handleCatalog(PDO $db): void
@@ -19,6 +20,19 @@ function handlePlayers(PDO $db): void
 {
     $players = getAllPlayers($db);
     require __DIR__ . '/../../views/catalog/players.php';
+}
+
+function handleTeams(PDO $db): void
+{
+    $teams = getAllTeams($db);
+    require __DIR__ . '/../../views/catalog/teams.php';
+}
+
+function handleTeamPlayers(PDO $db, int $teamId): void
+{
+    $team = getTeamById($db, $teamId);
+    $players = $team === null ? [] : getPlayersByTeamId($db, $teamId);
+    require __DIR__ . '/../../views/catalog/teamPlayers.php';
 }
 function handleAllSneakersbyPlayerId(PDO $db, int $playerId): void
 {

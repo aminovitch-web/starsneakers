@@ -64,6 +64,8 @@ $isConnected = isset($_SESSION['user_id']);
 
         <a href="<?= $sitePublicPath ?>?page=players">Joueurs</a>
 
+        <a href="<?= $sitePublicPath ?>?page=teams">Équipes</a>
+
         <a href="<?= $sitePublicPath ?>?page=playerModel&id=1">sneakers du joueur</a>
 
 

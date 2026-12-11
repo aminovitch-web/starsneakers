@@ -101,6 +101,15 @@ switch ($page) {
     handlePlayers($db);
     break;
 
+    case 'teams':
+        handleTeams($db);
+        break;
+
+    case 'teamPlayers':
+        $teamId = isset($_GET['id']) ? (int) $_GET['id'] : 0;
+        handleTeamPlayers($db, $teamId);
+        break;
+
     case 'sneakersbyplayer':
         $playerId = isset($_GET['id']) ? (int)$_GET['id'] : 0;
         handleAllSneakersbyPlayerId($db, $playerId);

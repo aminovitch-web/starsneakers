@@ -188,6 +188,10 @@ switch ($page) {
 
         break;
 
+    case 'about':
+        require __DIR__ . '/../views/about.php';
+        break;
+
      case 'legalnotice':
         require __DIR__ . '/../views/legalnotice.php';
         

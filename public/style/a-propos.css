@@ -19,6 +19,23 @@ body.page-a-propos {
     flex-direction: column;
 }
 
+.page-a-propos nav[aria-label="Navigation principale"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    padding: 12px 4%;
+}
+
+.page-a-propos nav[aria-label="Navigation principale"] a,
+.page-a-propos .site-footer a {
+    color: #ffffff;
+}
+
+.page-a-propos .site-footer {
+    padding: 12px 4%;
+}
+
 
 /* ==========================
    HEADER

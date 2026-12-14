@@ -11,6 +11,23 @@ body {
     font-family: Arial, Helvetica, sans-serif;
 }
 
+nav[aria-label="Navigation principale"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    padding: 12px 4%;
+}
+
+nav[aria-label="Navigation principale"] a,
+.site-footer a {
+    color: #ffffff;
+}
+
+.site-footer {
+    padding: 12px 4%;
+}
+
 .a-propos {
     width: 90%;
     max-width: 1400px;

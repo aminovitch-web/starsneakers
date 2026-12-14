@@ -50,6 +50,50 @@
     font-size: 1rem;
 }
 
+.catalog-search-form {
+    margin: 1.5rem 0;
+}
+
+.catalog-search-form label {
+    display: block;
+    margin-bottom: .5rem;
+    font-weight: bold;
+}
+
+.catalog-search-controls {
+    display: flex;
+    gap: .5rem;
+}
+
+.catalog-search-controls input {
+    box-sizing: border-box;
+    min-width: 0;
+    flex: 1;
+    padding: .7rem;
+    border: 1px solid #aaa;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.catalog-search-controls button {
+    padding: .7rem 1rem;
+    border: 1px solid #222;
+    border-radius: 6px;
+    background: #222;
+    color: #fff;
+    cursor: pointer;
+}
+
+.catalog-search-status {
+    min-height: 1.25rem;
+    margin: .5rem 0 0;
+}
+
+.team-card[hidden],
+.carousel-card[hidden] {
+    display: none !important;
+}
+
 .product-actions button,
 .shop-page button {
     padding: .55rem .85rem;

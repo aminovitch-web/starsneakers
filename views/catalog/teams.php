@@ -1,16 +1,17 @@
-<?php require __DIR__ . '/../layouts/header.php'; ?>
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Équipes NBA</title>
+    <script src="js/catalogSearch.js" defer></script>
 </head>
 <body>
+<?php require __DIR__ . '/../layouts/header.php'; ?>
 <main class="teams-page">
     <h1>Équipes NBA</h1>
     <p>Sélectionnez un logo pour découvrir les joueurs de l’équipe.</p>
+    <?php require __DIR__ . '/../layouts/searchbarTeam.php'; ?>
 
     <?php if (empty($teams)): ?>
         <p>Aucune équipe disponible.</p>

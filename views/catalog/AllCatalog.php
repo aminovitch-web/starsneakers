@@ -19,6 +19,12 @@
         .catalog-section .carousel-card img { display: block; width: 100%; height: 170px; object-fit: contain; }
         .all-catalog .bouton-carousel { flex: 0 0 42px; height: 42px; border: 1px solid #aaa; border-radius: 50%; background: #fff; cursor: pointer; }
         .all-catalog .product-actions { justify-content: center; }
+        .catalog-search { width: min(700px, 92%); margin: 1.5rem auto; }
+        .catalog-search label { display: block; margin-bottom: .5rem; font-weight: bold; }
+        .catalog-search input { box-sizing: border-box; min-width: 0; flex: 1; padding: .75rem; border: 1px solid #aaa; border-radius: 6px; font-size: 1rem; }
+        .catalog-search button { padding: .75rem 1rem; border: 0; border-radius: 6px; background: #222; color: #fff; cursor: pointer; }
+        .catalog-search-status { width: min(700px, 92%); margin: -.5rem auto 1rem; }
+        .catalog-section .carousel-card[hidden] { display: none; }
         @media (max-width: 600px) {
             .all-catalog .carousel { width: 96%; gap: .35rem; }
             .catalog-section .carousel-card { flex-basis: 155px; }
@@ -30,6 +36,17 @@
 <?php require __DIR__ . '/../layouts/header.php'; ?>
 <main class="all-catalog">
     <h1 class="catalog-section" style="width:min(1100px,92%);margin:2rem auto 0">Catalogue Star Sneakers</h1>
+
+    <div class="catalog-search">
+        <form id="catalog-search-form" role="search">
+            <label for="catalog-search-input">Rechercher un joueur, une équipe ou une sneaker</label>
+            <div style="display:flex;gap:.5rem">
+                <input type="search" id="catalog-search-input" placeholder="Exemple : Lakers, Jordan, Nike…" autocomplete="off">
+                <button type="submit">Rechercher</button>
+            </div>
+        </form>
+    </div>
+    <p class="catalog-search-status" id="catalog-search-status" aria-live="polite"></p>
 
     <section class="catalog-section" aria-labelledby="teams-title">
         <h2 id="teams-title">Équipes</h2>
@@ -97,5 +114,7 @@
         </div>
     </section>
 </main>
+<?php require __DIR__ . '/../layouts/searchbarCatalog.php'; ?>
+
 </body>
 </html>

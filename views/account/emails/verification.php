@@ -12,11 +12,11 @@
 
     <p>Merci pour votre inscription.</p>
 
-    <p>Pour activer votre compte, veuillez confirmer votre adresse e-mail.</p>
+    <p>Ouvrez le lien ci-dessous, puis confirmez votre adresse sur la page qui s’affiche.</p>
 
     <p>
-        <a href="<?= htmlspecialchars($verificationLink) ?>">
-            Confirmer mon adresse e-mail
+        <a href="<?= htmlspecialchars($verificationLink, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
+            Ouvrir la confirmation
         </a>
     </p>
 

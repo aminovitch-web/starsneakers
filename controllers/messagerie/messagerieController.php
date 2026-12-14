@@ -2,6 +2,7 @@
 
 require_once __DIR__ . '/../../models/messagerie/messagerieModel.php'; // Charge les requêtes SQL du module.
 require_once __DIR__ . '/../../models/admin/expertise/expertiseModel.php'; // Réutilise la vérification du compte et du rôle.
+require_once __DIR__ . '/../../models/account/userModel.php';
 require_once __DIR__ . '/../../services/mail.php';
 
 function messagerieFail(int $status, string $message): never // Termine une requête avec un statut HTTP contrôlé.
@@ -72,6 +73,127 @@ function messagerieRedirect(): never // Redirige après un envoi réussi pour é
     exit; // Interrompt la requête après la redirection.
 } // Termine la fonction de redirection.
 
+function handleContact(PDO $db): void
+{
+    $method = $_SERVER['REQUEST_METHOD'] ?? '';
+    if (!in_array($method, ['GET', 'POST'], true)) {
+        header('Allow: GET, POST');
+        messagerieFail(405, 'Méthode non autorisée.');
+    }
+
+    header('Cache-Control: no-store');
+    if (!isset($_SESSION['csrfToken']) || !is_string($_SESSION['csrfToken'])) {
+        $_SESSION['csrfToken'] = bin2hex(random_bytes(32));
+    }
+    $csrfToken = $_SESSION['csrfToken'];
+    $successMessage = $_SESSION['contact_flash'] ?? '';
+    unset($_SESSION['contact_flash']);
+    $errorMessage = '';
+    $subjectOptions = [
+        'commande' => 'Ma commande',
+        'sneakers' => 'Informations sur une paire',
+        'expertise' => 'Expertise et authentification',
+        'certificat' => 'Certificat d’authenticité',
+        'remboursement' => 'Retour et remboursement',
+        'autre' => 'Autre demande',
+    ];
+    $contactData = ['nom' => '', 'prenom' => '', 'email' => '', 'sujet' => '', 'message' => ''];
+    $contactIdentityLocked = false;
+    $clientUserId = null;
+
+    $sessionUserId = $_SESSION['user_id'] ?? null;
+    if (is_int($sessionUserId) && $sessionUserId > 0) {
+        try {
+            $actor = getExpertiseAccountById($db, $sessionUserId);
+            if ($actor !== false &&
+                (int) $actor['role_id'] === (int) ($_SESSION['role_id'] ?? 0) &&
+                $actor['role_name'] === 'client') {
+                $account = getActiveUserById($db, $sessionUserId);
+                if ($account !== false) {
+                    $clientUserId = $sessionUserId;
+                    $contactIdentityLocked = true;
+                    $contactData['nom'] = $account['last_name'];
+                    $contactData['prenom'] = $account['first_name'];
+                    $contactData['email'] = $account['email'];
+                }
+            }
+        } catch (Throwable $exception) {
+            error_log('Erreur pendant le chargement du formulaire de contact.');
+            http_response_code(500);
+            $errorMessage = 'Le formulaire de contact est momentanément indisponible.';
+        }
+    }
+
+    if ($method === 'POST' && $errorMessage === '') {
+        foreach (array_keys($contactData) as $field) {
+            $value = $_POST[$field] ?? '';
+            if (is_string($value) && mb_check_encoding($value, 'UTF-8')) {
+                $contactData[$field] = trim($value);
+            }
+        }
+
+        $submittedToken = $_POST['csrf_token'] ?? '';
+        if (!is_string($submittedToken) || !hash_equals($csrfToken, $submittedToken)) {
+            http_response_code(403);
+            $errorMessage = 'Le formulaire a expiré. Recharge la page et réessaie.';
+        } else {
+            try {
+                if ($contactIdentityLocked) {
+                    $account = getActiveUserById($db, (int) $clientUserId);
+                    if ($account === false) {
+                        throw new RuntimeException('Le compte connecté n’est plus disponible.');
+                    }
+                    $contactData['nom'] = $account['last_name'];
+                    $contactData['prenom'] = $account['first_name'];
+                    $contactData['email'] = $account['email'];
+                    $_POST['nom'] = $account['last_name'];
+                    $_POST['prenom'] = $account['first_name'];
+                    $_POST['email'] = $account['email'];
+                }
+
+                $lastName = messagerieReadText('nom', 100);
+                $firstName = messagerieReadText('prenom', 100);
+                $email = messagerieReadText('email', 254);
+                $subjectKey = messagerieReadText('sujet', 30);
+                $messageBody = messagerieReadText('message', 5000);
+                if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                    throw new InvalidArgumentException('Saisis une adresse e-mail valide.');
+                }
+                if (!isset($subjectOptions[$subjectKey])) {
+                    throw new InvalidArgumentException('Sélectionne un sujet valide.');
+                }
+                if (($_POST['confidentialite'] ?? '') !== '1') {
+                    throw new InvalidArgumentException('Confirme la lecture des informations de confidentialité.');
+                }
+
+                $guestName = trim($firstName . ' ' . $lastName);
+                createMessagingConversation(
+                    $db,
+                    $clientUserId,
+                    $subjectOptions[$subjectKey],
+                    $messageBody,
+                    $clientUserId === null ? $guestName : null,
+                    $clientUserId === null ? $email : null
+                );
+                $_SESSION['contact_flash'] = $clientUserId === null
+                    ? 'Merci, ton message a été transmis. Le service client pourra te répondre à l’adresse indiquée.'
+                    : 'Merci, ta demande a été enregistrée dans la messagerie de ton compte.';
+                header('Location: ?page=contact', true, 303);
+                exit;
+            } catch (InvalidArgumentException $exception) {
+                http_response_code(422);
+                $errorMessage = $exception->getMessage();
+            } catch (Throwable $exception) {
+                error_log('Erreur pendant l’enregistrement d’un message de contact.');
+                http_response_code(500);
+                $errorMessage = 'Ton message n’a pas pu être enregistré. Réessaie dans quelques instants.';
+            }
+        }
+    }
+
+    require __DIR__ . '/../../views/contact.php';
+}
+
 function sendMessagingReplyNotification(PDO $db, int $replyId, string $appUrl): bool
 {
     try {
@@ -81,7 +203,8 @@ function sendMessagingReplyNotification(PDO $db, int $replyId, string $appUrl): 
         }
 
         $ticketId = (int) $ticket['ticket_id'];
-        $ticketUrl = rtrim($appUrl, '/') . '/?page=messagerie#conversation-' . $ticketId;
+        $ticketUrl = rtrim($appUrl, '/') . '/?page=' .
+            ($ticket['client_user_id'] === null ? 'contact' : 'messagerie#conversation-' . $ticketId);
         ob_start();
         try {
             require __DIR__ . '/../../views/messagerie/emails/reply.php';

@@ -1,6 +1,7 @@
 <?php
 $escape = static fn (string $value): string => htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 $senderName = trim($ticket['sender_first_name'] . ' ' . $ticket['sender_last_name']);
+$isGuestTicket = ($ticket['client_user_id'] ?? null) === null;
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -24,7 +25,7 @@ $senderName = trim($ticket['sender_first_name'] . ' ' . $ticket['sender_last_nam
                             <h1 style="margin:0 0 20px;font-size:24px;line-height:1.25;overflow-wrap:anywhere;"><?= $escape($ticket['subject']) ?></h1>
 
                             <p style="margin:0 0 16px;">Bonjour <?= $escape($ticket['first_name']) ?>,</p>
-                            <p style="margin:0 0 16px;">Une nouvelle réponse est disponible dans votre messagerie.</p>
+                            <p style="margin:0 0 16px;"><?= $isGuestTicket ? 'Le service client a répondu à votre message.' : 'Une nouvelle réponse est disponible dans votre messagerie.' ?></p>
 
                             <div style="padding:16px;background:#eef3fb;border-left:4px solid #244e87;">
                                 <h2 style="margin:0 0 4px;font-size:18px;">Dernière réponse</h2>
@@ -38,7 +39,7 @@ $senderName = trim($ticket['sender_first_name'] . ' ' . $ticket['sender_last_nam
                             <?php endif; ?>
 
                             <p style="margin:24px 0 0;">
-                                <a href="<?= $escape($ticketUrl) ?>" style="display:inline-block;padding:11px 16px;background:#244e87;color:#ffffff;text-decoration:none;font-weight:bold;">Ouvrir mon ticket</a>
+                                <a href="<?= $escape($ticketUrl) ?>" style="display:inline-block;padding:11px 16px;background:#244e87;color:#ffffff;text-decoration:none;font-weight:bold;"><?= $isGuestTicket ? 'Contacter le service client' : 'Ouvrir mon ticket' ?></a>
                             </p>
                         </td>
                     </tr>

@@ -1,0 +1,17 @@
+.email-verification-page {
+    width: min(620px, 92%);
+    margin: clamp(40px, 9vh, 100px) auto;
+    padding: clamp(24px, 5vw, 46px);
+    border: 1px solid #343434;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #191919, #101010);
+    box-shadow: 0 24px 70px #0007;
+}
+.verification-eyebrow { margin: 0 0 10px; color: #d7b66b; font-size: .75rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+.email-verification-page h1 { margin: 0 0 14px; color: #f1d996; font-size: clamp(1.9rem, 5vw, 2.8rem); line-height: 1.1; }
+.email-verification-page > p:not(.verification-eyebrow) { color: #c4c4c4; }
+.email-verification-page form { margin: 22px 0; }
+.email-verification-page button { min-height: 48px; padding: 11px 18px; cursor: pointer; }
+.verification-note { padding-top: 15px; border-top: 1px solid #343434; color: #a9a9a9 !important; font-size: .82rem; }
+.verification-error { padding: 12px 14px; border: 1px solid #8d4242; border-radius: 8px; background: #211111; color: #ffc2c2; }
+.verification-link { color: #f1d996; }

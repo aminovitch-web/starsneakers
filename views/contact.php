@@ -33,6 +33,18 @@
         </section>
 
 
+        <?php if ($successMessage !== ''): ?>
+            <p class="contact-feedback contact-success" role="status">
+                <?= htmlspecialchars($successMessage, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>
+                <?php if ($contactIdentityLocked): ?>
+                    <a href="?page=messagerie">Consulter mes demandes</a>
+                <?php endif; ?>
+            </p>
+        <?php endif; ?>
+        <?php if ($errorMessage !== ''): ?>
+            <p class="contact-feedback contact-error" role="alert"><?= htmlspecialchars($errorMessage, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></p>
+        <?php endif; ?>
+
         <div class="conteneur-contact">
 
             <!-- PARTIE GAUCHE -->
@@ -115,6 +127,7 @@
                 <h2>Écrivez-nous</h2>
 
                 <form action="?page=contact" method="POST">
+                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
 
                     <div class="ligne-formulaire">
 
@@ -127,6 +140,8 @@
                                 id="nom"
                                 name="nom"
                                 placeholder="Votre nom"
+                                value="<?= htmlspecialchars($contactData['nom'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>"
+                                <?= $contactIdentityLocked ? 'readonly' : '' ?>
                                 required
                             >
 
@@ -141,6 +156,8 @@
                                 id="prenom"
                                 name="prenom"
                                 placeholder="Votre prénom"
+                                value="<?= htmlspecialchars($contactData['prenom'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>"
+                                <?= $contactIdentityLocked ? 'readonly' : '' ?>
                                 required
                             >
 
@@ -158,6 +175,8 @@
                             id="email"
                             name="email"
                             placeholder="Votre adresse e-mail"
+                            value="<?= htmlspecialchars($contactData['email'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>"
+                            <?= $contactIdentityLocked ? 'readonly' : '' ?>
                             required
                         >
 
@@ -174,27 +193,27 @@
                                 Sélectionnez un sujet
                             </option>
 
-                            <option value="commande">
+                            <option value="commande" <?= $contactData['sujet'] === 'commande' ? 'selected' : '' ?>>
                                 Ma commande
                             </option>
 
-                            <option value="sneakers">
+                            <option value="sneakers" <?= $contactData['sujet'] === 'sneakers' ? 'selected' : '' ?>>
                                 Informations sur une paire
                             </option>
 
-                            <option value="expertise">
+                            <option value="expertise" <?= $contactData['sujet'] === 'expertise' ? 'selected' : '' ?>>
                                 Expertise et authentification
                             </option>
 
-                            <option value="certificat">
+                            <option value="certificat" <?= $contactData['sujet'] === 'certificat' ? 'selected' : '' ?>>
                                 Certificat d'authenticité
                             </option>
 
-                            <option value="remboursement">
+                            <option value="remboursement" <?= $contactData['sujet'] === 'remboursement' ? 'selected' : '' ?>>
                                 Retour et remboursement
                             </option>
 
-                            <option value="autre">
+                            <option value="autre" <?= $contactData['sujet'] === 'autre' ? 'selected' : '' ?>>
                                 Autre demande
                             </option>
 
@@ -213,7 +232,7 @@
                             placeholder="Écrivez votre message..."
                             rows="5"
                             required
-                        ></textarea>
+                        ><?= htmlspecialchars($contactData['message'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></textarea>
 
                     </div>
 

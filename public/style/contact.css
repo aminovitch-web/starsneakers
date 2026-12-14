@@ -514,3 +514,22 @@ body.page-contact {
     }
 
 }
+
+.contact-feedback {
+    margin: 0 0 18px;
+    padding: 13px 16px;
+    border: 1px solid #444;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.contact-success {
+    border-color: rgba(215, 182, 107, .55);
+    background: #17140d;
+    color: #f1d996;
+}
+
+.contact-success a { display: inline-block; margin-left: 8px; color: #fff; }
+.contact-error { border-color: #8d4242; background: #211111; color: #ffc2c2; }
+.formulaire-contact input[readonly] { opacity: .8; }

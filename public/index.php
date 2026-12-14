@@ -3,6 +3,7 @@
 session_start();
 
 require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../services/appUrl.php';
 require_once __DIR__ . '/../controllers/account/authController.php';
 require_once __DIR__ . '/../controllers/account/profileController.php';
 require_once __DIR__ . '/../controllers/admin/expertise/expertiseController.php';
@@ -33,7 +34,7 @@ if ($sessionUserId !== null) {
 }
 
 // Adresse de l'application utilisée dans les liens envoyés par e-mail.
-$appUrl = trim($env['APP_URL'] ?? '') ?: 'http://127.0.0.1:8000';
+$appUrl = getPublicAppUrl($env);
 
 
 // Récupération de la page demandée.
@@ -193,7 +194,7 @@ switch ($page) {
         break;
 
     case 'contact':
-        require __DIR__ . '/../views/contact.php';
+        handleContact($db);
         break;
 
     case 'legalnotice':

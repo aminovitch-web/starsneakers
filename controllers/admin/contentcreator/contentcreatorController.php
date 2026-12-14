@@ -49,9 +49,12 @@ function validateContentCreatorCsrf(string $csrfToken): bool
     return is_string($submittedToken) && hash_equals($csrfToken, $submittedToken);
 }
 
-function storeContentCreatorImage(string $field, string $directory): array
+function storeContentCreatorImage(string $field, string $directory, bool $required = true): ?array
 {
     $file = $_FILES[$field] ?? null;
+    if ((!is_array($file) || ($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) && !$required) {
+        return null;
+    }
     if (!is_array($file) || ($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
         throw new RuntimeException('Sélectionne les trois images demandées.');
     }
@@ -220,6 +223,7 @@ function handleContentCreatorEdit(PDO $db): void
     $products = getContentCreatorProducts($db);
     $errorMessage = '';
     $successMessage = '';
+    $storedImages = [];
     $formData = [
         'first_name' => '', 'last_name' => '', 'team_id' => '',
         'name' => '', 'brand' => '', 'size' => '', 'color' => '',
@@ -310,6 +314,18 @@ function handleContentCreatorEdit(PDO $db): void
                 $errorMessage = 'La description est trop longue.';
             } else {
                 try {
+                    $newImages = [];
+                    foreach ([
+                        'player_image' => ['player_image', 'players'],
+                        'player_image_pub' => ['player_image_pub', 'pubplayer'],
+                        'product_image' => ['product_image', 'sneakers'],
+                    ] as $field => [$uploadField, $directory]) {
+                        $storedImage = storeContentCreatorImage($uploadField, $directory, false);
+                        if ($storedImage !== null) {
+                            $storedImages[] = $storedImage['absolute_path'];
+                            $newImages[$field] = $storedImage['path'];
+                        }
+                    }
                     updateContentCreatorProduct(
                         $db,
                         (int) $selectedProductId,
@@ -327,12 +343,19 @@ function handleContentCreatorEdit(PDO $db): void
                             'price' => $formData['price'],
                             'stock' => $stock,
                             'description' => $formData['description'],
+                            ...$newImages,
                         ]
                     );
+                    $storedImages = [];
                     $successMessage = 'Le joueur et le produit ont été modifiés.';
                     $selectedProduct = getContentCreatorProduct($db, (int) $selectedProductId);
                     $products = getContentCreatorProducts($db);
                 } catch (Throwable $exception) {
+                    foreach ($storedImages as $imagePath) {
+                        if (is_file($imagePath)) {
+                            unlink($imagePath);
+                        }
+                    }
                     error_log('Erreur pendant la modification du joueur et du produit.');
                     $errorMessage = 'Les modifications n’ont pas pu être enregistrées.';
                 }

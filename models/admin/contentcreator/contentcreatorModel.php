@@ -136,26 +136,26 @@ function updateContentCreatorProduct(PDO $db, int $productId, array $player, arr
             throw new RuntimeException('Le produit demandé est introuvable.');
         }
 
-        $playerStmt = $db->prepare(
-            'UPDATE players
-             SET first_name = :firstName, last_name = :lastName, team_id = :teamId
-             WHERE id = :playerId'
-        );
-        $playerStmt->execute([
+        $playerFields = 'first_name = :firstName, last_name = :lastName, team_id = :teamId';
+        $playerParams = [
             'firstName' => $player['first_name'],
             'lastName' => $player['last_name'],
             'teamId' => $player['team_id'],
             'playerId' => $playerId,
-        ]);
+        ];
+        foreach (['player_image' => 'image', 'player_image_pub' => 'image_pub'] as $key => $column) {
+            if (isset($product[$key])) {
+                $playerFields .= ', ' . $column . ' = :' . $key;
+                $playerParams[$key] = $product[$key];
+            }
+        }
+        $playerStmt = $db->prepare('UPDATE players SET ' . $playerFields . ' WHERE id = :playerId');
+        $playerStmt->execute($playerParams);
 
-        $productStmt = $db->prepare(
-            'UPDATE products
-             SET name = :name, brand = :brand, size = :size, color = :color,
+        $productFields = 'name = :name, brand = :brand, size = :size, color = :color,
                  `condition` = :productCondition, price = :price,
-                 stock = :stock, description = :description
-             WHERE id = :productId'
-        );
-        $productStmt->execute([
+                 stock = :stock, description = :description';
+        $productParams = [
             'name' => $product['name'],
             'brand' => $product['brand'],
             'size' => $product['size'],
@@ -165,7 +165,13 @@ function updateContentCreatorProduct(PDO $db, int $productId, array $player, arr
             'stock' => $product['stock'],
             'description' => $product['description'],
             'productId' => $productId,
-        ]);
+        ];
+        if (isset($product['product_image'])) {
+            $productFields .= ', image = :productImage';
+            $productParams['productImage'] = $product['product_image'];
+        }
+        $productStmt = $db->prepare('UPDATE products SET ' . $productFields . ' WHERE id = :productId');
+        $productStmt->execute($productParams);
 
         $db->commit();
     } catch (Throwable $exception) {

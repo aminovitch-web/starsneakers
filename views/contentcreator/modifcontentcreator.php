@@ -5,29 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Modifier un joueur et un produit</title>
-    <style>
-        .creator-page { width: min(950px, 92%); margin: 2rem auto; }
-        .creator-form { display: grid; gap: 1rem; margin-top: 1.25rem; }
-        .creator-form fieldset { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; padding: 1rem; border: 1px solid #ccc; border-radius: 10px; }
-        .creator-form legend { padding: 0 .4rem; font-weight: 700; }
-        .creator-form label { display: grid; gap: .35rem; }
-        .creator-form input, .creator-form select, .creator-form textarea { box-sizing: border-box; width: 100%; padding: .6rem; font: inherit; }
-        .creator-form textarea { min-height: 130px; resize: vertical; }
-        .full-width { grid-column: 1 / -1; }
-        .creator-form button, .product-picker button { justify-self: start; padding: .65rem 1rem; cursor: pointer; }
-        .product-picker { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; max-width: 700px; }
-        .product-picker label { display: grid; flex: 1 1 360px; gap: .35rem; }
-        .creator-message { padding: .8rem; border-radius: 8px; }
-        .creator-error { background: #fff0f0; }
-        .creator-success { background: #eff8ef; }
-        .delete-actions { margin-top: 2rem; padding: 1rem; border: 1px solid #d88; border-radius: 10px; }
-        .delete-forms { display: flex; flex-wrap: wrap; gap: .75rem; }
-        .delete-forms button { padding: .65rem 1rem; border: 1px solid #a22; border-radius: 6px; color: #8b1111; background: #fff; cursor: pointer; }
-        .current-images { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0; }
-        .current-images figure { margin: 0; text-align: center; }
-        .current-images img { width: 150px; height: 130px; object-fit: contain; border: 1px solid #ddd; border-radius: 8px; }
-        @media (max-width: 620px) { .creator-form fieldset { grid-template-columns: 1fr; } }
-    </style>
+    <link rel="stylesheet" href="style/modificontentcreator.css">
 </head>
 <body>
 <main class="creator-page">
@@ -76,7 +54,7 @@
             <?php endforeach; ?>
         </div>
 
-        <form class="creator-form" method="post" action="?page=contentcreatorEdit">
+        <form class="creator-form" method="post" enctype="multipart/form-data" action="?page=contentcreatorEdit">
             <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
             <input type="hidden" name="product_id" value="<?= (int) $selectedProductId ?>">
 
@@ -98,6 +76,12 @@
                 </label>
             </fieldset>
 
+                <label for="player_image">Nouvelle image du joueur (facultatif, JPG, PNG ou WEBP, 5 Mo max.)
+                    <input id="player_image" type="file" name="player_image" accept="image/jpeg,image/png,image/webp">
+                </label>
+                <label for="player_image_pub">Nouvelle image publicitaire du joueur (facultatif)
+                    <input id="player_image_pub" type="file" name="player_image_pub" accept="image/jpeg,image/png,image/webp">
+                </label>
             <fieldset>
                 <legend>Produit / sneaker</legend>
                 <label for="name">Nom du produit
@@ -130,6 +114,9 @@
                 </label>
             </fieldset>
 
+                <label for="product_image">Nouvelle image de la sneaker (JPG, PNG, WEBP, 5 Mo max.)
+                    <input id="product_image" type="file" name="product_image" accept="image/jpeg,image/png,image/webp">
+                </label>
             <button type="submit">Enregistrer les modifications</button>
         </form>
 

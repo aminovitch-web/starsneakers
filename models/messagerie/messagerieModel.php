@@ -41,18 +41,38 @@ function getMessagingMessages(PDO $db, int $conversationId): array // Charge les
     return $statement->fetchAll(PDO::FETCH_ASSOC); // Renvoie les messages pour la vue.
 } // Termine la fonction de lecture des messages.
 
-function createMessagingReply(PDO $db, int $conversationId, int $senderUserId, string $body): bool // Ajoute une réponse à une conversation ouverte.
-{ // Ouvre la fonction de création d'une réponse.
-    $sql = "INSERT INTO messages (conversation_id, sender_user_id, body) SELECT :conversation_id, :sender_user_id, :body FROM conversations WHERE id = :checked_conversation_id AND status = 'open'"; // N'insère la réponse que si la conversation existe et reste ouverte.
-    $statement = $db->prepare($sql); // Prépare l'insertion sécurisée.
-    $statement->execute(['conversation_id' => $conversationId, 'sender_user_id' => $senderUserId, 'body' => $body, 'checked_conversation_id' => $conversationId]); // Insère la réponse de l'expert ou du créateur de contenu.
-    if ($statement->rowCount() !== 1) { // Détecte une conversation inexistante ou fermée.
-        return false; // Signale qu'aucune réponse n'a été enregistrée.
-    } // Termine le contrôle du nombre de lignes.
-    $updateStatement = $db->prepare('UPDATE conversations SET updated_at = CURRENT_TIMESTAMP WHERE id = :conversation_id'); // Prépare la mise à jour de la date de conversation.
-    $updateStatement->execute(['conversation_id' => $conversationId]); // Place la conversation en tête de la liste récente.
-    return true; // Confirme l'enregistrement de la réponse.
-} // Termine la fonction de création d'une réponse.
+function createMessagingReply(PDO $db, int $conversationId, int $senderUserId, string $body): int|false
+{
+    $db->beginTransaction();
+    try {
+        $sql = "INSERT INTO messages (conversation_id, sender_user_id, body)
+                SELECT :conversation_id, :sender_user_id, :body
+                FROM conversations
+                WHERE id = :checked_conversation_id AND status = 'open'";
+        $statement = $db->prepare($sql);
+        $statement->execute([
+            'conversation_id' => $conversationId,
+            'sender_user_id' => $senderUserId,
+            'body' => $body,
+            'checked_conversation_id' => $conversationId
+        ]);
+        if ($statement->rowCount() !== 1) {
+            $db->rollBack();
+            return false;
+        }
+
+        $replyId = (int) $db->lastInsertId();
+        $updateStatement = $db->prepare('UPDATE conversations SET updated_at = CURRENT_TIMESTAMP WHERE id = :conversation_id');
+        $updateStatement->execute(['conversation_id' => $conversationId]);
+        $db->commit();
+        return $replyId;
+    } catch (Throwable $exception) {
+        if ($db->inTransaction()) {
+            $db->rollBack();
+        }
+        throw $exception;
+    }
+}
 
 function closeMessagingConversation(PDO $db, int $conversationId): bool // Ferme une conversation encore ouverte.
 { // Ouvre la fonction de fermeture.
@@ -60,3 +80,28 @@ function closeMessagingConversation(PDO $db, int $conversationId): bool // Ferme
     $statement->execute(['conversation_id' => $conversationId]); // Applique la fermeture à la conversation demandée.
     return $statement->rowCount() === 1; // Indique si une conversation a effectivement été fermée.
 } // Termine la fonction de fermeture.
+
+// Récupère le destinataire confirmé, la demande d’origine et la réponse enregistrée.
+function getMessagingReplyNotification(PDO $db, int $replyId): array|false
+{
+    $sql = 'SELECT c.id AS ticket_id, c.subject, u.first_name, u.email,
+                   reply.body AS reply_body,
+                   sender.first_name AS sender_first_name, sender.last_name AS sender_last_name,
+                   (SELECT m.body
+                    FROM messages AS m
+                    WHERE m.conversation_id = c.id AND m.sender_user_id = c.client_user_id
+                    ORDER BY m.id
+                    LIMIT 1) AS initial_message
+            FROM messages AS reply
+            INNER JOIN conversations AS c ON c.id = reply.conversation_id
+            INNER JOIN users AS u ON u.id = c.client_user_id
+            INNER JOIN users AS sender ON sender.id = reply.sender_user_id
+            WHERE reply.id = :reply_id
+              AND reply.sender_user_id <> c.client_user_id
+              AND u.email_verification_date IS NOT NULL';
+
+    $statement = $db->prepare($sql);
+    $statement->execute(['reply_id' => $replyId]);
+
+    return $statement->fetch(PDO::FETCH_ASSOC);
+}

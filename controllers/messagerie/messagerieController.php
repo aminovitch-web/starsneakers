@@ -2,6 +2,7 @@
 
 require_once __DIR__ . '/../../models/messagerie/messagerieModel.php'; // Charge les requêtes SQL du module.
 require_once __DIR__ . '/../../models/admin/expertise/expertiseModel.php'; // Réutilise la vérification du compte et du rôle.
+require_once __DIR__ . '/../../services/mail.php';
 
 function messagerieFail(int $status, string $message): never // Termine une requête avec un statut HTTP contrôlé.
 { // Ouvre la fonction d'erreur.
@@ -71,7 +72,35 @@ function messagerieRedirect(): never // Redirige après un envoi réussi pour é
     exit; // Interrompt la requête après la redirection.
 } // Termine la fonction de redirection.
 
-function handleMessagerie(PDO $db): void // Affiche la messagerie et traite les formulaires.
+function sendMessagingReplyNotification(PDO $db, int $replyId, string $appUrl): bool
+{
+    try {
+        $ticket = getMessagingReplyNotification($db, $replyId);
+        if ($ticket === false || !filter_var($ticket['email'], FILTER_VALIDATE_EMAIL)) {
+            return false;
+        }
+
+        $ticketId = (int) $ticket['ticket_id'];
+        $ticketUrl = rtrim($appUrl, '/') . '/?page=messagerie#conversation-' . $ticketId;
+        ob_start();
+        try {
+            require __DIR__ . '/../../views/messagerie/emails/reply.php';
+        } finally {
+            $message = ob_get_clean();
+        }
+
+        if (sendEmail($ticket['email'], 'Nouvelle réponse au ticket #' . $ticketId, $message)) {
+            return true;
+        }
+    } catch (Throwable $exception) {
+        // La réponse est déjà enregistrée. L’échec d’envoi ne doit pas annuler le message.
+    }
+
+    error_log('Échec de la notification de messagerie pour la réponse #' . $replyId);
+    return false;
+}
+
+function handleMessagerie(PDO $db, string $appUrl): void // Affiche la messagerie et traite les formulaires.
 { // Ouvre le point d'entrée de la messagerie.
     $actor = messagerieRequireActor($db); // Autorise seulement les clients, experts et créateurs de contenu.
     $role = $actor['role_name']; // Mémorise le rôle validé pour choisir l'action autorisée.
@@ -97,11 +126,15 @@ function handleMessagerie(PDO $db): void // Affiche la messagerie et traite les 
                     throw new InvalidArgumentException('La conversation sélectionnée est invalide.'); // Refuse un identifiant incorrect.
                 } // Termine la validation de l'identifiant.
                 $body = messagerieReadText('body', 5000); // Valide le texte de la réponse.
-                if (!createMessagingReply($db, (int) $conversationId, $userId, $body)) { // Ajoute une réponse seulement si le fil est ouvert.
+                $replyId = createMessagingReply($db, (int) $conversationId, $userId, $body);
+                if ($replyId === false) { // Ajoute une réponse seulement si le fil est ouvert.
                     http_response_code(409); // Signale une conversation fermée ou inexistante.
                     $errorMessage = 'Cette conversation est fermée ou introuvable.'; // Prépare le message d'erreur destiné à l'utilisateur.
                 } else { // Continue si la réponse a bien été enregistrée.
-                    $_SESSION['messagerie_flash'] = 'Votre réponse a bien été envoyée.'; // Prépare la confirmation à afficher.
+                    $emailSent = sendMessagingReplyNotification($db, $replyId, $appUrl);
+                    $_SESSION['messagerie_flash'] = $emailSent
+                        ? 'Votre réponse a été enregistrée et le client a été notifié par e-mail.'
+                        : 'Votre réponse a été enregistrée. L’e-mail de notification n’a pas pu être envoyé.';
                     messagerieRedirect(); // Termine avec une redirection après l'envoi.
                 } // Termine le traitement du retour du modèle.
             } elseif (in_array($role, ['expert', 'content_creator'], true) && $action === 'close') { // Réserve la fermeture aux experts et créateurs de contenu.

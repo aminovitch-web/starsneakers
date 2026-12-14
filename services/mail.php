@@ -28,6 +28,8 @@ function sendEmail(string $email, string $subject, string $message): bool
         'htmlContent' => $message,
     ];
 
+    $payload = json_encode($data, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+
     // Initialisation de la requête HTTP
     $curl = curl_init('https://api.brevo.com/v3/smtp/email');
 
@@ -41,7 +43,7 @@ function sendEmail(string $email, string $subject, string $message): bool
             'content-type: application/json',
             'api-key: ' . $env['MAIL_API_KEY'],
         ],
-        CURLOPT_POSTFIELDS => json_encode($data),
+        CURLOPT_POSTFIELDS => $payload,
     ]);
 
     // Exécution de la requête

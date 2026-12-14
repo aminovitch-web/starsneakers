@@ -119,7 +119,7 @@ switch ($page) {
         break;
 
     case 'messagerie': // Route la page et les formulaires de messagerie.
-        handleMessagerie($db); // Confie le traitement au contrôleur dédié.
+        handleMessagerie($db, $appUrl); // Confie le traitement et l’adresse du site au contrôleur.
         break; // Termine la route de messagerie.
 
 

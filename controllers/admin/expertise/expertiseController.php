@@ -279,14 +279,6 @@ function expertiseCertificatePath(string $number): string
 }
 
 
-// Découpe les textes pour le service PDF d'une seule page.
-function expertisePdfLines(string $text): array
-{
-    $text = preg_replace('/\s+/u', ' ', trim($text)) ?? '';
-    return mb_str_split($text, 38, 'UTF-8');
-}
-
-
 // Enregistre le verdict et génère le certificat pour une paire authentique.
 function handleExpertiseCompletion(PDO $db): void
 {
@@ -352,18 +344,15 @@ function handleExpertiseCompletion(PDO $db): void
             $ownsFile = true;
             fclose($handle);
 
-            $lines = [
-                'Numéro : ' . $number,
-                ...expertisePdfLines('Marque : ' . $expertise['brand']),
-                ...expertisePdfLines('Modèle : ' . $expertise['model']),
-                ...expertisePdfLines('Pointure : ' . $expertise['size']),
-                'Conclusion : Authentique',
-                'Date : ' . $certificate['date'],
-                'Observations :',
-                ...expertisePdfLines($observations)
-            ];
-
-            createCertificatePdf($absolutePath, $lines);
+            createCertificatePdf($absolutePath, [
+                'number' => $number,
+                'brand' => $expertise['brand'],
+                'model' => $expertise['model'],
+                'size' => $expertise['size'],
+                'result' => 'Authentique',
+                'date' => $certificate['date'],
+                'observations' => $observations,
+            ]);
             clearstatcache(true, $absolutePath);
             if (!is_file($absolutePath) || filesize($absolutePath) <= 0) {
                 throw new RuntimeException('Certificat PDF incomplet.');

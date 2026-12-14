@@ -352,6 +352,124 @@ body > main :is(input:not([type="checkbox"]):not([type="radio"]), select, textar
 .current-images img { border: 1px solid var(--ss-line); border-radius: 10px; background: var(--ss-panel); }
 .creator-message, .shop-message { border: 1px solid var(--ss-line); background: var(--ss-panel); color: var(--ss-text); }
 
+/* Messagerie : une lecture centrée et un fil de discussion facile à parcourir. */
+.messagerie-page {
+    width: min(900px, 92%);
+    margin: clamp(28px, 5vw, 64px) auto;
+    padding-bottom: 2rem;
+}
+.messagerie-page > h1 {
+    margin: 0 0 .45rem;
+    color: var(--ss-gold-light);
+    text-align: center;
+}
+.messagerie-page > p[role="status"],
+.messagerie-page > p[role="alert"] {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 1rem 0;
+    padding: .8rem 1rem;
+    border: 1px solid var(--ss-line);
+    border-left: 3px solid var(--ss-gold);
+    border-radius: 8px;
+    background: var(--ss-panel);
+}
+.messagerie-page > p[role="alert"] { border-left-color: #e27d7d; }
+.messagerie-page > section { margin-top: 2rem; }
+.messagerie-page > section > h2 {
+    margin: 0 0 1rem;
+    font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+}
+.messagerie-page > section[aria-labelledby="new-message-title"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: clamp(1.1rem, 3vw, 1.75rem);
+    border: 1px solid var(--ss-line);
+    border-top: 2px solid var(--ss-gold);
+    border-radius: var(--ss-radius);
+    background: linear-gradient(145deg, var(--ss-panel-raised), var(--ss-panel));
+}
+.messagerie-page > section[aria-labelledby="new-message-title"] form {
+    display: grid;
+    gap: .75rem;
+}
+.messagerie-page > section[aria-labelledby="new-message-title"] form p { margin: 0; }
+.messagerie-page > section[aria-labelledby="new-message-title"] input,
+.messagerie-page > section[aria-labelledby="new-message-title"] textarea,
+.messagerie-page article textarea { width: 100%; box-sizing: border-box; }
+.messagerie-page > section[aria-labelledby="new-message-title"] textarea { min-height: 150px; resize: vertical; }
+.messagerie-page > section[aria-labelledby="new-message-title"] button { justify-self: start; }
+.messagerie-page > section[aria-labelledby="conversations-title"] > article {
+    margin: 1rem 0;
+    padding: clamp(1rem, 3vw, 1.5rem);
+    border: 1px solid var(--ss-line);
+    border-radius: var(--ss-radius);
+    background: linear-gradient(145deg, var(--ss-panel-raised), var(--ss-panel));
+    overflow-wrap: anywhere;
+}
+.messagerie-page article h3 {
+    margin: 0 0 .5rem;
+    color: var(--ss-gold-light);
+    font-size: clamp(1.15rem, 2vw, 1.4rem);
+}
+.messagerie-page article > p { margin: .35rem 0; color: var(--ss-muted); }
+.messagerie-page article ol {
+    display: grid;
+    gap: 1rem;
+    margin: 1.25rem 0;
+    padding-left: 1.5rem;
+}
+.messagerie-page article li { padding-left: .35rem; }
+.messagerie-page article li p { margin: .25rem 0; }
+.messagerie-page article li p:first-child { color: var(--ss-muted); font-size: .9rem; }
+.messagerie-page article li p:last-child {
+    color: var(--ss-text);
+    white-space: pre-wrap;
+}
+.messagerie-page article form {
+    display: grid;
+    gap: .65rem;
+    max-width: 680px;
+    margin-top: 1rem;
+    padding: 1rem;
+    border: 1px solid var(--ss-line);
+    border-radius: 10px;
+    background: #0d0f14;
+}
+.messagerie-page article form label { color: var(--ss-text); }
+.messagerie-page article form textarea { min-height: 120px; resize: vertical; }
+.messagerie-page article form + form {
+    display: block;
+    max-width: none;
+    margin-top: .65rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+.messagerie-page article form + form button {
+    border-color: var(--ss-line);
+    background: transparent;
+    color: var(--ss-muted);
+}
+.messagerie-page article form + form button:hover {
+    border-color: #e27d7d;
+    background: rgba(226, 125, 125, .12);
+    color: #f0aaaa;
+}
+.messagerie-page article > p[role="status"] {
+    margin-top: 1.25rem;
+    color: var(--ss-muted);
+    font-style: italic;
+}
+.messagerie-page article hr { margin: 1.5rem 0 0; border: 0; border-top: 1px solid var(--ss-line); }
+.messagerie-page > p:last-child { margin-top: 2rem; }
+
+@media (max-width: 620px) {
+    .messagerie-page { width: min(calc(100% - 24px), 680px); margin-top: 1.5rem; }
+    .messagerie-page > section[aria-labelledby="new-message-title"],
+    .messagerie-page > section[aria-labelledby="conversations-title"] > article { padding: 1rem; }
+}
+
 @media (max-width: 1040px) {
     .site-header { gap: 16px; min-height: 72px; padding: 8px 4%; }
     .site-logo { width: clamp(125px, 22vw, 165px); }

@@ -10,7 +10,7 @@ $escape = static fn ($value): string => htmlspecialchars((string) $value, ENT_QU
 </head> <!-- Ferme les métadonnées de la page. -->
 <body> <!-- Ouvre le contenu visible de la page. -->
 <?php require __DIR__ . '/../layouts/header.php'; // Affiche l'en-tête et la navigation du site. ?>
-<main> <!-- Regroupe le contenu principal de la messagerie. -->
+<main class="messagerie-page"> <!-- Regroupe le contenu principal de la messagerie. -->
     <h1>Messagerie</h1> <!-- Affiche le titre de la page. -->
     <?php if ($successMessage !== ''): // Affiche une confirmation après un envoi réussi. ?>
         <p role="status"><?= $escape($successMessage) ?></p> <!-- Échappe et annonce la confirmation. -->

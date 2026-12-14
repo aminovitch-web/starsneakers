@@ -22,6 +22,7 @@
         .catalog-search { width: min(700px, 92%); margin: 1.5rem auto; }
         .catalog-search label { display: block; margin-bottom: .5rem; font-weight: bold; }
         .catalog-search input { box-sizing: border-box; min-width: 0; flex: 1; padding: .75rem; border: 1px solid #aaa; border-radius: 6px; font-size: 1rem; }
+        .catalog-search select { box-sizing: border-box; width: 100%; margin-bottom: .75rem; padding: .75rem; border: 1px solid #aaa; border-radius: 6px; font-size: 1rem; background: #fff; }
         .catalog-search button { padding: .75rem 1rem; border: 0; border-radius: 6px; background: #222; color: #fff; cursor: pointer; }
         .catalog-search-status { width: min(700px, 92%); margin: -.5rem auto 1rem; }
         .catalog-section .carousel-card[hidden] { display: none; }
@@ -39,6 +40,7 @@
 
     <div class="catalog-search">
         <form id="catalog-search-form" role="search">
+            <?php require __DIR__ . '/../layouts/catalogFilter.php'; ?>
             <label for="catalog-search-input">Rechercher un joueur, une équipe ou une sneaker</label>
             <div style="display:flex;gap:.5rem">
                 <input type="search" id="catalog-search-input" placeholder="Exemple : Lakers, Jordan, Nike…" autocomplete="off">
@@ -48,7 +50,7 @@
     </div>
     <p class="catalog-search-status" id="catalog-search-status" aria-live="polite"></p>
 
-    <section class="catalog-section" aria-labelledby="teams-title">
+    <section class="catalog-section" data-catalog-category="teams" aria-labelledby="teams-title">
         <h2 id="teams-title">Équipes</h2>
         <p>Sélectionnez une équipe pour voir ses joueurs.</p>
         <div class="carousel">
@@ -69,7 +71,7 @@
         </div>
     </section>
 
-    <section class="catalog-section" aria-labelledby="players-title">
+    <section class="catalog-section" data-catalog-category="players" aria-labelledby="players-title">
         <h2 id="players-title">Joueurs</h2>
         <p>Sélectionnez un joueur pour voir ses sneakers.</p>
         <div class="carousel">
@@ -91,7 +93,7 @@
         </div>
     </section>
 
-    <section class="catalog-section" aria-labelledby="sneakers-title">
+    <section class="catalog-section" data-catalog-category="sneakers" aria-labelledby="sneakers-title">
         <h2 id="sneakers-title">Sneakers</h2>
         <div class="carousel">
             <button class="bouton-carousel" type="button" onclick="defiler('catalog-sneakers', -1)" aria-label="Défiler les sneakers vers la gauche">&#10094;</button>

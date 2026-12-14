@@ -10,18 +10,18 @@
 </head>
 <body>
 <?php require __DIR__ . '/../layouts/header.php'; ?>
-<main class="teams-page">
+<main class="sneakers-page">
     <h1>Sneakers</h1>
     <?php require __DIR__ . '/../layouts/SearchbarSneakers.php'; ?>
 
-    <div class="carousel">
+    <div class="carousel sneakers-carousel">
         <button class="bouton-carousel" type="button" onclick="defiler('catalog-sneakers', -1)" aria-label="Défiler vers la gauche">&#10094;</button>
         <div class="carousel-track" id="catalog-sneakers">
             <?php if (empty($sneakers)): ?>
                 <p>Aucune sneaker disponible.</p>
             <?php else: ?>
                 <?php foreach ($sneakers as $sneaker): ?>
-                    <article class="carousel-card">
+                    <article class="carousel-card sneaker-card">
                         <a href="?page=sneakerDetail&amp;id=<?= (int) $sneaker['id'] ?>">
                             <img src="<?= htmlspecialchars($sneaker['image'], ENT_QUOTES, 'UTF-8') ?>"
                                  alt="<?= htmlspecialchars($sneaker['name'], ENT_QUOTES, 'UTF-8') ?>">

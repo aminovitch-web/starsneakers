@@ -177,15 +177,15 @@ body:has(form[action="?page=login"]) form[action="?page=login"] {
     width: min(480px, 92%);
     margin: 0 auto;
     padding: 28px;
-    border: 1px solid #2a303a;
+    border: 1px solid #343434;
     border-radius: 14px;
-    background: #11141a;
+    background: #111111;
 }
 body:has(form[action="?page=login"]) form[action="?page=login"] input[type="email"],
 body:has(form[action="?page=login"]) form[action="?page=login"] input[type="password"] {
-    border-color: #39414e;
+    border-color: #404040;
     border-radius: 8px;
-    background: #0d1015;
+    background: #0d0d0d;
 }
 body:has(form[action="?page=login"]) form[action="?page=login"] button {
     border: 1px solid #d7b66b;

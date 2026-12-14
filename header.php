@@ -5,7 +5,7 @@
     <a href="index.php" class="logo-lien">
     <link rel="stylesheet" href="style/header.css">
 
-        <img src="public/images/starsneakers/logo-star-sneakers.png"
+    <img src="public/images/starsneakers/logo-star-sneakers.png?v=2"
              alt="Logo StarSneakers"
              class="logo">
 

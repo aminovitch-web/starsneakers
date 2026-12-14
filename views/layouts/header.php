@@ -30,13 +30,12 @@ if ($navigationRole === null && is_int($navigationUserId) && $navigationUserId >
     <a href="<?= $sitePublicPath ?>?page=home" aria-label="Accueil Star Sneakers">
 
         <img
-            src="<?= $sitePublicPath ?>images/starsneakers/logo-star-sneakers.png"
+            src="<?= $sitePublicPath ?>images/starsneakers/logo-star-sneakers.png?v=2"
             alt="Star Sneakers"
             class="site-logo"
         >
 
     </a>
 
+    <?php require __DIR__ . '/navbar.php'; ?>
 </header>
-
-<?php require __DIR__ . '/navbar.php'; ?>

@@ -48,7 +48,15 @@ function getSneakersByCatalogSearch(PDO $db, string $searchTerm): array
 }
 
 function getSneakerById(PDO $db, int $id): ?array {
-    $query = "SELECT * FROM products WHERE id = :id";
+    $query = 'SELECT p.*,
+                     pl.first_name AS player_first_name,
+                     pl.last_name AS player_last_name,
+                     pl.image AS player_image,
+                     t.name AS team_name
+              FROM products AS p
+              LEFT JOIN players AS pl ON pl.id = p.player_id
+              LEFT JOIN teams AS t ON t.id = pl.team_id
+              WHERE p.id = :id';
     $stmt = $db->prepare($query);
     $stmt->bindParam(':id', $id, PDO::PARAM_INT);
     $stmt->execute();

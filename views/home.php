@@ -24,10 +24,14 @@
 
     <section class="hero-accueil" aria-labelledby="titre-accueil">
         <div class="contenu-hero">
-            <h1 id="titre-accueil">Bienvenue sur Star Sneakers</h1>
+            <p class="hero-kicker">L'esprit du basket <span aria-hidden="true">/</span> La culture sneaker</p>
+            <h1 id="titre-accueil">Bienvenue dans<br><span>l'univers Star Sneakers</span></h1>
+            <p class="hero-intro">
+                Découvre les paires, les joueurs et les histoires qui inspirent notre collection.
+            </p>
 
             <?php if (isset($_SESSION['user_id'])): ?>
-                <p>
+                <p class="hero-greeting">
                     Bonjour,
                     <?= htmlspecialchars(
                         (string) ($_SESSION['first_name'] ?? ''),
@@ -35,12 +39,11 @@
                         'UTF-8'
                     ) ?>
                 </p>
-            <?php else: ?>
-                <p>
-                    Découvrez notre catalogue de sneakers
-                    et notre service d'expertise.
-                </p>
             <?php endif; ?>
+
+            <a class="hero-cta" href="?page=allCatalog">
+                Explorer la collection <span aria-hidden="true">&#8594;</span>
+            </a>
         </div>
     </section>
 

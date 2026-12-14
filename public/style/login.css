@@ -165,3 +165,36 @@ body:has(form[action="?page=login"]) h1 ~ p {
         text-align: center;
     }
 }
+
+/* Ajustements de la charte premium partagée, chargés après les règles historiques. */
+body:has(form[action="?page=login"]) h1 {
+    width: min(480px, 92%);
+    margin: 42px auto 20px;
+    color: #f1d996;
+    text-align: left;
+}
+body:has(form[action="?page=login"]) form[action="?page=login"] {
+    width: min(480px, 92%);
+    margin: 0 auto;
+    padding: 28px;
+    border: 1px solid #2a303a;
+    border-radius: 14px;
+    background: #11141a;
+}
+body:has(form[action="?page=login"]) form[action="?page=login"] input[type="email"],
+body:has(form[action="?page=login"]) form[action="?page=login"] input[type="password"] {
+    border-color: #39414e;
+    border-radius: 8px;
+    background: #0d1015;
+}
+body:has(form[action="?page=login"]) form[action="?page=login"] button {
+    border: 1px solid #d7b66b;
+    border-radius: 8px;
+    background: #d7b66b;
+    color: #15130d;
+}
+body:has(form[action="?page=login"]) form[action="?page=login"] + p {
+    width: min(480px, 92%);
+    margin: 20px auto 60px;
+}
+body:has(form[action="?page=login"]) form[action="?page=login"] + p a { color: #f1d996; }

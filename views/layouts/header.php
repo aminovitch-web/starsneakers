@@ -24,6 +24,7 @@ if ($navigationRole === null && is_int($navigationUserId) && $navigationUserId >
 <?php if (empty($skipSiteStylesheet)): ?>
     <link rel="stylesheet" href="<?= $sitePublicPath ?>style/style.css">
 <?php endif; ?>
+<link rel="stylesheet" href="<?= $sitePublicPath ?>style/star-sneakers-theme.css?v=1">
 <header class="site-header">
 
     <a href="<?= $sitePublicPath ?>?page=home" aria-label="Accueil Star Sneakers">

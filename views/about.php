@@ -52,14 +52,18 @@
                 <div class="trait-blanc"></div>
 
                 <p>
-                    StarSneakers est né d'une passion commune
-                    pour le basketball, la NBA et la culture sneakers.
+                    Star Sneakers est née d'une passion pour le basketball,
+                    la NBA et les histoires qui accompagnent les sneakers.
+                    Le parcours des joueurs français, de leurs premiers terrains
+                    jusqu'aux plus grandes salles, nourrit notre regard sur cette culture.
                 </p>
 
                 <p>
-                    Nous proposons des sneakers dédicacées
-                    qui racontent une histoire et rapprochent
-                    les passionnés de leurs joueurs préférés.
+                    Notre boutique imagine un espace de collection où chaque paire
+                    exprime la rencontre entre performance, identité et culture urbaine.
+                    Les associations de joueurs et les signatures présentées relèvent
+                    de l'univers éditorial fictif de Star Sneakers : elles ne constituent
+                    pas des collaborations officielles avec des joueurs ou des marques.
                 </p>
 
             </div>
@@ -78,14 +82,16 @@
                 <div class="trait-blanc"></div>
 
                 <p>
-                    Chaque sneaker est examinée avec soin,
-                    de son origine à sa dédicace.
+                    L'authenticité est au cœur de la culture sneaker. Notre parcours
+                    d'expertise met en scène les étapes de contrôle et de traçabilité
+                    qui aident les collectionneurs à mieux comprendre une pièce.
                 </p>
 
                 <p>
-                    Notre démarche repose sur l'authenticité,
-                    la transparence et la confiance
-                    des collectionneurs.
+                    Les sélections en quantité limitée célèbrent la rareté et
+                    l'histoire des modèles. Star Sneakers est un projet pédagogique :
+                    les fiches et récits illustrent un concept de marque et ne revendiquent
+                    aucun partenariat réel non annoncé.
                 </p>
 
             </div>

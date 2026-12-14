@@ -12,6 +12,24 @@ function getAllTeams(PDO $db): array
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
+function getTeamsByCatalogSearch(PDO $db, string $searchTerm): array
+{
+    $searchTerm = trim($searchTerm);
+    if ($searchTerm === '') {
+        return getAllTeams($db);
+    }
+
+    $stmt = $db->prepare(
+        'SELECT id, name, image
+         FROM teams
+         WHERE name LIKE :teamName
+         ORDER BY name'
+    );
+    $stmt->execute(['teamName' => '%' . $searchTerm . '%']);
+
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
 function getTeamById(PDO $db, int $teamId): ?array
 {
     $sql = 'SELECT id, name, image

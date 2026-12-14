@@ -15,6 +15,10 @@ $isConnected = isset($_SESSION['user_id']);
     <a href="<?= $sitePublicPath ?>?page=teams">Équipes</a>
     <a href="<?= $sitePublicPath ?>?page=sneakers">Sneakers</a>  
     <a href="<?= $sitePublicPath ?>?page=players">Joueurs</a>
+
+    <?php if (in_array($navigationRole, ['client', 'expert', 'content_creator'], true)): // Affiche la messagerie aux rôles autorisés. ?>
+        <a href="<?= $sitePublicPath ?>?page=messagerie">Messagerie</a> <!-- Ouvre les demandes du client ou la boîte de réception du personnel. -->
+    <?php endif; // Termine le contrôle du lien de messagerie. ?>
     
     <?php if ($isConnected): ?>
 

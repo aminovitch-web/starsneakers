@@ -14,6 +14,35 @@ function getAllPlayers(PDO $db): array
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
+function getPlayersByCatalogSearch(PDO $db, string $searchTerm): array
+{
+    $searchTerm = trim($searchTerm);
+    if ($searchTerm === '') {
+        return getAllPlayers($db);
+    }
+
+    $likeTerm = '%' . $searchTerm . '%';
+    $sql = 'SELECT players.id, players.first_name, players.last_name,
+                   players.image, players.image_pub, teams.name AS team_name
+            FROM players
+            LEFT JOIN teams ON teams.id = players.team_id
+            WHERE players.first_name LIKE :firstName
+               OR players.last_name LIKE :lastName
+               OR CONCAT_WS(CHAR(32), players.first_name, players.last_name) LIKE :playerName
+               OR teams.name LIKE :teamName
+            ORDER BY players.last_name, players.first_name';
+
+    $stmt = $db->prepare($sql);
+    $stmt->execute([
+        'firstName' => $likeTerm,
+        'lastName' => $likeTerm,
+        'playerName' => $likeTerm,
+        'teamName' => $likeTerm,
+    ]);
+
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
 function getPlayerById(PDO $db, int $playerId): ?array
 {
     $sql = 'SELECT id, first_name, last_name, image, team_id

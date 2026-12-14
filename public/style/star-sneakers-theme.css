@@ -119,6 +119,7 @@ nav[aria-label="Navigation principale"] a:focus-visible {
     background: #111;
     box-shadow: 0 18px 48px #000b;
 }
+.nav-more-panel { max-height: none; overflow: visible; }
 .nav-more[open] > .nav-more-panel, .nav-mobile-menu[open] > .nav-mobile-panel { display: grid; }
 .nav-more-panel a, .nav-mobile-panel a { width: 100%; padding: 10px 12px; white-space: normal; }
 .nav-more-panel form, .nav-mobile-panel form { margin: 5px 0 0; padding: 7px; border-top: 1px solid var(--ss-line); }

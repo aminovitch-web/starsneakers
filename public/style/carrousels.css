@@ -2,6 +2,152 @@
    PAGE JOUEURS - STARSNEAKERS
 ============================== */
 
+/* Catalogue complet */
+.all-catalog {
+    padding: 1rem 0 3rem;
+    color: #222;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.all-catalog .catalog-section {
+    margin: 2rem auto 3rem;
+}
+
+.all-catalog .catalog-section > h1,
+.all-catalog .catalog-section > h2,
+.all-catalog .catalog-section > p {
+    width: min(1100px, 92%);
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.all-catalog .carousel {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    width: min(1100px, 92%);
+    margin: 1rem auto;
+}
+
+.all-catalog .carousel-track {
+    display: flex;
+    align-items: stretch;
+    flex: 1;
+    min-width: 0;
+    gap: 1rem;
+    overflow-x: auto;
+    padding: .5rem;
+    scroll-behavior: smooth;
+}
+
+.all-catalog .catalog-section .carousel-card {
+    display: block;
+    flex: 0 0 190px;
+    overflow: hidden;
+    padding: .75rem;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    color: inherit;
+    text-align: center;
+    text-decoration: none;
+}
+
+.all-catalog .catalog-section .carousel-card a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.all-catalog .catalog-section .carousel-card h3 {
+    margin: .75rem 0 0;
+    font-size: 1rem;
+}
+
+.all-catalog .catalog-section .carousel-card img {
+    display: block;
+    width: 100%;
+    height: 170px;
+    object-fit: contain;
+}
+
+.all-catalog .bouton-carousel {
+    flex: 0 0 42px;
+    height: 42px;
+    border: 1px solid #aaa;
+    border-radius: 50%;
+    background: #fff;
+    cursor: pointer;
+}
+
+.all-catalog .product-actions {
+    justify-content: center;
+}
+
+.catalog-search {
+    width: min(700px, 92%);
+    margin: 1.5rem auto;
+}
+
+.catalog-search label {
+    display: block;
+    margin-bottom: .5rem;
+    font-weight: bold;
+}
+
+.catalog-search input {
+    box-sizing: border-box;
+    min-width: 0;
+    flex: 1;
+    padding: .75rem;
+    border: 1px solid #aaa;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.catalog-search select {
+    box-sizing: border-box;
+    width: 100%;
+    margin-bottom: .75rem;
+    padding: .75rem;
+    border: 1px solid #aaa;
+    border-radius: 6px;
+    background: #fff;
+    font-size: 1rem;
+}
+
+.catalog-search button {
+    padding: .75rem 1rem;
+    border: 0;
+    border-radius: 6px;
+    background: #222;
+    color: #fff;
+    cursor: pointer;
+}
+
+.catalog-search-status {
+    width: min(700px, 92%);
+    margin: -.5rem auto 1rem;
+}
+
+.all-catalog .catalog-section .carousel-card[hidden] {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .all-catalog .carousel {
+        width: 96%;
+        gap: .35rem;
+    }
+
+    .all-catalog .catalog-section .carousel-card {
+        flex-basis: 155px;
+    }
+
+    .all-catalog .bouton-carousel {
+        flex-basis: 32px;
+        height: 32px;
+    }
+}
+
 /* Fond de la page */
 body{color: #c32c2c;
     background-color: #ffffff;

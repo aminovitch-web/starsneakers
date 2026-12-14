@@ -6,6 +6,7 @@ require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../controllers/account/authController.php';
 require_once __DIR__ . '/../controllers/admin/expertise/expertiseController.php';
 require_once __DIR__ . '/../controllers/admin/contentcreator/contentcreatorController.php';
+require_once __DIR__ . '/../controllers/messagerie/messagerieController.php'; // Charge le contrôleur MVC de la messagerie.
 require_once __DIR__ . '/../controllers/cart/cartController.php';
 require_once __DIR__ . '/../controllers/whishlist/whislistController.php';
 require_once __DIR__ . '/../controllers/catalog/catalogController.php';
@@ -93,6 +94,10 @@ switch ($page) {
     case 'contentcreatorEdit':
         handleContentCreatorEdit($db);
         break;
+
+    case 'messagerie': // Route la page et les formulaires de messagerie.
+        handleMessagerie($db); // Confie le traitement au contrôleur dédié.
+        break; // Termine la route de messagerie.
 
 
 

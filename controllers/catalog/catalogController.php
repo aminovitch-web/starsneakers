@@ -6,9 +6,26 @@ require_once __DIR__ . '/../../models/catalog/teamModel.php';
 
 function handleCatalog(PDO $db): void
 {
-    $teams = getAllTeams($db);
-    $players = getAllPlayers($db);
-    $sneakers = getAllSneakers($db);
+    $searchTerm = isset($_GET['search']) && is_string($_GET['search'])
+        ? trim($_GET['search'])
+        : '';
+    $selectedCategory = isset($_GET['category']) && is_string($_GET['category'])
+        ? $_GET['category']
+        : 'all';
+
+    if (!in_array($selectedCategory, ['all', 'teams', 'players', 'sneakers'], true)) {
+        $selectedCategory = 'all';
+    }
+
+    $teams = in_array($selectedCategory, ['all', 'teams'], true)
+        ? getTeamsByCatalogSearch($db, $searchTerm)
+        : [];
+    $players = in_array($selectedCategory, ['all', 'players'], true)
+        ? getPlayersByCatalogSearch($db, $searchTerm)
+        : [];
+    $sneakers = in_array($selectedCategory, ['all', 'sneakers'], true)
+        ? getSneakersByCatalogSearch($db, $searchTerm)
+        : [];
     $csrfToken = getCatalogCsrfToken();
     require __DIR__ . '/../../views/catalog/AllCatalog.php';
 }

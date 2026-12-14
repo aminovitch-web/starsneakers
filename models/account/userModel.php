@@ -1,5 +1,96 @@
 <?php
 
+// Récupère le compte actif associé à la session.
+function getActiveUserById(PDO $db, int $userId): array|false
+{
+    $sql = "SELECT id, first_name, last_name, email, password
+            FROM users
+            WHERE id = :id
+              AND email_verification_date IS NOT NULL";
+
+    $stmt = $db->prepare($sql);
+    $stmt->execute(['id' => $userId]);
+
+    return $stmt->fetch();
+}
+
+
+// Enregistre les coordonnées du compte connecté.
+function updateUserProfile(
+    PDO $db,
+    int $userId,
+    string $firstName,
+    string $lastName,
+    string $previousHash,
+    ?string $newHash
+): bool {
+    $sql = "UPDATE users
+            SET first_name = :first_name,
+                last_name = :last_name,
+                password = COALESCE(:new_password, password)
+            WHERE id = :id
+              AND password = :previous_password
+              AND email_verification_date IS NOT NULL";
+
+    $stmt = $db->prepare($sql);
+    $stmt->execute([
+        'id' => $userId,
+        'first_name' => $firstName,
+        'last_name' => $lastName,
+        'previous_password' => $previousHash,
+        'new_password' => $newHash
+    ]);
+
+    return $stmt->rowCount() === 1;
+}
+
+
+// Applique le changement seulement si le compte et son adresse sont toujours valides.
+function updateVerifiedProfileEmail(PDO $db, int $userId, string $currentEmail, string $newEmail): bool
+{
+    $sql = "UPDATE users
+            SET email = :new_email,
+                email_verification_date = :verified_at
+            WHERE id = :id
+              AND email = :current_email
+              AND email_verification_date IS NOT NULL";
+
+    $stmt = $db->prepare($sql);
+    $stmt->execute([
+        'id' => $userId,
+        'current_email' => $currentEmail,
+        'new_email' => $newEmail,
+        'verified_at' => gmdate('Y-m-d H:i:s')
+    ]);
+
+    return $stmt->rowCount() === 1;
+}
+
+
+// Efface les données du compte en conservant les liens vers son historique.
+function deleteUserAccount(PDO $db, int $userId): void
+{
+    $sql = "UPDATE users
+            SET first_name = 'Compte',
+                last_name = 'supprimé',
+                email = :email,
+                password = :password,
+                address = NULL,
+                phone_number = NULL,
+                email_verification_date = NULL,
+                verification_token = NULL,
+                token_expiration = NULL
+            WHERE id = :id
+              AND email_verification_date IS NOT NULL";
+
+    $stmt = $db->prepare($sql);
+    $stmt->execute([
+        'id' => $userId,
+        'email' => bin2hex(random_bytes(24)) . '@deleted.invalid',
+        'password' => password_hash(bin2hex(random_bytes(32)), PASSWORD_DEFAULT)
+    ]);
+}
+
 // Recherche un utilisateur par son adresse e-mail.
 function getUserByEmail(PDO $db, string $email): array|false
 {
@@ -17,7 +108,6 @@ function getUserByEmail(PDO $db, string $email): array|false
 
     return $stmt->fetch();
 }
-
 
 // Enregistre un nouveau compte utilisateur.
 function createUser(

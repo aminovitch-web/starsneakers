@@ -4,6 +4,7 @@ session_start();
 
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../controllers/account/authController.php';
+require_once __DIR__ . '/../controllers/account/profileController.php';
 require_once __DIR__ . '/../controllers/admin/expertise/expertiseController.php';
 require_once __DIR__ . '/../controllers/admin/contentcreator/contentcreatorController.php';
 require_once __DIR__ . '/../controllers/cart/cartController.php';
@@ -11,6 +12,24 @@ require_once __DIR__ . '/../controllers/whishlist/whislistController.php';
 require_once __DIR__ . '/../controllers/catalog/catalogController.php';
 require_once __DIR__ . '/../controllers/review/reviewController.php';
 
+$sessionUserId = $_SESSION['user_id'] ?? null;
+$signedInUser = null;
+if ($sessionUserId !== null) {
+    try {
+        $signedInUser = is_int($sessionUserId)
+            ? getActiveUserById($db, $sessionUserId)
+            : false;
+    } catch (PDOException $exception) {
+        error_log('Erreur pendant la vérification de la session.');
+        http_response_code(500);
+        exit('Service momentanément indisponible.');
+    }
+
+    if ($signedInUser === false) {
+        $_SESSION = [];
+        session_regenerate_id(true);
+    }
+}
 
 // Adresse de l'application utilisée dans les liens envoyés par e-mail.
 $appUrl = trim($env['APP_URL'] ?? '') ?: 'http://127.0.0.1:8000';
@@ -51,6 +70,10 @@ switch ($page) {
 
     case 'logout':
         handleLogout();
+        break;
+
+    case 'profile':
+        handleProfile($db, $signedInUser, $appUrl);
         break;
 
 

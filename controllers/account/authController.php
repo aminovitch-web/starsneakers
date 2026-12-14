@@ -198,24 +198,8 @@ function handleRegister(PDO $db, string $appUrl): void
     ) {
         $errorMessage = 'Adresse e-mail invalide.';
 
-    } elseif (
-        preg_match('/\s/u', $password) !== 0 ||
-        str_contains($password, "\0")
-    ) {
-        $errorMessage =
-            'Le mot de passe contient des caractères interdits.';
-
-    } elseif (
-        mb_strlen($password, 'UTF-8') < 12 ||
-        strlen($password) > 72
-    ) {
-        $errorMessage =
-            'Le mot de passe doit contenir au moins 12 caractères et ne pas dépasser 72 octets.';
-
-    } elseif ($password !== $confirmPassword) {
-
-        $errorMessage =
-            'Les mots de passe ne correspondent pas.';
+    } else {
+        $errorMessage = validateNewAccountPassword($password, $confirmPassword);
     }
 
     // Arrêt du traitement si les données sont invalides.
@@ -1039,7 +1023,18 @@ function handleLogout(): void
         return;
     }
 
-    // Suppression des données de session.
+    endAccountSession();
+
+    // Redirection vers la page d'accueil.
+    header('Location: ?page=home', true, 303);
+
+    exit;
+}
+
+
+// Ferme la session et retire son cookie.
+function endAccountSession(): void
+{
     $_SESSION = [];
 
     // Suppression du cookie de session.
@@ -1060,9 +1055,22 @@ function handleLogout(): void
 
     // Destruction de la session.
     session_destroy();
+}
 
-    // Redirection vers la page d'accueil.
-    header('Location: ?page=home', true, 303);
 
-    exit;
+function validateNewAccountPassword(string $password, string $confirmPassword): string
+{
+    if (preg_match('/\s/u', $password) !== 0 || str_contains($password, "\0")) {
+        return 'Le mot de passe contient des caractères interdits.';
+    }
+
+    if (mb_strlen($password, 'UTF-8') < 12 || strlen($password) > 72) {
+        return 'Le mot de passe doit contenir au moins 12 caractères et ne pas dépasser 72 octets.';
+    }
+
+    if ($password !== $confirmPassword) {
+        return 'Les mots de passe ne correspondent pas.';
+    }
+
+    return '';
 }

@@ -18,6 +18,8 @@ $isConnected = isset($_SESSION['user_id']);
     
     <?php if ($isConnected): ?>
 
+        <a href="<?= $sitePublicPath ?>?page=profile">Mon profil</a>
+
         <?php if ($navigationRole === 'client'): ?>
 
             <a href="<?= $sitePublicPath ?>?page=expertiseRequest">

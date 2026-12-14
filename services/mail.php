@@ -1,4 +1,3 @@
-
 <?php
 
 function sendEmail(string $email, string $subject, string $message): bool

@@ -48,97 +48,6 @@ function createCertificatePdf(string $absolutePath, array $certificate): void
         );
     };
 
-    $readLogoImage = static function (string $path): array {
-        $png = @file_get_contents($path);
-        if ($png === false || substr($png, 0, 8) !== "\x89PNG\r\n\x1a\n") {
-            throw new RuntimeException('The Star Sneakers logo could not be read.');
-        }
-
-        $width = $height = $bitDepth = $colorType = $interlace = 0;
-        $compressed = '';
-        for ($offset = 8, $length = strlen($png); $offset + 12 <= $length;) {
-            $chunkLength = unpack('Nlength', substr($png, $offset, 4))['length'];
-            $chunkType = substr($png, $offset + 4, 4);
-            $chunkData = substr($png, $offset + 8, $chunkLength);
-            if ($chunkType === 'IHDR') {
-                $header = unpack('Nwidth/Nheight/CbitDepth/CcolorType/Ccompression/Cfilter/Cinterlace', $chunkData);
-                $width = $header['width'];
-                $height = $header['height'];
-                $bitDepth = $header['bitDepth'];
-                $colorType = $header['colorType'];
-                $interlace = $header['interlace'];
-            } elseif ($chunkType === 'IDAT') {
-                $compressed .= $chunkData;
-            } elseif ($chunkType === 'IEND') {
-                break;
-            }
-            $offset += 12 + $chunkLength;
-        }
-
-        if ($width < 1 || $height < 1 || $bitDepth !== 8 || $colorType !== 6 || $interlace !== 0) {
-            throw new RuntimeException('Unsupported Star Sneakers logo format.');
-        }
-        $decoded = @gzuncompress($compressed);
-        if ($decoded === false) {
-            throw new RuntimeException('The Star Sneakers logo data is invalid.');
-        }
-
-        $rowBytes = $width * 4;
-        $previousRow = str_repeat("\0", $rowBytes);
-        $rgbRows = '';
-        $alphaRows = '';
-        $decodedOffset = 0;
-        for ($rowIndex = 0; $rowIndex < $height; $rowIndex++) {
-            $filter = ord($decoded[$decodedOffset]);
-            $filteredRow = substr($decoded, $decodedOffset + 1, $rowBytes);
-            $decodedOffset += $rowBytes + 1;
-            $row = $filteredRow;
-
-            if ($filter !== 0) {
-                for ($i = 0; $i < $rowBytes; $i++) {
-                    $left = $i >= 4 ? ord($row[$i - 4]) : 0;
-                    $above = ord($previousRow[$i]);
-                    $upperLeft = $i >= 4 ? ord($previousRow[$i - 4]) : 0;
-                    if ($filter === 1) {
-                        $predictor = $left;
-                    } elseif ($filter === 2) {
-                        $predictor = $above;
-                    } elseif ($filter === 3) {
-                        $predictor = intdiv($left + $above, 2);
-                    } elseif ($filter === 4) {
-                        $estimate = $left + $above - $upperLeft;
-                        $leftDistance = abs($estimate - $left);
-                        $aboveDistance = abs($estimate - $above);
-                        $upperLeftDistance = abs($estimate - $upperLeft);
-                        $predictor = $leftDistance <= $aboveDistance && $leftDistance <= $upperLeftDistance
-                            ? $left
-                            : ($aboveDistance <= $upperLeftDistance ? $above : $upperLeft);
-                    } else {
-                        throw new RuntimeException('Unsupported Star Sneakers logo filter.');
-                    }
-                    $row[$i] = chr((ord($filteredRow[$i]) + $predictor) & 255);
-                }
-            }
-
-            $rgbRow = "\0";
-            $alphaRow = "\0";
-            for ($i = 0; $i < $rowBytes; $i += 4) {
-                $rgbRow .= $row[$i] . $row[$i + 1] . $row[$i + 2];
-                $alphaRow .= $row[$i + 3];
-            }
-            $rgbRows .= $rgbRow;
-            $alphaRows .= $alphaRow;
-            $previousRow = $row;
-        }
-
-        return [
-            'width' => $width,
-            'height' => $height,
-            'rgb' => gzcompress($rgbRows, 9),
-            'alpha' => gzcompress($alphaRows, 9),
-        ];
-    };
-
     $commands = [];
     $fillRect = static function (int $x, int $y, int $width, int $height, array $color) use (&$commands): void {
         $arguments = array_merge($color, [$x, $y, $width, $height]);
@@ -177,10 +86,26 @@ function createCertificatePdf(string $absolutePath, array $certificate): void
     $fillRect(45, 45, 34, 1, $gold);
     $fillRect(516, 45, 34, 1, $gold);
 
-    $fillRect(218, 739, 159, 80, $ink);
-    $commands[] = 'q 154 0 0 80 220.5 739 cm /Logo Do Q';
-    $fillRect(93, 723, 409, 1, $gold);
-    $centeredText(683, 'CERTIFICAT D’AUTHENTICITÉ', 23, 'F2', $ink);
+    $drawStar = static function (int $cx, int $cy, float $radius, array $color) use (&$commands): void {
+        $points = [];
+        for ($i = 0; $i < 10; $i++) {
+            $angle = (-90 + ($i * 36)) * M_PI / 180;
+            $r = $i % 2 === 0 ? $radius : $radius * 0.43;
+            $points[] = [$cx + cos($angle) * $r, $cy + sin($angle) * $r];
+        }
+        $path = sprintf('%.3f %.3f %.3f rg %.2f %.2f m ', ...array_merge($color, $points[0]));
+        foreach (array_slice($points, 1) as [$x, $y]) {
+            $path .= sprintf('%.2f %.2f l ', $x, $y);
+        }
+        $commands[] = $path . 'h f';
+    };
+    $drawStar(297, 797, 13, $ink);
+    $commands[] = '0.075 0.071 0.063 RG 1.8 w 291 798 m 304 810 l S';
+    $centeredText(768, 'STAR SNEAKERS', 17, 'F4', $ink);
+    $centeredText(747, 'EXPERTISE & AUTHENTIFICATION', 8, 'F2', $gold);
+    $fillRect(93, 727, 409, 1, $gold);
+    $centeredText(705, 'CERTIFICAT', 28, 'F4', $ink);
+    $centeredText(674, "D\u{2019}AUTHENTICIT\u{00C9}", 25, 'F4', $ink);
 
     $drawLaurel = static function (bool $right) use (&$commands, $gold): void {
         $commands[] = $right
@@ -205,7 +130,7 @@ function createCertificatePdf(string $absolutePath, array $certificate): void
     $text(76, 585, 'MARQUE', 8, 'F2', $gold);
     $text(76, 563, (string) ($certificate['brand'] ?? ''), 14, 'F2', $ink);
     $text(76, 526, 'MODÈLE', 8, 'F2', $gold);
-    $text(76, 504, (string) ($certificate['model'] ?? ''), 12, 'F2', $ink);
+    $text(76, 502, (string) ($certificate['model'] ?? ''), 16, 'F4', $ink);
     $text(338, 585, 'POINTURE', 8, 'F2', $gold);
     $text(338, 563, (string) ($certificate['size'] ?? ''), 14, 'F2', $ink);
     $text(338, 526, 'CONCLUSION', 8, 'F2', $gold);
@@ -267,30 +192,36 @@ function createCertificatePdf(string $absolutePath, array $certificate): void
             ...$values
         );
     };
-    $drawEllipse(297, 118, 43, 43, $gold, 1.5);
-    $drawEllipse(297, 118, 37, 37, [0.710, 0.643, 0.490], 0.6);
-    $centeredText(126, 'STAR', 8, 'F2', $gold);
-    $centeredText(111, 'AUTHENTIQUE', 9, 'F2', $ink);
-    $centeredText(97, 'CERTIFIÉ', 8, 'F2', $gold);
+    $commands[] = 'q 0.995 0.105 -0.105 0.995 13.96 -30.39 cm';
+    $drawEllipse(297, 118, 51, 51, $gold, 2.4);
+    $drawEllipse(297, 118, 45, 45, [0.710, 0.643, 0.490], 1.1);
+    $centeredText(140, '*', 11, 'F2', $gold);
+    $centeredText(126, 'STAR SNEAKERS', 7, 'F2', $gold);
+    $centeredText(111, 'AUTHENTIQUE', 10, 'F2', $ink);
+    $centeredText(96, 'CERTIFIÉ', 8, 'F2', $gold);
+    $centeredText(82, '*', 11, 'F2', $gold);
+    $commands[] = 'Q';
     $fillRect(75, 118, 125, 1, [0.790, 0.741, 0.627]);
-    $text(82, 143, 'CERTIFICAT ÉMIS PAR', 7, 'F2', $gold);
-    $text(82, 125, 'STAR SNEAKERS', 11, 'F2', $ink);
+    $commands[] = '0.075 0.071 0.063 RG 1.15 w 79 135 m 93 151 97 111 111 132 c 117 141 122 119 130 130 c 137 141 145 121 152 130 c 160 138 172 128 191 132 c S';
+    $text(82, 114, 'Star Sneakers', 12, 'F5', $ink);
+    $text(82, 98, "Signature du service d\u{2019}expertise", 7, 'F6', $muted);
     $fillRect(394, 118, 125, 1, [0.790, 0.741, 0.627]);
     $text(402, 143, 'EXPERTISE', 7, 'F2', $gold);
     $text(402, 125, 'AUTHENTIFICATION', 9, 'F2', $ink);
     $centeredText(56, 'STAR SNEAKERS  •  CERTIFICAT D’AUTHENTICITÉ', 7, 'F2', $muted);
 
-    $logo = $readLogoImage(dirname(__DIR__) . '/public/images/starsneakers/logo-star-sneakers.png');
     $stream = implode("\n", $commands);
     $objects = [
         '<< /Type /Catalog /Pages 2 0 R >>',
         '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
-        '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> /XObject << /Logo 7 0 R >> >> /Contents 6 0 R >>',
+        '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R /F3 6 0 R /F4 7 0 R /F5 8 0 R /F6 9 0 R >> >> /Contents 10 0 R >>',
         '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
         '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>',
+        '<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman /Encoding /WinAnsiEncoding >>',
+        '<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold /Encoding /WinAnsiEncoding >>',
+        '<< /Type /Font /Subtype /Type1 /BaseFont /Times-Italic /Encoding /WinAnsiEncoding >>',
+        '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>',
         '<< /Length ' . strlen($stream) . " >>\nstream\n" . $stream . "\nendstream",
-        '<< /Type /XObject /Subtype /Image /Width ' . $logo['width'] . ' /Height ' . $logo['height'] . ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /FlateDecode /DecodeParms << /Predictor 15 /Colors 3 /BitsPerComponent 8 /Columns ' . $logo['width'] . ' >> /SMask 8 0 R /Length ' . strlen($logo['rgb']) . " >>\nstream\n" . $logo['rgb'] . "\nendstream",
-        '<< /Type /XObject /Subtype /Image /Width ' . $logo['width'] . ' /Height ' . $logo['height'] . ' /ColorSpace /DeviceGray /BitsPerComponent 8 /Filter /FlateDecode /DecodeParms << /Predictor 15 /Colors 1 /BitsPerComponent 8 /Columns ' . $logo['width'] . ' >> /Length ' . strlen($logo['alpha']) . " >>\nstream\n" . $logo['alpha'] . "\nendstream",
     ];
 
     $pdf = "%PDF-1.4\n%\xE2\xE3\xCF\xD3\n";

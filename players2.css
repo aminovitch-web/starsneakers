@@ -1,0 +1,181 @@
+/* Fond noir de la page */
+
+body.page-players {
+    margin: 0;
+    padding: 0;
+    background-color: #000000;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+/* Banderole en pleine largeur */
+
+.banderole-players {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.banderole-players img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Rubrique nouveautés */
+
+.nouveautes {
+    background-color: #000000;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.nouveautes h1 {
+    font-size: 38px;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin: 0 0 20px;
+}
+
+.nouveautes p {
+    max-width: 750px;
+    margin: auto;
+    color: #cccccc;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* Ligne dorée */
+
+.ligne-doree {
+    width: 65px;
+    height: 2px;
+    background-color: #c9a45c;
+    margin: 0 auto 25px;
+}
+
+/* Rubrique nos joueurs */
+
+.presentation-players {
+    background-color: #000000;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.presentation-players h2 {
+    color: #ffffff;
+    font-size: 30px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin: 0 0 20px;
+}
+
+.presentation-players p {
+    color: #cccccc;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Carrousel */
+
+.page-players .carousel {
+    background-color: #000000;
+    padding: 30px 20px 60px;
+}
+
+/* Cartes des joueurs */
+
+.page-players .carousel-card {
+    background-color: #111111;
+    border: 1px solid #292929;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+/* Effet au survol */
+
+.page-players .carousel-card:hover {
+    border-color: #c9a45c;
+    transform: translateY(-5px);
+}
+
+/* Images des joueurs */
+
+.page-players .carousel-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Liens */
+
+.page-players .carousel-card a {
+    text-decoration: none;
+    color: #ffffff;
+}
+
+/* Noms des joueurs */
+
+.page-players .carousel-card h2 {
+    color: #ffffff;
+    font-size: 20px;
+    text-align: center;
+    padding: 10px;
+}
+
+/* Équipes */
+
+.page-players .carousel-card p {
+    color: #cccccc;
+    font-size: 14px;
+    text-align: center;
+    padding: 0 10px 20px;
+}
+
+/* Flèches du carrousel */
+
+.page-players .bouton-carousel {
+    background-color: #111111;
+    color: #ffffff;
+    border: 1px solid #c9a45c;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.page-players .bouton-carousel:hover {
+    background-color: #c9a45c;
+    color: #000000;
+}
+
+/* Adaptation sur téléphone */
+
+@media screen and (max-width: 768px) {
+
+    .nouveautes {
+        padding: 30px 15px;
+    }
+
+    .nouveautes h1 {
+        font-size: 26px;
+    }
+
+    .presentation-players h2 {
+        font-size: 24px;
+    }
+
+    .nouveautes p,
+    .presentation-players p {
+        font-size: 14px;
+    }
+
+    .page-players .carousel-card img {
+        height: 220px;
+    }
+}

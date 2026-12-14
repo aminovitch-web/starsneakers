@@ -8,6 +8,80 @@
     height: auto;
 }
 
+nav[aria-label="Navigation principale"] {
+    display: flex;
+    justify-content: safe center;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 8px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 12px 24px 18px;
+    box-sizing: border-box;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-color: #c5a46d #111111;
+    scrollbar-width: thin;
+    text-align: center;
+}
+
+nav[aria-label="Navigation principale"] a {
+    display: block;
+    flex: 0 0 auto;
+    padding: 9px 10px;
+    border: 1px solid rgba(197, 164, 109, 0.22);
+    border-radius: 999px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 16px;
+    line-height: 1.25;
+    white-space: nowrap;
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+nav[aria-label="Navigation principale"] a:hover,
+nav[aria-label="Navigation principale"] a:focus-visible {
+    color: #c5a46d;
+    border-color: rgba(197, 164, 109, 0.55);
+    background-color: rgba(197, 164, 109, 0.08);
+}
+
+nav[aria-label="Navigation principale"] form {
+    flex: 0 0 auto;
+    margin: 0;
+}
+
+nav[aria-label="Navigation principale"] form button {
+    padding: 10px 14px;
+    border: 1px solid rgba(197, 164, 109, 0.55);
+    border-radius: 999px;
+    background: transparent;
+    color: #ffffff;
+    font: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+nav[aria-label="Navigation principale"] form button:hover,
+nav[aria-label="Navigation principale"] form button:focus-visible {
+    background-color: rgba(197, 164, 109, 0.08);
+    color: #c5a46d;
+}
+
+@media (max-width: 640px) {
+    nav[aria-label="Navigation principale"] {
+        justify-content: flex-start;
+        gap: 6px;
+        padding: 10px 12px 16px;
+    }
+
+    nav[aria-label="Navigation principale"] a {
+        padding: 8px 10px;
+        font-size: 14px;
+    }
+}
+
 .teams-page {
     width: min(1100px, 92%);
     margin: 2rem auto;

@@ -35,9 +35,23 @@ $options = [
 
 // Sécurisation de la connexion distante
 if ($host !== 'localhost' && $host !== '127.0.0.1') {
-    $certificate = $env['DB_SSL_CA'] ?? '';
+    $certificateCandidates = [
+        $env['DB_SSL_CA'] ?? '',
+        '/etc/ssl/cert.pem',
+        '/private/etc/ssl/cert.pem',
+        '/Applications/MAMP/Library/OpenSSL/certs/cacert.pem',
+        '/Applications/MAMP/bin/phpMyAdmin/vendor/composer/ca-bundle/res/cacert.pem',
+    ];
 
-    if (!is_readable($certificate)) {
+    $certificate = '';
+    foreach ($certificateCandidates as $candidate) {
+        if (is_string($candidate) && $candidate !== '' && is_readable($candidate)) {
+            $certificate = $candidate;
+            break;
+        }
+    }
+
+    if ($certificate === '') {
         throw new RuntimeException('Certificat SSL introuvable.');
     }
 

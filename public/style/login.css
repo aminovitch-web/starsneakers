@@ -1,0 +1,167 @@
+/* =====================================
+   STARSNEAKERS - PAGE CONNEXION
+===================================== */
+
+body:has(form[action="?page=login"]) {
+    margin: 0;
+    background-color: #000000 !important;
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+}
+
+/* =====================================
+   TITRE CONNEXION
+===================================== */
+
+body:has(form[action="?page=login"]) h1 {
+    width: 38%;
+    margin-left: 55%;
+    margin-top: 150px;
+    margin-bottom: 40px;
+
+    font-size: 45px;
+    font-weight: bold;
+    color: #ffffff;
+    text-align: left;
+}
+
+/* =====================================
+   FORMULAIRE A DROITE
+===================================== */
+
+form[action="?page=login"] {
+    width: 38%;
+    max-width: 500px;
+    margin-left: 55%;
+    margin-right: 5%;
+
+    display: flex;
+    flex-direction: column;
+
+    box-sizing: border-box;
+    background: transparent;
+    padding: 0;
+}
+
+/* Labels */
+
+form[action="?page=login"] label {
+    color: #ffffff;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+/* Champs de saisie */
+
+form[action="?page=login"] input[type="email"],
+form[action="?page=login"] input[type="password"] {
+    width: 100%;
+    height: 55px;
+
+    background-color: #111111;
+    color: #ffffff;
+
+    border: 1px solid #444444;
+    border-radius: 0;
+
+    padding: 15px;
+    margin-bottom: 30px;
+
+    font-size: 16px;
+    box-sizing: border-box;
+
+    transition: border-color 0.3s ease;
+}
+
+/* Champ sélectionné */
+
+form[action="?page=login"] input:focus {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+/* =====================================
+   BOUTON CONNEXION
+===================================== */
+
+form[action="?page=login"] button {
+    width: 100%;
+    height: 55px;
+
+    background-color: #ffffff;
+    color: #000000;
+
+    border: 1px solid #ffffff;
+    border-radius: 0;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+form[action="?page=login"] button:hover {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+/* =====================================
+   LIEN INSCRIPTION
+===================================== */
+
+form[action="?page=login"] + p {
+    width: 38%;
+    max-width: 500px;
+    margin-left: 55%;
+    margin-top: 30px;
+    margin-bottom: 180px;
+
+    text-align: center;
+    color: #aaaaaa;
+    font-size: 14px;
+}
+
+form[action="?page=login"] + p a {
+    color: #ffffff;
+    font-weight: bold;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* Messages de succès et d'erreur */
+
+body:has(form[action="?page=login"]) h1 ~ p {
+    width: 38%;
+    max-width: 500px;
+    margin-left: 55%;
+    line-height: 1.6;
+    color: #cccccc;
+}
+
+/* =====================================
+   VERSION TELEPHONE
+===================================== */
+
+@media (max-width: 768px) {
+
+    body:has(form[action="?page=login"]) h1 {
+        width: 90%;
+        margin: 35px auto;
+        text-align: center;
+        font-size: 32px;
+    }
+
+    form[action="?page=login"] {
+        width: 90%;
+        margin: 0 auto;
+    }
+
+    form[action="?page=login"] + p,
+    body:has(form[action="?page=login"]) h1 ~ p {
+        width: 90%;
+        margin: 25px auto;
+        text-align: center;
+    }
+}

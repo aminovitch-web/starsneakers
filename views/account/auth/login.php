@@ -1,4 +1,8 @@
 <?php require __DIR__ . '/../../layouts/header.php'; ?>
+<link
+    rel="stylesheet"
+    href="<?= $sitePublicPath ?>style/login.css?v=<?= filemtime(__DIR__ . '/../../../public/style/login.css') ?>"
+>
 
 <h1>Connexion</h1>
 

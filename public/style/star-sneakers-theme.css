@@ -319,6 +319,27 @@ body > form {
 }
 body:has(> form[action*="page=login"]) > h1,
 body:has(> form[action*="page=register"]) > h1 { width: min(480px, 92%); margin: 40px auto 18px; color: var(--ss-gold-light); }
+body:has(> form[action="?page=register"]) > form[action="?page=register"] {
+    display: grid;
+    gap: .65rem;
+    box-sizing: border-box;
+    width: min(480px, 92%);
+    margin: 0 auto;
+    padding: clamp(18px, 3vw, 30px);
+    border: 1px solid var(--ss-line);
+    border-radius: var(--ss-radius);
+    background: var(--ss-panel);
+}
+body:has(> form[action="?page=register"]) > form[action="?page=register"] + p {
+    width: min(480px, 92%);
+    margin: 20px auto 60px;
+    color: var(--ss-muted);
+    text-align: center;
+}
+body:has(> form[action="?page=register"]) > form[action="?page=register"] + p a {
+    color: var(--ss-gold-light);
+    font-weight: 700;
+}
 body > main:not(.all-catalog) > h1 { color: var(--ss-gold-light); }
 body > main > form:not(.catalog-search-form), .creator-form, .product-picker, .review-page form {
     padding: clamp(18px, 3vw, 30px);

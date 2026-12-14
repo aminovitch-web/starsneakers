@@ -104,6 +104,19 @@ function handleMessagerie(PDO $db): void // Affiche la messagerie et traite les 
                     $_SESSION['messagerie_flash'] = 'Votre réponse a bien été envoyée.'; // Prépare la confirmation à afficher.
                     messagerieRedirect(); // Termine avec une redirection après l'envoi.
                 } // Termine le traitement du retour du modèle.
+            } elseif (in_array($role, ['expert', 'content_creator'], true) && $action === 'close') { // Réserve la fermeture aux experts et créateurs de contenu.
+                $conversationValue = $_POST['conversation_id'] ?? ''; // Récupère l'identifiant de conversation du formulaire.
+                $conversationId = is_string($conversationValue) ? filter_var($conversationValue, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) : false; // Valide l'identifiant comme entier positif.
+                if ($conversationId === false) { // Vérifie que l'identifiant est valide.
+                    throw new InvalidArgumentException('La conversation sélectionnée est invalide.'); // Refuse un identifiant incorrect.
+                } // Termine la validation de l'identifiant.
+                if (!closeMessagingConversation($db, (int) $conversationId)) { // Ferme seulement une conversation qui est encore ouverte.
+                    http_response_code(409); // Signale que la conversation est déjà fermée ou introuvable.
+                    $errorMessage = 'Cette conversation est déjà fermée ou introuvable.'; // Prépare une erreur compréhensible.
+                } else { // Continue quand la fermeture a réussi.
+                    $_SESSION['messagerie_flash'] = 'La conversation a été fermée.'; // Prépare la confirmation à afficher.
+                    messagerieRedirect(); // Recharge la messagerie après la fermeture.
+                } // Termine le traitement de la fermeture.
             } else { // Refuse les actions incompatibles avec le rôle.
                 messagerieFail(403, 'Cette action n’est pas autorisée.'); // Empêche un client de répondre ou un membre du support d'ouvrir une demande.
             } // Termine la vérification du rôle et de l'action.

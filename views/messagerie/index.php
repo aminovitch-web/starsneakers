@@ -65,6 +65,14 @@ $escape = static fn ($value): string => htmlspecialchars((string) $value, ENT_QU
                             <textarea id="reply-<?= (int) $conversation['id'] ?>" name="body" rows="4" maxlength="5000" required></textarea><br> <!-- Saisit le texte de la réponse. -->
                             <button type="submit">Envoyer la réponse</button> <!-- Envoie la réponse au serveur. -->
                         </form> <!-- Termine le formulaire de réponse. -->
+                        <form method="post" action="?page=messagerie"> <!-- Envoie la demande de fermeture au contrôleur. -->
+                            <input type="hidden" name="csrf_token" value="<?= $escape($csrfToken) ?>"> <!-- Protège la fermeture contre les requêtes CSRF. -->
+                            <input type="hidden" name="action" value="close"> <!-- Indique au contrôleur qu'il faut fermer la conversation. -->
+                            <input type="hidden" name="conversation_id" value="<?= (int) $conversation['id'] ?>"> <!-- Identifie la conversation à fermer. -->
+                            <button type="submit">Fermer la conversation</button> <!-- Ferme le fil et bloque les réponses suivantes. -->
+                        </form> <!-- Termine le formulaire de fermeture. -->
+                    <?php elseif ($conversation['status'] === 'closed'): // Informe que le fil ne peut plus recevoir de réponse. ?>
+                        <p role="status">Conversation fermée : aucun nouveau message ne peut être envoyé dans ce fil.</p> <!-- Affiche l'état fermé à tous les participants. -->
                     <?php endif; // Termine le formulaire réservé au support. ?>
                     <hr> <!-- Sépare les conversations dans la liste. -->
                 </article> <!-- Termine la conversation. -->

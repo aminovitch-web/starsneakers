@@ -53,3 +53,10 @@ function createMessagingReply(PDO $db, int $conversationId, int $senderUserId, s
     $updateStatement->execute(['conversation_id' => $conversationId]); // Place la conversation en tête de la liste récente.
     return true; // Confirme l'enregistrement de la réponse.
 } // Termine la fonction de création d'une réponse.
+
+function closeMessagingConversation(PDO $db, int $conversationId): bool // Ferme une conversation encore ouverte.
+{ // Ouvre la fonction de fermeture.
+    $statement = $db->prepare("UPDATE conversations SET status = 'closed' WHERE id = :conversation_id AND status = 'open'"); // Ferme uniquement une conversation ouverte.
+    $statement->execute(['conversation_id' => $conversationId]); // Applique la fermeture à la conversation demandée.
+    return $statement->rowCount() === 1; // Indique si une conversation a effectivement été fermée.
+} // Termine la fonction de fermeture.

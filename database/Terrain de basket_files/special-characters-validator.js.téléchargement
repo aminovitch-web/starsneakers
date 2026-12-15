@@ -1,0 +1,19 @@
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+ define([
+    'jquery'
+], function ($) {
+    'use strict';
+
+    return function () {
+        $.validator.addMethod(
+            'letters-with-special-characters',
+            function (value) {
+                return /^[a-zA-ZáàâäãåçéèêëíìîïñóòôöõúùûüýÿæœÁÀÂÄÃÅÇÉÈÊËÍÌÎÏÑÓÒÔÖÕÚÙÛÜÝŸÆŒ\-.,()'\"\s]+$/i.test(value);
+            },
+            $.mage.__("Letters or punctuation only please")
+        );
+    }
+});

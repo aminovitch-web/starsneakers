@@ -929,3 +929,120 @@ body:has(#allplayers) .carousel::before {
         bottom: auto;
     }
 }
+
+
+/* Grille des sneakers d'un joueur */
+.player-hoops {
+    position: fixed;
+    z-index: 0;
+    inset: 78px 0 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 18px clamp(8px, 2vw, 28px) 0;
+    pointer-events: none;
+}
+
+.player-court {
+    width: clamp(100px, 13vw, 170px);
+    height: auto;
+    fill: none;
+    stroke: #c4a1ff;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: .16;
+    filter: drop-shadow(0 0 12px rgba(196, 161, 255, .25));
+}
+
+.player-page {
+    position: relative;
+    z-index: 1;
+    isolation: isolate;
+    text-align: center;
+}
+
+.player-page .player-heading {
+    justify-content: center;
+}
+
+.player-page::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background-image: url("../images/starsneakers/logo-star-sneakers.png");
+    background-repeat: no-repeat;
+    background-position: center 45%;
+    background-size: min(72vw, 760px) auto;
+    content: "";
+    opacity: .055;
+    pointer-events: none;
+}
+
+@media (max-width: 900px) {
+    .player-hoops { display: none; }
+}
+
+.player-sneakers-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .75rem;
+    margin: 1.5rem 0 3rem;
+}
+.player-sneakers-grid .sneaker-card {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 200px;
+    flex: 0 1 200px;
+    min-width: 0;
+    padding: .55rem;
+    border: 1px solid #343434;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #191919, #111111);
+    color: #f4f3ef;
+    text-align: center;
+}
+.player-sneakers-grid .sneaker-card > a {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+.player-sneakers-grid .sneaker-image-frame {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 78%;
+    margin: 0 auto;
+    aspect-ratio: 4 / 3;
+    background: transparent;
+}
+.player-sneakers-grid .sneaker-image-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+.player-sneakers-grid .sneaker-card h2 { margin: .45rem 0; color: #f4f3ef; font-size: .9rem; }
+.player-sneakers-grid .sneaker-price { color: #f1d996; font-weight: 700; }
+.player-sneakers-grid .sneaker-card > p:not(.sneaker-price) {
+    font-size: .8rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+.player-sneakers-grid .product-actions {
+    display: grid;
+    justify-items: center;
+    gap: .4rem;
+    margin-top: .7rem;
+}
+.player-sneakers-grid .product-actions form {
+    width: min(100%, 170px);
+    margin: 0;
+}
+.player-sneakers-grid .product-actions button {
+    width: 100%;
+    min-height: 34px;
+    padding: .4rem .55rem;
+}

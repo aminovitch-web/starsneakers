@@ -25,6 +25,7 @@ if ($navigationRole === null && is_int($navigationUserId) && $navigationUserId >
     <link rel="stylesheet" href="<?= $sitePublicPath ?>style/style.css">
 <?php endif; ?>
 <link rel="stylesheet" href="<?= $sitePublicPath ?>style/star-sneakers-theme.css?v=5">
+<link rel="stylesheet" href="<?= $sitePublicPath ?>style/site-background.css?v=<?= filemtime(__DIR__ . '/../../public/style/site-background.css') ?>">
 <header class="site-header">
 
     <a href="<?= $sitePublicPath ?>?page=home" aria-label="Accueil Star Sneakers">

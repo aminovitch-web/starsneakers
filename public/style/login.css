@@ -212,3 +212,4 @@ body:has(form[action="?page=login"]) form[action="?page=login"] + p a { color: #
         background-position: center, 58% center;
     }
 }
+

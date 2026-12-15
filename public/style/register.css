@@ -1,4 +1,4 @@
-/* Fond plein écran de la page d'inscription. */
+/* Le formulaire reste lisible sur le fond commun du site. */
 body:has(> h1) {
     min-height: 100vh;
     background-color: #08090d;
@@ -22,3 +22,4 @@ body:has(> h1) > form {
         background-position: center, 53% center;
     }
 }
+

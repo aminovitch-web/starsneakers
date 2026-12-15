@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Catalogue Star Sneakers</title>
     <link rel="stylesheet" href="style/carrousels.css">
+    <link rel="stylesheet" href="style/home-sections.css?v=4">
     <script src="js/carroussel.js" defer></script>
 </head>
 <body>
@@ -101,7 +102,10 @@
         </div>
     </section>
     <?php endif; ?>
+
 </main>
+
+<footer class="home-footer"><div class="home-footer-grid"><div><a href="?page=home"><img src="images/starsneakers/logo-star-sneakers.png?v=2" alt="Star Sneakers" loading="lazy"></a><p>L'esprit du basket, la culture sneaker.</p></div><div><h2>Navigation</h2><a href="?page=home">Accueil</a><a href="?page=allCatalog">Catalogue</a><a href="?page=about">À propos</a></div><div><h2>Services</h2><a href="?page=expertiseRequest">Demander une expertise</a><a href="?page=expertiseTracking">Mes expertises</a><a href="?page=messagerie">Messagerie</a></div><div><h2>Informations</h2><a href="?page=contact">Contact</a><a href="?page=legalnotice">Mentions légales</a></div></div><p class="home-copyright">&copy; <?= date('Y') ?> Star Sneakers. Tous droits réservés.</p></footer>
 
 </body>
 </html>

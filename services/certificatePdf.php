@@ -160,30 +160,30 @@ function createCertificatePdf(string $absolutePath, array $certificate): void
         $line($x1, $y1, $x2, $y2, $gold, 0.8);
     }
 
-    // Centered brand header and the two-line certificate title.
-    $drawStar(421, 548, 19, $ink);
-    $line(408, 546, 434, 563, $ink, 1.5);
-    $centeredText(519, 'STAR SNEAKERS', 18, 'F4', $ink, 2.8);
-    $line(229, 503, 294, 503, $gold, 0.7);
-    $line(548, 503, 613, 503, $gold, 0.7);
-    $centeredText(500, 'COLLECTION EXCLUSIVE — NBA', 8, 'F2', $gold, 1.5);
-    $centeredText(462, 'CERTIFICAT', 27, 'F4', $ink, 1.2);
-    $centeredText(435, 'D’AUTHENTICITÉ', 23, 'F4', $ink, 0.8);
-
-    // Small laurel branches frame the title as in the sample certificate.
+    // Larger pale laurels sit behind the certificate title.
     foreach ([false, true] as $right) {
         $commands[] = $right
-            ? '0.520 0.396 0.184 RG 1.05 w 700 430 m 721 439 719 463 695 474 c S'
-            : '0.520 0.396 0.184 RG 1.05 w 142 430 m 121 439 123 463 147 474 c S';
-        for ($index = 0; $index < 5; $index++) {
-            $y = 433 + ($index * 7);
-            $stemX = $right ? 698 - ($index * 2) : 144 + ($index * 2);
-            $outerX = $right ? $stemX + 8 : $stemX - 8;
-            $innerX = $right ? $stemX - 6 : $stemX + 6;
-            $commands[] = sprintf('%d %d m %d %d l %d %d l S', $stemX, $y, $outerX, $y + 7, $stemX, $y + 3);
-            $commands[] = sprintf('%d %d m %d %d l %d %d l S', $stemX, $y + 2, $innerX, $y + 8, $stemX, $y + 5);
+            ? '0.825 0.769 0.655 RG 1.15 w 590 408 m 674 425 663 469 566 483 c S'
+            : '0.825 0.769 0.655 RG 1.15 w 252 408 m 168 425 179 469 276 483 c S';
+        for ($index = 0; $index < 8; $index++) {
+            $y = 415 + ($index * 7);
+            $stemX = $right ? 588 + ($index * 8) : 254 - ($index * 8);
+            $outerX = $right ? $stemX + 15 : $stemX - 15;
+            $innerX = $right ? $stemX - 11 : $stemX + 11;
+            $commands[] = sprintf('%d %d m %d %d l %d %d l S', $stemX, $y, $outerX, $y + 10, $stemX, $y + 4);
+            $commands[] = sprintf('%d %d m %d %d l %d %d l S', $stemX, $y + 2, $innerX, $y + 10, $stemX, $y + 5);
         }
     }
+
+    // The Star Sneakers logo and collection line receive more space and weight.
+    $drawStar(421, 552, 24, $ink);
+    $line(404, 549, 438, 568, $ink, 1.8);
+    $centeredText(519, 'STAR SNEAKERS', 22, 'F4', $ink, 3.1);
+    $line(215, 499, 289, 499, $gold, 0.8);
+    $line(553, 499, 627, 499, $gold, 0.8);
+    $centeredText(496, "COLLECTION EXCLUSIVE \u{2014} NBA", 10, 'F2', $gold, 1.8);
+    $centeredText(462, 'CERTIFICAT', 27, 'F4', $ink, 1.2);
+    $centeredText(435, "D\u{2019}AUTHENTICIT\u{00C9}", 23, 'F4', $ink, 0.8);
 
     // The sneaker model replaces the player and shoe photograph as the focal point.
     $fillRect(86, 269, 670, 124, $card);
@@ -282,29 +282,46 @@ function createCertificatePdf(string $absolutePath, array $certificate): void
         }
     }
 
-    // Signature, authentication seal, and expert authentication remain together at the foot.
+    // A flowing, decorative service signature with a tilted approval stamp over it.
     $line(90, 115, 304, 115, $goldLight, 0.7);
-    $commands[] = '0.075 0.071 0.063 RG 1.15 w 96 132 m 111 148 116 111 131 132 c 138 142 144 119 153 130 c 160 139 169 120 178 130 c 188 140 199 125 213 132 c 222 137 231 127 246 132 c 255 138 267 128 285 132 c S';
-    $centeredTextAt(197, 98, 'L’EXPERT AUTHENTIFICATION', 7, 'F2', $ink, 0.2);
+    $commands[] = '0.075 0.071 0.063 RG 1.2 w 94 132 m 98 151 105 161 110 145 c 113 136 103 124 99 133 c 95 142 107 151 117 142 c 124 136 125 124 131 126 c 138 128 135 145 142 145 c 148 145 150 126 156 128 c 162 130 158 145 166 144 c 173 143 176 124 182 127 c 189 130 185 142 192 141 c 200 140 202 126 208 128 c 215 130 211 142 219 140 c 226 138 229 125 235 128 c 243 131 238 141 247 139 c 257 137 264 130 285 133 c S';
+    $commands[] = '0.075 0.071 0.063 RG 0.8 w 101 122 m 140 115 202 116 286 127 c S';
+    $commands[] = 'q 0.990 -0.139 0.139 0.990 151 115 cm 0.520 0.396 0.184 RG 1.35 w 0 0 130 40 re S 0.710 0.643 0.490 RG 0.65 w 3 3 124 34 re S BT 0.520 0.396 0.184 rg /F2 7 Tf 0.8 Tc 1 0 0 1 32 25 Tm (STAR SNEAKERS) Tj ET BT 0.520 0.396 0.184 rg /F2 10 Tf 0.4 Tc 1 0 0 1 42 10 Tm (' . $toPdfText("APPROUV\u{00C9}") . ') Tj ET BT 0.520 0.396 0.184 rg /F2 7 Tf 1 0 0 1 7 17 Tm (*) Tj ET BT 0.520 0.396 0.184 rg /F2 7 Tf 1 0 0 1 119 17 Tm (*) Tj ET Q';
+    $centeredTextAt(197, 98, "L\u{2019}EXPERT AUTHENTIFICATION", 7, 'F2', $ink, 0.2);
     $centeredTextAt(197, 85, 'Star Sneakers', 8, 'F1', $muted);
 
-    $drawEllipse(421, 126, 51, 51, $gold, 1.4, true);
-    $drawEllipse(421, 126, 45, 45, $card, 1.0, true);
-    $drawEllipse(421, 126, 41, 41, $goldLight, 0.8);
-    $drawEllipse(421, 126, 36, 36, $card, 0.7);
+    // Offset foil highlights and radial ridges create an embossed gold seal.
+    $drawEllipse(423, 123, 53, 53, [0.390, 0.285, 0.125], 1.2, true);
+    $drawEllipse(421, 126, 52, 52, $gold, 1.1, true);
+    $drawEllipse(419, 129, 48, 48, [0.790, 0.668, 0.424], 0.8, true);
+    $drawEllipse(421, 126, 46, 46, $gold, 0.9);
+    for ($index = 0; $index < 24; $index++) {
+        $angle = ($index * 15) * M_PI / 180;
+        $line(
+            (int) round(421 + (43 * cos($angle))),
+            (int) round(126 + (43 * sin($angle))),
+            (int) round(421 + (47 * cos($angle))),
+            (int) round(126 + (47 * sin($angle))),
+            [0.935, 0.851, 0.665],
+            0.55
+        );
+    }
+    $drawEllipse(421, 126, 41, 41, $card, 1.0, true);
+    $drawEllipse(419, 128, 38, 38, [0.827, 0.757, 0.608], 0.9);
+    $drawEllipse(421, 126, 35, 35, $card, 0.7, true);
     $drawStar(421, 151, 6, $gold);
     $centeredText(137, 'STAR SNEAKERS', 6, 'F2', $gold, 0.2);
     $centeredText(120, 'AUTHENTIQUE', 9, 'F2', $ink, 0.2);
-    $centeredText(105, 'CERTIFIÉE', 7, 'F2', $gold, 0.3);
+    $centeredText(105, "CERTIFI\u{00C9}E", 7, 'F2', $gold, 0.3);
 
     $line(538, 115, 752, 115, $goldLight, 0.7);
     $centeredTextAt(645, 139, 'EXPERTISE', 7, 'F2', $gold, 1.1);
     $centeredTextAt(645, 121, 'AUTHENTIFICATION', 9, 'F2', $ink, 0.5);
     $centeredTextAt(645, 101, 'STAR SNEAKERS', 8, 'F2', $muted, 0.4);
 
-    $line(125, 48, 243, 48, $gold, 0.7);
-    $line(599, 48, 717, 48, $gold, 0.7);
-    $centeredText(45, 'BIEN PLUS QU’UNE PAIRE, UNE HISTOIRE.', 8, 'F4', $ink, 1.7);
+    $line(110, 45, 243, 45, $gold, 0.8);
+    $line(599, 45, 732, 45, $gold, 0.8);
+    $centeredText(40, "BIEN PLUS QU\u{2019}UNE PAIRE, UNE HISTOIRE.", 13, 'F5', $ink, 1.5);
 
     $stream = implode("\n", $commands);
     $objects = [

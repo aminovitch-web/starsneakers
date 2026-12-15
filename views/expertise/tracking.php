@@ -18,6 +18,11 @@ $resultLabels = [
 
 // Indexe les certificats du client par identifiant d'expertise.
 $certificatesByExpertise = array_column($certificates, null, 'expertise_id');
+
+if ($role === 'client') {
+    require __DIR__ . '/client-tracking.php';
+    return;
+}
 ?>
 <!DOCTYPE html>
 <html lang="fr">

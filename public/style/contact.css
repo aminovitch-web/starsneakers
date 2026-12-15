@@ -380,9 +380,9 @@ body.page-contact {
     display: block;
     width: 100%;
     padding: 12px 20px;
-    background-color: #ffffff;
-    color: #000000;
-    border: none;
+    background-color: #8f62d5;
+    color: #ffffff;
+    border: 1px solid #8f62d5;
     border-radius: 5px;
     font-size: 13px;
     font-weight: bold;
@@ -391,7 +391,9 @@ body.page-contact {
 }
 
 .page-contact .bouton-envoyer:hover {
-    background-color: #cccccc;
+    background-color: #c4a1ff;
+    border-color: #c4a1ff;
+    color: #111111;
 }
 
 

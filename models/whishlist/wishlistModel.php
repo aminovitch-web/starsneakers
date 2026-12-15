@@ -2,9 +2,12 @@
 
 function getWishlistProducts(PDO $db, int $userId): array
 {
-    $sql = 'SELECT p.id, p.name, p.image, p.price, p.description, w.added_at
+    $sql = 'SELECT p.id, p.name, p.image, p.price, p.description, w.added_at,
+                   pl.first_name, pl.last_name, t.name AS team_name
             FROM wishlists AS w
             INNER JOIN products AS p ON p.id = w.product_id
+            LEFT JOIN players AS pl ON pl.id = p.player_id
+            LEFT JOIN teams AS t ON t.id = pl.team_id
             WHERE w.user_id = :userId AND p.is_active = 1
             ORDER BY w.added_at DESC';
 

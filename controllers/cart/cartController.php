@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../catalog/commerceControllerHelpers.php';
 require_once __DIR__ . '/../../models/cart/cartModel.php';
 require_once __DIR__ . '/../../models/order/orderModel.php';
+require_once __DIR__ . '/../../models/catalog/sneakerModel.php';
 
 function handleCart(PDO $db): void
 {
@@ -48,6 +49,7 @@ function handleCart(PDO $db): void
     }
 
     $products = getCartProducts($db, $userId);
+    $suggestions = $products === [] ? getFeaturedSneakers($db, $userId) : [];
     require __DIR__ . '/../../views/cart/cart.php';
 }
 

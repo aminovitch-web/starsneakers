@@ -2,6 +2,7 @@
 
 require_once __DIR__ . '/../catalog/commerceControllerHelpers.php';
 require_once __DIR__ . '/../../models/whishlist/wishlistModel.php';
+require_once __DIR__ . '/../../models/catalog/sneakerModel.php';
 
 function handleWishlist(PDO $db): void
 {
@@ -49,5 +50,6 @@ function handleWishlist(PDO $db): void
     }
 
     $products = getWishlistProducts($db, $userId);
+    $suggestions = $products === [] ? getFeaturedSneakers($db, $userId) : [];
     require __DIR__ . '/../../views/whishlist/wishlist.php';
 }

@@ -121,9 +121,9 @@ nav[aria-label="Navigation principale"] a:focus-visible {
 }
 .nav-more-panel { max-height: none; overflow: visible; }
 .nav-more[open] > .nav-more-panel, .nav-mobile-menu[open] > .nav-mobile-panel { display: grid; }
-.nav-more-panel a, .nav-mobile-panel a { width: 100%; padding: 10px 12px; white-space: normal; }
+.nav-more-panel a, .nav-mobile-panel a { box-sizing: border-box; width: 100%; padding: 10px 12px; white-space: normal; }
 .nav-more-panel form, .nav-mobile-panel form { margin: 5px 0 0; padding: 7px; border-top: 1px solid var(--ss-line); }
-.nav-more-panel form button, .nav-mobile-panel form button { width: 100%; border-radius: 7px; }
+.nav-more-panel form button, .nav-mobile-panel form button { box-sizing: border-box; width: 100%; border-radius: 7px; }
 .nav-panel-heading { padding: 12px 12px 5px; color: var(--ss-gold); font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 .nav-mobile-menu { display: none; }
 nav[aria-label="Navigation principale"] form button {
@@ -351,6 +351,69 @@ body > main label { color: #e5e5e5; }
 body > main :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { padding: .72rem .8rem; }
 .current-images img { border: 1px solid var(--ss-line); border-radius: 10px; background: var(--ss-panel); }
 .creator-message, .shop-message { border: 1px solid var(--ss-line); background: var(--ss-panel); color: var(--ss-text); }
+
+/* Suivi des demandes d'expertise */
+.expertise-tracking {
+    box-sizing: border-box;
+    width: min(900px, 92%);
+    margin: clamp(28px, 5vw, 64px) auto;
+    padding-bottom: 3rem;
+}
+.expertise-tracking > h1 { margin: 0 0 1.5rem; text-align: center; }
+.expertise-tracking-action { margin: 0 0 2.5rem; text-align: center; }
+.expertise-tracking-action a {
+    display: inline-block;
+    padding: .7rem 1.1rem;
+    border: 1px solid var(--ss-gold);
+    border-radius: 8px;
+    background: var(--ss-gold);
+    color: #15130d;
+    font-weight: 700;
+    text-decoration: none;
+}
+.expertise-tracking-action a:hover { background: var(--ss-gold-light); color: #111; }
+.expertise-tracking > section { margin: 2rem 0; }
+.expertise-tracking > section > h2 { margin: 0 0 1rem; font-size: clamp(1.35rem, 2.5vw, 1.7rem); }
+.expertise-tracking > section > p,
+.expertise-tracking > p[role="status"] {
+    padding: 1rem;
+    border: 1px solid var(--ss-line);
+    border-radius: var(--ss-radius);
+    background: var(--ss-panel);
+    color: var(--ss-muted);
+}
+.expertise-ticket {
+    margin: 1rem 0;
+    padding: clamp(1.1rem, 3vw, 1.75rem);
+    border: 1px solid var(--ss-line);
+    border-left: 3px solid var(--ss-gold);
+    border-radius: var(--ss-radius);
+    background: linear-gradient(145deg, var(--ss-panel-raised), var(--ss-panel));
+    overflow-wrap: anywhere;
+}
+.expertise-ticket h3 { margin: 0 0 .65rem; color: var(--ss-gold-light); font-size: 1.2rem; }
+.expertise-ticket p { margin: .55rem 0; }
+.expertise-ticket h3 + p { font-size: 1.15rem; font-weight: 700; }
+.expertise-ticket-status { color: var(--ss-muted); }
+.expertise-ticket-status strong {
+    display: inline-block;
+    padding: .15rem .65rem;
+    border: 1px solid rgba(215, 182, 107, .35);
+    border-radius: 999px;
+    background: rgba(215, 182, 107, .1);
+    color: var(--ss-gold-light);
+    font-size: .85rem;
+}
+.expertise-ticket form { margin-top: 1.25rem; }
+.expertise-ticket fieldset { padding: 1rem; border: 1px solid var(--ss-line); border-radius: 10px; }
+.expertise-ticket legend { padding: 0 .4rem; color: var(--ss-gold-light); font-weight: 700; }
+.expertise-ticket textarea { box-sizing: border-box; width: 100%; max-width: 100%; resize: vertical; }
+.expertise-ticket input[type="radio"] { accent-color: var(--ss-gold); }
+.expertise-tracking > p:last-child { margin-top: 2rem; }
+@media (max-width: 620px) {
+    .expertise-tracking { width: calc(100% - 24px); margin-top: 1.5rem; }
+    .expertise-ticket { padding: 1rem; }
+}
 
 /* Messagerie : une lecture centrée et un fil de discussion facile à parcourir. */
 .messagerie-page {

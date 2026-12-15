@@ -18,6 +18,11 @@ $resultLabels = [
 
 // Indexe les certificats du client par identifiant d'expertise.
 $certificatesByExpertise = array_column($certificates, null, 'expertise_id');
+
+if ($role === 'client') {
+    require __DIR__ . '/client-tracking.php';
+    return;
+}
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -28,7 +33,7 @@ $certificatesByExpertise = array_column($certificates, null, 'expertise_id');
 </head>
 <body>
 <?php require __DIR__ . '/../layouts/header.php'; ?>
-<main>
+<main class="expertise-tracking">
     <h1><?= $role === 'expert' ? 'Gestion des expertises' : 'Mes expertises' ?></h1>
 
     <?php if ($successMessage !== ''): ?>
@@ -36,7 +41,7 @@ $certificatesByExpertise = array_column($certificates, null, 'expertise_id');
     <?php endif; ?>
 
     <?php if ($role === 'client'): ?>
-        <p><a href="?page=expertiseRequest">Créer une demande</a></p>
+        <p class="expertise-tracking-action"><a href="?page=expertiseRequest">Créer une demande</a></p>
     <?php elseif ($role === 'expert'): ?>
         <section>
             <h2>Demandes disponibles</h2>
@@ -45,7 +50,7 @@ $certificatesByExpertise = array_column($certificates, null, 'expertise_id');
             <?php endif; ?>
 
             <?php foreach ($pendingExpertises as $pending): ?>
-                <article>
+                <article class="expertise-ticket">
                     <h3>Demande n° <?= (int) $pending['id'] ?></h3>
                     <p><?= $escape($pending['brand']) ?> <?= $escape($pending['model']) ?></p>
                     <p>Pointure : <?= $escape($pending['size']) ?></p>
@@ -57,7 +62,6 @@ $certificatesByExpertise = array_column($certificates, null, 'expertise_id');
                         <button type="submit">Prendre en charge</button>
                     </form>
                 </article>
-                <hr>
             <?php endforeach; ?>
         </section>
     <?php endif; ?>
@@ -73,12 +77,12 @@ $certificatesByExpertise = array_column($certificates, null, 'expertise_id');
             $id = (int) $item['id'];
             $result = $item['result'] ?? null;
             ?>
-            <article>
+            <article class="expertise-ticket">
                 <h3>Demande n° <?= $id ?></h3>
                 <p><?= $escape($item['brand']) ?> <?= $escape($item['model']) ?></p>
                 <p>Pointure : <?= $escape($item['size']) ?></p>
                 <p>Description : <?= nl2br($escape($item['description'])) ?></p>
-                <p>Statut : <?= $escape($statusLabels[$item['status']] ?? 'Inconnu') ?></p>
+                <p class="expertise-ticket-status">Statut : <strong><?= $escape($statusLabels[$item['status']] ?? 'Inconnu') ?></strong></p>
 
                 <?php if ($item['status'] === 'completed' && isset($resultLabels[$result])): ?>
                     <p>Résultat <strong><?= $resultLabels[$result] ?></strong></p>
@@ -117,7 +121,6 @@ $certificatesByExpertise = array_column($certificates, null, 'expertise_id');
                     <?php endif; ?>
                 <?php endif; ?>
             </article>
-            <hr>
         <?php endforeach; ?>
     </section>
 

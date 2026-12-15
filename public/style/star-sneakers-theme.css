@@ -16,21 +16,10 @@ html { min-height: 100%; background: var(--ss-bg); scroll-behavior: smooth; }
 body {
     min-height: 100vh;
     margin: 0;
-    background: transparent;
+    background: radial-gradient(ellipse at 50% -18rem, #202020 0, var(--ss-bg) 42rem);
     color: var(--ss-text);
     font-family: Inter, "Segoe UI", Arial, sans-serif;
     line-height: 1.6;
-    isolation: isolate;
-}
-body::before {
-    position: fixed;
-    z-index: -1;
-    inset: -12px;
-    background: url("../images/theme/star-sneakers-background.png") center 45% / cover no-repeat;
-    content: "";
-    filter: blur(8px) brightness(.42) saturate(.72);
-    opacity: .6;
-    pointer-events: none;
 }
 
 body :is(h1, h2, h3) { color: var(--ss-text); line-height: 1.15; }

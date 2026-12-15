@@ -1,4 +1,8 @@
 <?php require __DIR__ . '/../../layouts/header.php'; ?>
+<link
+    rel="stylesheet"
+    href="<?= $sitePublicPath ?>style/register.css?v=<?= filemtime(__DIR__ . '/../../../public/style/register.css') ?>"
+>
 <?php if (!$isPending): ?>
 
     <h1>Inscription</h1>

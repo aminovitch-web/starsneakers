@@ -25,6 +25,7 @@
     require __DIR__ . '/layouts/header.php';
     ?>
     <link rel="stylesheet" href="style/home-sections.css?v=4">
+    <link rel="stylesheet" href="style/home-background.css?v=<?= filemtime(__DIR__ . '/../public/style/home-background.css') ?>">
 
     <section class="hero-accueil" aria-labelledby="titre-accueil">
         <div class="contenu-hero">

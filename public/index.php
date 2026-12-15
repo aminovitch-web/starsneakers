@@ -104,7 +104,7 @@ switch ($page) {
         break;
 
     case 'expertiseNotification':
-        handleExpertiseNotification($db);
+        handleExpertiseNotification($db, $appUrl);
         break;
 
     case 'expertiseDownload':

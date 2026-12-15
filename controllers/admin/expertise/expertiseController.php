@@ -449,7 +449,7 @@ function handleExpertiseCertificate(PDO $db): void
 
 
 // Prépare puis envoie la notification positive à l'adresse du véritable client.
-function handleExpertiseNotification(PDO $db): void
+function handleExpertiseNotification(PDO $db, string $appUrl): void
 {
     $actor = requireExpertiseActor($db, ['expert'], ['GET', 'POST']);
     $expertiseId = expertiseReadId($_SERVER['REQUEST_METHOD'] === 'POST' ? $_POST : $_GET);
@@ -463,8 +463,12 @@ function handleExpertiseNotification(PDO $db): void
             expertiseFail(409, 'Le destinataire de cette expertise est indisponible.');
         }
         $email = $recipient['email'];
-        $data = ['first_name' => $recipient['first_name'], 'expertise' => $expertise,
-                 'certificate' => $certificate];
+        $data = [
+            'first_name' => $recipient['first_name'],
+            'expertise' => $expertise,
+            'certificate' => $certificate,
+            'logo_url' => rtrim($appUrl, '/') . '/images/starsneakers/logo-star-sneakers.png',
+        ];
         $emailBody = renderExpertiseEmail('result', $data);
     } catch (Throwable $exception) {
         error_log('Erreur pendant la préparation de la notification.');

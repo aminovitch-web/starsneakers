@@ -187,6 +187,7 @@ function createCertificatePdf(string $absolutePath, array $certificate): void
 
     // The sneaker model replaces the player and shoe photograph as the focal point.
     $fillRect(86, 269, 670, 124, $card);
+    $centeredText(309, 'STAR SNEAKERS', 38, 'F4', [0.943, 0.927, 0.892], 3.2);
     $strokeRect(86, 269, 670, 124, $goldLight, 0.9);
     $centeredText(373, 'MODÈLE AUTHENTIFIÉ', 8, 'F2', $gold, 1.4);
     $brand = trim((string) ($certificate['brand'] ?? ''));

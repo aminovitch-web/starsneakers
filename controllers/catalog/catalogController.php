@@ -4,6 +4,15 @@ require_once __DIR__ . '/../../models/catalog/sneakerModel.php';
 require_once __DIR__ . '/../../models/catalog/playerModel.php';
 require_once __DIR__ . '/../../models/catalog/teamModel.php';
 
+function handleHome(PDO $db): void
+{
+    $teams = getAllTeams($db);
+    $featuredSneakers = getFeaturedSneakers($db, $_SESSION['user_id'] ?? null);
+    $featuredPlayers = getPlayersWithAvailableSneakers($db);
+    $csrfToken = getCatalogCsrfToken();
+    require __DIR__ . '/../../views/home.php';
+}
+
 function handleCatalog(PDO $db): void
 {
     $searchTerm = isset($_GET['search']) && is_string($_GET['search'])

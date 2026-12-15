@@ -1,4 +1,18 @@
 <?php 
+function getFeaturedSneakers(PDO $db, ?int $userId): array
+{
+    $sql = 'SELECT p.id, p.name, p.image, p.price, p.stock, pl.first_name, pl.last_name, t.name AS team_name,
+                   EXISTS (SELECT 1 FROM wishlists w WHERE w.product_id = p.id AND w.user_id = :userId) AS favorite
+            FROM products p
+            LEFT JOIN players pl ON pl.id = p.player_id
+            LEFT JOIN teams t ON t.id = pl.team_id
+            WHERE p.is_active = 1
+            ORDER BY (p.stock > 0) DESC, p.created_at DESC, p.id DESC LIMIT 4';
+    $stmt = $db->prepare($sql);
+    $stmt->execute(['userId' => $userId]);
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
 function getAllSneakers(PDO $db): array
 {
     $query = "SELECT id, image, name FROM products WHERE is_active = 1 ORDER BY name";

@@ -1,0 +1,133 @@
+body > main.home-discover {
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+.home-discover *, .home-footer * { box-sizing: border-box; }
+.home-section, .home-reassurance, .home-footer-grid {
+    width: min(1400px, 92%);
+    margin-inline: auto;
+}
+.home-section { margin-block: clamp(48px, 4vw, 64px); }
+.home-discover h2 {
+    margin: 0;
+    font-size: clamp(1.7rem, 3vw, 2.8rem);
+    letter-spacing: -.035em;
+}
+.home-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+.home-section-heading p, .home-product-link p, .home-auth p { color: var(--ss-muted); margin: .4rem 0; }
+.home-text-link, .home-primary { display: inline-flex; align-items: center; min-height: 44px; }
+.home-carousel-controls { display: flex; }
+body .home-carousel-controls button, body .home-favorite button {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: transparent;
+    color: var(--ss-gold-light);
+    border: 0;
+    font-size: 1.5rem;
+}
+.home-teams {
+    --visible: 8;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% + 12px) / var(--visible) - 12px);
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    padding: 4px 0 10px;
+}
+.home-team {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: .5rem;
+    padding: .5rem;
+    color: var(--ss-text);
+    text-decoration: none;
+    text-align: center;
+    scroll-snap-align: start;
+}
+.home-team img { width: min(100%, 112px); height: 100px; object-fit: contain; }
+.home-product-grid, .home-player-grid { display: grid; gap: clamp(.85rem, 2vw, 1.75rem); }
+.home-product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.home-product { position: relative; min-width: 0; }
+.home-product-photo { aspect-ratio: 1; background: #171717; }
+.home-product-photo img { width: 100%; height: 100%; object-fit: contain; }
+.home-product-link { display: block; color: var(--ss-text); text-decoration: none; overflow-wrap: anywhere; }
+.home-product-link h3 { margin: .8rem 0 .25rem; font-size: 1.1rem; }
+.home-product-link p { font-size: .9rem; }
+.home-product-link strong { font-size: 1.1rem; }
+.home-product-link small { display: block; color: var(--ss-muted); }
+.home-favorite { position: absolute; top: .5rem; right: .5rem; }
+body .home-favorite button { background: #111; border-radius: 50%; }
+.home-favorite button:disabled { opacity: .7; cursor: wait; }
+.home-feedback { margin: .25rem 0; font-size: .85rem; color: var(--ss-gold-light); }
+.home-players {
+    position: relative;
+    isolation: isolate;
+}
+.home-players::before {
+    content: "";
+    position: absolute;
+    inset: -42px -3vw;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 38% 38%, rgb(196 161 255 / 22%), rgb(143 98 213 / 11%) 43%, transparent 72%);
+    opacity: 0;
+    transition: opacity 900ms ease-in-out;
+}
+.home-players.is-active::before { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+    .home-players::before { transition: none; }
+}
+.home-player-grid { grid-template-columns: 2fr 1fr 1fr; }
+.home-player {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: clamp(290px, 27vw, 410px);
+    background: #181818;
+    color: white;
+    text-decoration: none;
+}
+.home-player img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
+.home-player > span { position: relative; width: 100%; padding: 2.5rem 1rem 1rem; background: linear-gradient(transparent, #000e); }
+.home-player strong, .home-player small { display: block; }
+.home-player strong { font-size: clamp(1.2rem, 2vw, 2rem); }
+.home-auth { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(1.5rem, 4vw, 4rem); }
+.home-auth img { width: 100%; aspect-ratio: 2; object-fit: cover; }
+.home-auth p { max-width: 50ch; margin-block: 1rem; }
+.home-primary { padding: .6rem 1rem; background: var(--ss-gold); color: #141414; text-decoration: none; font-weight: 700; }
+.home-primary:hover { color: #111; background: var(--ss-gold-light); }
+.home-discover :focus-visible { outline: 2px solid var(--ss-gold-light); outline-offset: -2px; }
+.home-team:hover span, .home-product-link:hover h3, .home-player:hover strong { text-decoration: underline; }
+.home-reassurance { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; width: min(1200px, 92%); margin: auto; padding: 2rem 0; }.home-reassurance div { display: flex; align-items: center; gap: .7rem; font-size: .9rem; }.home-reassurance span { color: var(--ss-gold); font-size: 1.4rem; }
+.home-footer { border-top: 1px solid var(--ss-line); background: #080808; }.home-footer-grid { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 2rem; width: min(1200px, 92%); margin: auto; padding: 3rem 0; }.home-footer img { width: 150px; height: auto; }.home-footer p { color: var(--ss-muted); }.home-footer h2 { margin: 0 0 .8rem; font-size: 1rem; }.home-footer-grid div > a:not(:first-child), .home-footer-grid div:not(:first-child) a { display: block; margin: .5rem 0; color: #dedede; text-decoration: none; }.home-footer a:hover { color: var(--ss-gold-light) !important; }.home-copyright { margin: 0; padding: 1rem 4%; border-top: 1px solid var(--ss-line); text-align: center; font-size: .8rem; }
+@media (max-width: 1100px) {
+    .home-teams { --visible: 6; }
+}
+@media (max-width: 850px) {
+    .home-teams { --visible: 4; }
+    .home-product-grid, .home-reassurance, .home-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+    .home-section { margin-block: 32px; }
+    .home-section-heading { flex-wrap: wrap; gap: .25rem; }
+    .home-teams { --visible: 2; }
+    .home-player-grid, .home-auth { grid-template-columns: 1fr; }
+    .home-player { min-height: 280px; }
+    .home-footer-grid { gap: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .home-discover * { transition: none; scroll-behavior: auto; }
+}

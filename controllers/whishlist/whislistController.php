@@ -34,6 +34,20 @@ function handleWishlist(PDO $db): void
         }
     }
 
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_SERVER['HTTP_ACCEPT'] ?? '') === 'application/json') {
+        // INSERT IGNORE peut aussi indiquer un produit retiré du catalogue entre deux clics.
+        if ($error === '' && $action === 'add' && !$added) {
+            $ids = array_column(getWishlistProducts($db, $userId), 'id');
+            if (!in_array($productId, array_map('intval', $ids), true)) {
+                http_response_code(409);
+                $error = 'Cette sneaker n’est plus disponible.';
+            }
+        }
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode(['error' => $error, 'favorite' => $error === '' && $action === 'add']);
+        return;
+    }
+
     $products = getWishlistProducts($db, $userId);
     require __DIR__ . '/../../views/whishlist/wishlist.php';
 }

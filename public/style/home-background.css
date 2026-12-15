@@ -20,7 +20,27 @@ body:has(.hero-accueil)::before {
 }
 
 body:has(.hero-accueil) .hero-accueil {
+    justify-content: center;
+    padding-inline: clamp(24px, 5vw, 80px);
     background-image: linear-gradient(rgba(6, 6, 10, .12), rgba(6, 6, 10, .2));
+    text-align: center;
+}
+
+body:has(.hero-accueil) .contenu-hero {
+    margin-inline: auto;
+    padding-inline: 0;
+    border-left: 0;
+}
+
+body:has(.hero-accueil) .hero-intro {
+    margin-inline: auto;
+}
+
+body:has(.hero-accueil) .hero-cta {
+    display: flex;
+    width: max-content;
+    max-width: 100%;
+    margin: 10px auto 0;
 }
 
 body:has(.hero-accueil) .home-footer {

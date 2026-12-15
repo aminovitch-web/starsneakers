@@ -185,7 +185,7 @@ switch ($page) {
     // ========================================
 
     case 'home':
-        require __DIR__ . '/../views/home.php';
+        handleHome($db);
 
         break;
 

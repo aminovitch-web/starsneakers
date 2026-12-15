@@ -1,11 +1,9 @@
-<?php require __DIR__ . '/../layouts/header.php'; ?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mes favoris</title>
-    <link rel="stylesheet" href="style/style.css">
     <style>
         .shop-page { width: min(1050px, 92%); margin: 2rem auto; }
         .shop-list { display: grid; gap: 1rem; }
@@ -20,6 +18,7 @@
     </style>
 </head>
 <body>
+<?php require __DIR__ . '/../layouts/header.php'; ?>
 <main class="shop-page">
     <h1>Mes favoris</h1>
     <?php if ($notice !== ''): ?><p class="shop-message" role="status"><?= htmlspecialchars($notice, ENT_QUOTES, 'UTF-8') ?></p><?php endif; ?>

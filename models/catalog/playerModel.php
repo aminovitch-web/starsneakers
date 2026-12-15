@@ -1,5 +1,14 @@
 <?php
 
+function getPlayersWithAvailableSneakers(PDO $db): array
+{
+    $sql = 'SELECT pl.id, pl.first_name, pl.last_name, pl.image, pl.image_pub, t.name AS team_name
+            FROM players pl LEFT JOIN teams t ON t.id = pl.team_id
+            WHERE EXISTS (SELECT 1 FROM products p WHERE p.player_id = pl.id AND p.is_active = 1 AND p.stock > 0)
+            ORDER BY pl.last_name, pl.first_name LIMIT 3';
+    return $db->query($sql)->fetchAll(PDO::FETCH_ASSOC);
+}
+
 function getAllPlayers(PDO $db): array
 {
     $sql = 'SELECT players.id, players.first_name, players.last_name,

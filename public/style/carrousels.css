@@ -468,6 +468,178 @@ body:has(#allplayers) .carousel::before {
         font-size: 14px;
     }
 }
+
+/* Carrousel des joueurs d'une equipe */
+.team-players-page .team-heading {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.team-players-page .team-heading img {
+    flex: 0 0 90px;
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+}
+
+.team-players-carousel {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    align-items: center;
+    gap: clamp(.4rem, 1.5vw, 1rem);
+    width: 100%;
+    margin: 1.5rem 0 2.5rem;
+}
+
+.team-players-track {
+    display: flex;
+    align-items: stretch;
+    gap: 1rem;
+    min-width: 0;
+    overflow-x: auto;
+    padding: .75rem .4rem 1rem;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+}
+
+.team-players-track::-webkit-scrollbar {
+    display: none;
+}
+
+.team-players-track .carousel-card {
+    box-sizing: border-box;
+    display: flex;
+    flex: 0 0 clamp(190px, 22vw, 240px);
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    padding: .7rem;
+    border: 1px solid #343434;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #191919, #111111);
+    color: #f4f3ef;
+    text-align: center;
+    text-decoration: none;
+    scroll-snap-align: start;
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.team-players-track .carousel-card:hover {
+    transform: translateY(-4px);
+    border-color: #d7b66b;
+    box-shadow: 0 15px 32px #0006;
+}
+
+.team-players-track .carousel-card img {
+    display: block;
+    width: 100%;
+    height: 230px;
+    border-radius: 8px;
+    background: #0b0b0b;
+    object-fit: cover;
+    object-position: top;
+}
+
+.team-players-track .carousel-card h2 {
+    margin: .8rem 0 .25rem;
+    color: #f4f3ef;
+    font-size: 1rem;
+    line-height: 1.3;
+}
+
+.team-players-track .carousel-card span {
+    margin-top: auto;
+    padding-top: .35rem;
+    color: #f1d996;
+    font-size: .9rem;
+}
+
+.team-players-carousel .bouton-carousel {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #d7b66b;
+    border-radius: 50%;
+    background: #191919;
+    color: #f1d996;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: background-color .2s ease, color .2s ease, transform .2s ease;
+}
+
+.team-players-carousel .bouton-carousel:hover {
+    transform: scale(1.05);
+    background: #d7b66b;
+    color: #111111;
+}
+
+.team-players-carousel .bouton-carousel:focus-visible,
+.team-players-track:focus-visible {
+    outline: 2px solid #f1d996;
+    outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+    .team-players-carousel {
+        grid-template-columns: 36px minmax(0, 1fr) 36px;
+        gap: .5rem;
+    }
+
+    .team-players-track .carousel-card {
+        flex-basis: 210px;
+    }
+
+    .team-players-track .carousel-card img {
+        height: 210px;
+    }
+
+    .team-players-carousel .bouton-carousel {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+@media (max-width: 480px) {
+    .team-players-page .team-heading img {
+        flex-basis: 64px;
+        width: 64px;
+        height: 64px;
+    }
+
+    .team-players-page .team-heading h1 {
+        font-size: clamp(1.25rem, 5vw, 1.75rem);
+    }
+
+    .team-players-carousel {
+        grid-template-columns: 30px minmax(0, 1fr) 30px;
+        gap: .35rem;
+    }
+
+    .team-players-track {
+        gap: .75rem;
+        padding-inline: .2rem;
+    }
+
+    .team-players-track .carousel-card {
+        flex-basis: 190px;
+    }
+
+    .team-players-track .carousel-card img {
+        height: 200px;
+    }
+
+    .team-players-carousel .bouton-carousel {
+        width: 30px;
+        height: 30px;
+        font-size: .9rem;
+    }
+}
 /* ==============================
    TICKET COLLECTOR STARSNEAKERS
 ============================== */

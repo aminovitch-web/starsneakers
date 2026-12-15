@@ -1,6 +1,6 @@
 <?php
 
-/** Generate a Star Sneakers authenticity certificate with a compact PDF writer. */
+/** Generate a landscape Star Sneakers authenticity certificate. */
 function createCertificatePdf(string $absolutePath, array $certificate): void
 {
     if (array_is_list($certificate)) {
@@ -13,34 +13,37 @@ function createCertificatePdf(string $absolutePath, array $certificate): void
             'date' => '',
             'observations' => '',
         ];
+
         foreach ($certificate as $index => $line) {
-            $line = (string) $line;
-            if ($index === 0) {
-                $fields['number'] = trim(substr($line, (int) strpos($line, ':') + 1));
+            $line = trim((string) $line);
+            if ($index === 0 && preg_match('/^[^:]*:\s*(.*)$/u', $line, $match)) {
+                $fields['number'] = $match[1];
             } elseif (preg_match('/^(?:Marque|Brand)\s*:\s*(.*)$/iu', $line, $match)) {
-                $fields['brand'] .= ($fields['brand'] === '' ? '' : ' ') . $match[1];
+                $fields['brand'] = trim($fields['brand'] . ' ' . $match[1]);
             } elseif (preg_match('/^(?:Modèle|Modele|Model)\s*:\s*(.*)$/iu', $line, $match)) {
-                $fields['model'] .= ($fields['model'] === '' ? '' : ' ') . $match[1];
+                $fields['model'] = trim($fields['model'] . ' ' . $match[1]);
             } elseif (preg_match('/^(?:Pointure|Size)\s*:\s*(.*)$/iu', $line, $match)) {
-                $fields['size'] .= ($fields['size'] === '' ? '' : ' ') . $match[1];
+                $fields['size'] = trim($fields['size'] . ' ' . $match[1]);
             } elseif (preg_match('/^Conclusion\s*:\s*(.*)$/iu', $line, $match)) {
                 $fields['result'] = $match[1];
             } elseif (preg_match('/^Date\s*:\s*(.*)$/iu', $line, $match)) {
                 $fields['date'] = $match[1];
             } elseif (preg_match('/^Observations\s*:?\s*(.*)$/iu', $line, $match)) {
-                $fields['observations'] .= ($fields['observations'] === '' ? '' : ' ') . $match[1];
+                $fields['observations'] = trim($fields['observations'] . ' ' . $match[1]);
             } elseif ($line !== '') {
-                $fields['observations'] .= ($fields['observations'] === '' ? '' : ' ') . $line;
+                $fields['observations'] = trim($fields['observations'] . ' ' . $line);
             }
         }
+
         $certificate = $fields;
     }
 
-    $toPdfText = static function (string $text): string {
-        $encoded = iconv('UTF-8', 'Windows-1252//TRANSLIT', $text);
+    $toPdfText = static function (string $value): string {
+        $encoded = iconv('UTF-8', 'Windows-1252//TRANSLIT', $value);
         if ($encoded === false) {
-            $encoded = preg_replace('/[^\x20-\x7E]/', '?', $text) ?? '';
+            $encoded = preg_replace('/[^\x20-\x7E]/', '?', $value) ?? '';
         }
+
         return str_replace(
             ['\\', '(', ')', "\r", "\n"],
             ['\\\\', '\\(', '\\)', '', ' '],
@@ -50,171 +53,264 @@ function createCertificatePdf(string $absolutePath, array $certificate): void
 
     $commands = [];
     $fillRect = static function (int $x, int $y, int $width, int $height, array $color) use (&$commands): void {
-        $arguments = array_merge($color, [$x, $y, $width, $height]);
-        $commands[] = sprintf('%.3f %.3f %.3f rg %d %d %d %d re f', ...$arguments);
+        $commands[] = sprintf('%.3f %.3f %.3f rg %d %d %d %d re f', ...array_merge($color, [$x, $y, $width, $height]));
     };
     $strokeRect = static function (int $x, int $y, int $width, int $height, array $color, float $lineWidth = 1) use (&$commands): void {
-        $arguments = array_merge($color, [$lineWidth, $x, $y, $width, $height]);
-        $commands[] = sprintf('%.3f %.3f %.3f RG %.2f w %d %d %d %d re S', ...$arguments);
+        $commands[] = sprintf('%.3f %.3f %.3f RG %.2f w %d %d %d %d re S', ...array_merge($color, [$lineWidth, $x, $y, $width, $height]));
     };
-    $text = static function (int $x, int $y, string $value, int $size, string $font, array $color) use (&$commands, $toPdfText): void {
-        $arguments = array_merge($color, [$font, $size, $x, $y, $toPdfText($value)]);
+    $text = static function (
+        int $x,
+        int $y,
+        string $value,
+        int $size,
+        string $font,
+        array $color,
+        float $tracking = 0
+    ) use (&$commands, $toPdfText): void {
         $commands[] = sprintf(
-            'BT %.3f %.3f %.3f rg /%s %d Tf 1 0 0 1 %d %d Tm (%s) Tj ET',
-            ...$arguments
+            'BT %.3f %.3f %.3f rg /%s %d Tf %.2f Tc 1 0 0 1 %d %d Tm (%s) Tj ET',
+            ...array_merge($color, [$font, $size, $tracking, $x, $y, $toPdfText($value)])
         );
     };
-    $centeredText = static function (int $y, string $value, int $size, string $font, array $color) use ($text): void {
+    $centeredText = static function (
+        int $y,
+        string $value,
+        int $size,
+        string $font,
+        array $color,
+        float $tracking = 0
+    ) use ($text): void {
         $encoded = iconv('UTF-8', 'Windows-1252//TRANSLIT', $value);
-        $width = strlen($encoded === false ? $value : $encoded) * $size * 0.52;
-        $text((int) max(42, (595 - $width) / 2), $y, $value, $size, $font, $color);
+        $length = strlen($encoded === false ? $value : $encoded);
+        $width = ($length * $size * 0.52) + (max(0, $length - 1) * $tracking);
+        $text((int) round((842 - $width) / 2), $y, $value, $size, $font, $color, $tracking);
     };
-
-    $paper = [0.965, 0.953, 0.918];
-    $ink = [0.075, 0.071, 0.063];
-    $gold = [0.520, 0.396, 0.184];
-    $goldLight = [0.690, 0.541, 0.278];
-    $muted = [0.310, 0.286, 0.235];
-    $card = [0.989, 0.982, 0.957];
-
-    $fillRect(0, 0, 595, 842, $paper);
-    $strokeRect(17, 17, 561, 808, $ink, 3.2);
-    $strokeRect(23, 23, 549, 796, $gold, 1.1);
-    $strokeRect(30, 30, 535, 782, [0.790, 0.741, 0.627], 0.5);
-    $fillRect(45, 796, 34, 1, $gold);
-    $fillRect(516, 796, 34, 1, $gold);
-    $fillRect(45, 45, 34, 1, $gold);
-    $fillRect(516, 45, 34, 1, $gold);
-
+    $centeredTextAt = static function (
+        int $centerX,
+        int $y,
+        string $value,
+        int $size,
+        string $font,
+        array $color,
+        float $tracking = 0
+    ) use ($text): void {
+        $encoded = iconv('UTF-8', 'Windows-1252//TRANSLIT', $value);
+        $length = strlen($encoded === false ? $value : $encoded);
+        $width = ($length * $size * 0.52) + (max(0, $length - 1) * $tracking);
+        $text((int) round($centerX - ($width / 2)), $y, $value, $size, $font, $color, $tracking);
+    };
+    $line = static function (int $x1, int $y1, int $x2, int $y2, array $color, float $width = 1) use (&$commands): void {
+        $commands[] = sprintf(
+            '%.3f %.3f %.3f RG %.2f w %d %d m %d %d l S',
+            ...array_merge($color, [$width, $x1, $y1, $x2, $y2])
+        );
+    };
     $drawStar = static function (int $cx, int $cy, float $radius, array $color) use (&$commands): void {
         $points = [];
-        for ($i = 0; $i < 10; $i++) {
-            $angle = (-90 + ($i * 36)) * M_PI / 180;
-            $r = $i % 2 === 0 ? $radius : $radius * 0.43;
-            $points[] = [$cx + cos($angle) * $r, $cy + sin($angle) * $r];
+        for ($index = 0; $index < 10; $index++) {
+            $angle = (-90 + ($index * 36)) * M_PI / 180;
+            $pointRadius = $index % 2 === 0 ? $radius : $radius * 0.43;
+            $points[] = [$cx + (cos($angle) * $pointRadius), $cy + (sin($angle) * $pointRadius)];
         }
+
         $path = sprintf('%.3f %.3f %.3f rg %.2f %.2f m ', ...array_merge($color, $points[0]));
         foreach (array_slice($points, 1) as [$x, $y]) {
             $path .= sprintf('%.2f %.2f l ', $x, $y);
         }
         $commands[] = $path . 'h f';
     };
-    $drawStar(297, 797, 13, $ink);
-    $commands[] = '0.075 0.071 0.063 RG 1.8 w 291 798 m 304 810 l S';
-    $centeredText(768, 'STAR SNEAKERS', 17, 'F4', $ink);
-    $centeredText(747, 'EXPERTISE & AUTHENTIFICATION', 8, 'F2', $gold);
-    $fillRect(93, 727, 409, 1, $gold);
-    $centeredText(705, 'CERTIFICAT', 28, 'F4', $ink);
-    $centeredText(674, "D\u{2019}AUTHENTICIT\u{00C9}", 25, 'F4', $ink);
-
-    $drawLaurel = static function (bool $right) use (&$commands, $gold): void {
-        $commands[] = $right
-            ? '0.520 0.396 0.184 RG 1.15 w 484 653 m 502 670 493 697 467 707 c S'
-            : '0.520 0.396 0.184 RG 1.15 w 111 653 m 93 670 102 697 128 707 c S';
-        for ($index = 0; $index < 6; $index++) {
-            $y = 659 + ($index * 7);
-            $stemX = $right ? 480 - ($index * 2) : 115 + ($index * 2);
-            $outerX = $right ? $stemX + 9 : $stemX - 9;
-            $innerX = $right ? $stemX - 7 : $stemX + 7;
-            $commands[] = sprintf('%d %d m %d %d l %d %d l S', $stemX, $y, $outerX, $y + 8, $stemX, $y + 3);
-            $commands[] = sprintf('%d %d m %d %d l %d %d l S', $stemX, $y + 2, $innerX, $y + 9, $stemX, $y + 5);
-        }
-    };
-    $drawLaurel(false);
-    $drawLaurel(true);
-    $centeredText(650, 'Une paire examinée par le service d’expertise Star Sneakers', 9, 'F1', $muted);
-
-    $fillRect(55, 454, 485, 164, $card);
-    $strokeRect(55, 454, 485, 164, [0.710, 0.643, 0.490], 0.8);
-    $fillRect(315, 469, 1, 134, [0.790, 0.741, 0.627]);
-    $text(76, 585, 'MARQUE', 8, 'F2', $gold);
-    $text(76, 563, (string) ($certificate['brand'] ?? ''), 14, 'F2', $ink);
-    $text(76, 526, 'MODÈLE', 8, 'F2', $gold);
-    $text(76, 502, (string) ($certificate['model'] ?? ''), 16, 'F4', $ink);
-    $text(338, 585, 'POINTURE', 8, 'F2', $gold);
-    $text(338, 563, (string) ($certificate['size'] ?? ''), 14, 'F2', $ink);
-    $text(338, 526, 'CONCLUSION', 8, 'F2', $gold);
-    $text(338, 504, (string) ($certificate['result'] ?? 'Authentique'), 12, 'F2', $gold);
-
-    $fillRect(55, 423, 485, 1, $gold);
-    $fillRect(55, 363, 485, 1, $gold);
-    $fillRect(297, 369, 1, 48, [0.790, 0.741, 0.627]);
-    $text(75, 400, 'NUMÉRO DU CERTIFICAT', 8, 'F2', $gold);
-    $text(75, 379, 'N° ' . (string) ($certificate['number'] ?? ''), 12, 'F2', $ink);
-    $text(322, 400, 'DATE DE CERTIFICATION', 8, 'F2', $gold);
-    $text(322, 379, (string) ($certificate['date'] ?? ''), 12, 'F2', $ink);
-
-    $fillRect(55, 207, 485, 132, $card);
-    $strokeRect(55, 207, 485, 132, [0.710, 0.643, 0.490], 0.8);
-    $text(73, 317, 'OBSERVATIONS DE L’EXPERT', 8, 'F2', $gold);
-    $observation = trim((string) ($certificate['observations'] ?? ''));
-    $words = preg_split('/\s+/u', $observation, -1, PREG_SPLIT_NO_EMPTY) ?: [];
-    $observationLines = [];
-    $line = '';
-    foreach ($words as $word) {
-        if (mb_strlen($word, 'UTF-8') > 78) {
-            foreach (mb_str_split($word, 78, 'UTF-8') as $wordPart) {
-                if ($line !== '') {
-                    $observationLines[] = $line;
-                    $line = '';
-                }
-                $observationLines[] = $wordPart;
-            }
-            continue;
-        }
-        $candidate = $line === '' ? $word : $line . ' ' . $word;
-        if (mb_strlen($candidate, 'UTF-8') > 78 && $line !== '') {
-            $observationLines[] = $line;
-            $line = $word;
-        } else {
-            $line = $candidate;
-        }
-    }
-    if ($line !== '') {
-        $observationLines[] = $line;
-    }
-    foreach (array_slice($observationLines, 0, 5) as $index => $observationLine) {
-        $text(73, 293 - ($index * 19), $observationLine, 10, 'F1', $ink);
-    }
-
-    $drawEllipse = static function (int $cx, int $cy, int $rx, int $ry, array $color, float $lineWidth) use (&$commands): void {
+    $drawEllipse = static function (
+        int $cx,
+        int $cy,
+        int $rx,
+        int $ry,
+        array $color,
+        float $lineWidth,
+        bool $filled = false
+    ) use (&$commands): void {
         $k = 0.55228475;
-        $values = array_merge($color, [
-            $lineWidth,
+        $geometry = [
             $cx + $rx, $cy,
             $cx + $rx, $cy + ($ry * $k), $cx + ($rx * $k), $cy + $ry, $cx, $cy + $ry,
             $cx - ($rx * $k), $cy + $ry, $cx - $rx, $cy + ($ry * $k), $cx - $rx, $cy,
             $cx - $rx, $cy - ($ry * $k), $cx - ($rx * $k), $cy - $ry, $cx, $cy - $ry,
             $cx + ($rx * $k), $cy - $ry, $cx + $rx, $cy - ($ry * $k), $cx + $rx, $cy,
-        ]);
+        ];
+        $path = '%.2f %.2f m %.2f %.2f %.2f %.2f %.2f %.2f c %.2f %.2f %.2f %.2f %.2f %.2f c %.2f %.2f %.2f %.2f %.2f %.2f c %.2f %.2f %.2f %.2f %.2f %.2f c h';
+        $operator = $filled ? 'B' : 'S';
         $commands[] = sprintf(
-            '%.3f %.3f %.3f RG %.2f w %.2f %.2f m %.2f %.2f %.2f %.2f %.2f %.2f c %.2f %.2f %.2f %.2f %.2f %.2f c %.2f %.2f %.2f %.2f %.2f %.2f c %.2f %.2f %.2f %.2f %.2f %.2f c h S',
-            ...$values
+            '%.3f %.3f %.3f rg %.3f %.3f %.3f RG %.2f w ' . $path . ' ' . $operator,
+            ...array_merge($color, $color, [$lineWidth], $geometry)
         );
     };
-    $commands[] = 'q 0.995 0.105 -0.105 0.995 13.96 -30.39 cm';
-    $drawEllipse(297, 118, 51, 51, $gold, 2.4);
-    $drawEllipse(297, 118, 45, 45, [0.710, 0.643, 0.490], 1.1);
-    $centeredText(140, '*', 11, 'F2', $gold);
-    $centeredText(126, 'STAR SNEAKERS', 7, 'F2', $gold);
-    $centeredText(111, 'AUTHENTIQUE', 10, 'F2', $ink);
-    $centeredText(96, 'CERTIFIÉ', 8, 'F2', $gold);
-    $centeredText(82, '*', 11, 'F2', $gold);
-    $commands[] = 'Q';
-    $fillRect(75, 118, 125, 1, [0.790, 0.741, 0.627]);
-    $commands[] = '0.075 0.071 0.063 RG 1.15 w 79 135 m 93 151 97 111 111 132 c 117 141 122 119 130 130 c 137 141 145 121 152 130 c 160 138 172 128 191 132 c S';
-    $text(82, 114, 'Star Sneakers', 12, 'F5', $ink);
-    $text(82, 98, "Signature du service d\u{2019}expertise", 7, 'F6', $muted);
-    $fillRect(394, 118, 125, 1, [0.790, 0.741, 0.627]);
-    $text(402, 143, 'EXPERTISE', 7, 'F2', $gold);
-    $text(402, 125, 'AUTHENTIFICATION', 9, 'F2', $ink);
-    $centeredText(56, 'STAR SNEAKERS  •  CERTIFICAT D’AUTHENTICITÉ', 7, 'F2', $muted);
+
+    $paper = [0.965, 0.953, 0.918];
+    $ink = [0.075, 0.071, 0.063];
+    $gold = [0.520, 0.396, 0.184];
+    $goldLight = [0.710, 0.643, 0.490];
+    $muted = [0.310, 0.286, 0.235];
+    $card = [0.989, 0.982, 0.957];
+
+    // Cream paper and the layered black-and-gold frame from the reference.
+    $fillRect(0, 0, 842, 595, $paper);
+    $strokeRect(16, 16, 810, 563, $ink, 3.2);
+    $strokeRect(23, 23, 796, 549, $gold, 1.1);
+    $strokeRect(30, 30, 782, 535, [0.790, 0.741, 0.627], 0.5);
+    foreach ([[44, 550, 80, 550], [762, 550, 798, 550], [44, 44, 80, 44], [762, 44, 798, 44]] as [$x1, $y1, $x2, $y2]) {
+        $line($x1, $y1, $x2, $y2, $gold, 0.8);
+    }
+
+    // Centered brand header and the two-line certificate title.
+    $drawStar(421, 548, 19, $ink);
+    $line(408, 546, 434, 563, $ink, 1.5);
+    $centeredText(519, 'STAR SNEAKERS', 18, 'F4', $ink, 2.8);
+    $line(229, 503, 294, 503, $gold, 0.7);
+    $line(548, 503, 613, 503, $gold, 0.7);
+    $centeredText(500, 'COLLECTION EXCLUSIVE — NBA', 8, 'F2', $gold, 1.5);
+    $centeredText(462, 'CERTIFICAT', 27, 'F4', $ink, 1.2);
+    $centeredText(435, 'D’AUTHENTICITÉ', 23, 'F4', $ink, 0.8);
+
+    // Small laurel branches frame the title as in the sample certificate.
+    foreach ([false, true] as $right) {
+        $commands[] = $right
+            ? '0.520 0.396 0.184 RG 1.05 w 700 430 m 721 439 719 463 695 474 c S'
+            : '0.520 0.396 0.184 RG 1.05 w 142 430 m 121 439 123 463 147 474 c S';
+        for ($index = 0; $index < 5; $index++) {
+            $y = 433 + ($index * 7);
+            $stemX = $right ? 698 - ($index * 2) : 144 + ($index * 2);
+            $outerX = $right ? $stemX + 8 : $stemX - 8;
+            $innerX = $right ? $stemX - 6 : $stemX + 6;
+            $commands[] = sprintf('%d %d m %d %d l %d %d l S', $stemX, $y, $outerX, $y + 7, $stemX, $y + 3);
+            $commands[] = sprintf('%d %d m %d %d l %d %d l S', $stemX, $y + 2, $innerX, $y + 8, $stemX, $y + 5);
+        }
+    }
+
+    // The sneaker model replaces the player and shoe photograph as the focal point.
+    $fillRect(86, 269, 670, 124, $card);
+    $strokeRect(86, 269, 670, 124, $goldLight, 0.9);
+    $centeredText(373, 'MODÈLE AUTHENTIFIÉ', 8, 'F2', $gold, 1.4);
+    $brand = trim((string) ($certificate['brand'] ?? ''));
+    $model = trim((string) ($certificate['model'] ?? ''));
+    if ($model === '') {
+        $model = 'Modèle non renseigné';
+    }
+    $brandLabel = $brand === '' ? '' : (function_exists('mb_strtoupper') ? mb_strtoupper($brand, 'UTF-8') : strtoupper($brand));
+    if ($brandLabel !== '') {
+        $centeredText(352, $brandLabel, 10, 'F2', $gold);
+    }
+
+    $modelWords = preg_split('/\s+/u', $model, -1, PREG_SPLIT_NO_EMPTY) ?: [$model];
+    $modelLines = [];
+    $modelLine = '';
+    foreach ($modelWords as $word) {
+        $candidate = $modelLine === '' ? $word : $modelLine . ' ' . $word;
+        if (strlen($candidate) > 48 && $modelLine !== '') {
+            $modelLines[] = $modelLine;
+            $modelLine = $word;
+        } else {
+            $modelLine = $candidate;
+        }
+    }
+    if ($modelLine !== '') {
+        $modelLines[] = $modelLine;
+    }
+    $longestModelLine = max(array_map('strlen', $modelLines));
+    $modelFontSize = max(15, min(29, (int) floor(650 / max(1, $longestModelLine * 0.54))));
+    $modelLineCount = count($modelLines);
+    $modelLineGap = $modelLineCount > 3
+        ? max(12, (int) floor(54 / max(1, $modelLineCount - 1)))
+        : 22;
+    if ($modelLineCount > 3) {
+        $modelFontSize = min($modelFontSize, $modelLineGap);
+    }
+    $modelStartY = $modelLineCount === 1 ? 315 : ($modelLineCount === 2 ? 326 : 330);
+    foreach ($modelLines as $index => $modelLine) {
+        $centeredText($modelStartY - ($index * $modelLineGap), $modelLine, $modelFontSize, 'F4', $ink);
+    }
+
+    // Certificate number, issue date, and shoe size sit in the information row.
+    $line(86, 256, 756, 256, $gold, 0.8);
+    $line(86, 223, 756, 223, $gold, 0.8);
+    $line(309, 227, 309, 252, $goldLight, 0.7);
+    $line(533, 227, 533, 252, $goldLight, 0.7);
+    $text(103, 241, 'NUMÉRO DU CERTIFICAT', 7, 'F2', $gold, 0.4);
+    $text(103, 229, 'N° ' . (string) ($certificate['number'] ?? ''), 10, 'F2', $ink);
+    $text(333, 241, 'DATE DE CERTIFICATION', 7, 'F2', $gold, 0.4);
+    $dateLabel = trim((string) ($certificate['date'] ?? ''));
+    $months = [1 => 'JANVIER', 'FÉVRIER', 'MARS', 'AVRIL', 'MAI', 'JUIN', 'JUILLET', 'AOÛT', 'SEPTEMBRE', 'OCTOBRE', 'NOVEMBRE', 'DÉCEMBRE'];
+    if (preg_match('/^(\d{4})-(\d{1,2})-(\d{1,2})/', $dateLabel, $dateParts)) {
+        $dateYear = (int) $dateParts[1];
+        $dateMonth = (int) $dateParts[2];
+        $dateDay = (int) $dateParts[3];
+    } elseif (preg_match('/^(\d{1,2})[\/.](\d{1,2})[\/.](\d{4})$/', $dateLabel, $dateParts)) {
+        $dateYear = (int) $dateParts[3];
+        $dateMonth = (int) $dateParts[2];
+        $dateDay = (int) $dateParts[1];
+    } else {
+        $dateYear = 0;
+        $dateMonth = 0;
+        $dateDay = 0;
+    }
+    if (isset($months[$dateMonth])) {
+        $dateLabel = sprintf('%02d %s %04d', $dateDay, $months[$dateMonth], $dateYear);
+    }
+    $text(333, 229, $dateLabel, 10, 'F2', $ink);
+    $text(557, 241, 'POINTURE', 7, 'F2', $gold, 0.4);
+    $text(557, 229, (string) ($certificate['size'] ?? ''), 10, 'F2', $ink);
+
+    $observation = trim((string) ($certificate['observations'] ?? ''));
+    if ($observation !== '') {
+        $line(86, 214, 756, 214, $goldLight, 0.6);
+        $text(103, 203, 'OBSERVATIONS DE L’EXPERT', 7, 'F2', $gold, 0.3);
+        $observationWords = preg_split('/\s+/u', $observation, -1, PREG_SPLIT_NO_EMPTY) ?: [];
+        $observationLines = [];
+        $observationLine = '';
+        foreach ($observationWords as $word) {
+            $candidate = $observationLine === '' ? $word : $observationLine . ' ' . $word;
+            if (strlen($candidate) > 135 && $observationLine !== '') {
+                $observationLines[] = $observationLine;
+                $observationLine = $word;
+            } else {
+                $observationLine = $candidate;
+            }
+        }
+        if ($observationLine !== '') {
+            $observationLines[] = $observationLine;
+        }
+        foreach (array_slice($observationLines, 0, 2) as $index => $observationLine) {
+            $text(103, 191 - ($index * 10), $observationLine, 8, 'F1', $muted);
+        }
+    }
+
+    // Signature, authentication seal, and expert authentication remain together at the foot.
+    $line(90, 115, 304, 115, $goldLight, 0.7);
+    $commands[] = '0.075 0.071 0.063 RG 1.15 w 96 132 m 111 148 116 111 131 132 c 138 142 144 119 153 130 c 160 139 169 120 178 130 c 188 140 199 125 213 132 c 222 137 231 127 246 132 c 255 138 267 128 285 132 c S';
+    $centeredTextAt(197, 98, 'L’EXPERT AUTHENTIFICATION', 7, 'F2', $ink, 0.2);
+    $centeredTextAt(197, 85, 'Star Sneakers', 8, 'F1', $muted);
+
+    $drawEllipse(421, 126, 51, 51, $gold, 1.4, true);
+    $drawEllipse(421, 126, 45, 45, $card, 1.0, true);
+    $drawEllipse(421, 126, 41, 41, $goldLight, 0.8);
+    $drawEllipse(421, 126, 36, 36, $card, 0.7);
+    $drawStar(421, 151, 6, $gold);
+    $centeredText(137, 'STAR SNEAKERS', 6, 'F2', $gold, 0.2);
+    $centeredText(120, 'AUTHENTIQUE', 9, 'F2', $ink, 0.2);
+    $centeredText(105, 'CERTIFIÉE', 7, 'F2', $gold, 0.3);
+
+    $line(538, 115, 752, 115, $goldLight, 0.7);
+    $centeredTextAt(645, 139, 'EXPERTISE', 7, 'F2', $gold, 1.1);
+    $centeredTextAt(645, 121, 'AUTHENTIFICATION', 9, 'F2', $ink, 0.5);
+    $centeredTextAt(645, 101, 'STAR SNEAKERS', 8, 'F2', $muted, 0.4);
+
+    $line(125, 48, 243, 48, $gold, 0.7);
+    $line(599, 48, 717, 48, $gold, 0.7);
+    $centeredText(45, 'BIEN PLUS QU’UNE PAIRE, UNE HISTOIRE.', 8, 'F4', $ink, 1.7);
 
     $stream = implode("\n", $commands);
     $objects = [
         '<< /Type /Catalog /Pages 2 0 R >>',
         '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
-        '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R /F3 6 0 R /F4 7 0 R /F5 8 0 R /F6 9 0 R >> >> /Contents 10 0 R >>',
+        '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 4 0 R /F2 5 0 R /F3 6 0 R /F4 7 0 R /F5 8 0 R /F6 9 0 R >> >> /Contents 10 0 R >>',
         '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
         '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>',
         '<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman /Encoding /WinAnsiEncoding >>',

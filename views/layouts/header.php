@@ -22,9 +22,9 @@ if ($navigationRole === null && is_int($navigationUserId) && $navigationUserId >
 
 ?>
 <?php if (empty($skipSiteStylesheet)): ?>
-    <link rel="stylesheet" href="<?= $sitePublicPath ?>style/style.css">
+    <link rel="stylesheet" href="<?= $sitePublicPath ?>style/style.css?v=2">
 <?php endif; ?>
-<link rel="stylesheet" href="<?= $sitePublicPath ?>style/star-sneakers-theme.css?v=5">
+<link rel="stylesheet" href="<?= $sitePublicPath ?>style/star-sneakers-theme.css?v=6">
 <link rel="stylesheet" href="<?= $sitePublicPath ?>style/site-background.css?v=<?= filemtime(__DIR__ . '/../../public/style/site-background.css') ?>">
 <header class="site-header">
 

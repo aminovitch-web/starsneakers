@@ -468,6 +468,7 @@ function handleExpertiseNotification(PDO $db, string $appUrl): void
             'expertise' => $expertise,
             'certificate' => $certificate,
             'logo_url' => rtrim($appUrl, '/') . '/images/starsneakers/logo-star-sneakers.png',
+            'expertise_url' => rtrim($appUrl, '/') . '/?page=expertiseTracking',
         ];
         $emailBody = renderExpertiseEmail('result', $data);
     } catch (Throwable $exception) {

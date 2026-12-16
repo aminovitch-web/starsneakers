@@ -34,7 +34,7 @@ $certificate = $data['certificate'];
                                 <tr><td style="padding:15px 18px;border-bottom:1px solid #292929;color:#aaaaaa;font-size:13px;">Pointure</td><td align="right" style="padding:15px 18px;border-bottom:1px solid #292929;color:#f4f3ef;font-size:14px;"><?= $escape($expertise['size']) ?></td></tr>
                                 <tr><td style="padding:15px 18px;color:#aaaaaa;font-size:13px;">N° du certificat</td><td align="right" style="padding:15px 18px;color:#d7b66b;font-size:14px;font-weight:bold;"><?= $escape($certificate['certificate_number']) ?></td></tr>
                             </table>
-                            <p style="margin:24px 0;color:#c9c9c9;font-size:15px;line-height:1.7;">Votre certificat est disponible dans la rubrique <strong style="color:#f1d996;">Mes expertises</strong> de votre compte Star Sneakers.</p>
+                            <p style="margin:24px 0;color:#c9c9c9;font-size:15px;line-height:1.7;">Votre certificat est disponible dans la rubrique <a href="<?= $escape($data['expertise_url']) ?>" style="color:#f1d996;font-weight:bold;text-decoration:underline;">Mes expertises</a> de votre compte Star Sneakers.</p>
                         </td>
                     </tr>
                     <tr>

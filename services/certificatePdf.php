@@ -153,6 +153,17 @@ function createCertificatePdf(string $absolutePath, array $certificate): void
 
     // Cream paper and the layered black-and-gold frame from the reference.
     $fillRect(0, 0, 842, 595, $paper);
+    // Repeated pale diagonal brand marks stay behind all certificate content.
+    $watermarkColor = [0.925, 0.911, 0.880];
+    $watermarkText = $toPdfText('STAR SNEAKERS');
+    for ($row = -1; $row < 5; $row++) {
+        for ($column = -1; $column < 4; $column++) {
+            $commands[] = sprintf(
+                'BT %.3f %.3f %.3f rg /F4 22 Tf 2.8 Tc 0.866 0.500 -0.500 0.866 %d %d Tm (%s) Tj ET',
+                ...array_merge($watermarkColor, [-125 + ($column * 270), -25 + ($row * 155), $watermarkText])
+            );
+        }
+    }
     $strokeRect(16, 16, 810, 563, $ink, 3.2);
     $strokeRect(23, 23, 796, 549, $gold, 1.1);
     $strokeRect(30, 30, 782, 535, [0.790, 0.741, 0.627], 0.5);
@@ -187,7 +198,6 @@ function createCertificatePdf(string $absolutePath, array $certificate): void
 
     // The sneaker model replaces the player and shoe photograph as the focal point.
     $fillRect(86, 269, 670, 124, $card);
-    $centeredText(309, 'STAR SNEAKERS', 38, 'F4', [0.943, 0.927, 0.892], 3.2);
     $strokeRect(86, 269, 670, 124, $goldLight, 0.9);
     $centeredText(373, 'MODÈLE AUTHENTIFIÉ', 8, 'F2', $gold, 1.4);
     $brand = trim((string) ($certificate['brand'] ?? ''));

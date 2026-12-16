@@ -11,7 +11,7 @@
     >
 
     <title>Accueil - Star Sneakers</title>
-    <link rel="stylesheet" href="style/style.css">
+    <link rel="stylesheet" href="style/style.css?v=2">
     <?php if (dirname($_SERVER['SCRIPT_NAME']) !== '/'): ?>
         <link rel="stylesheet" href="../home.css">
     <?php endif; ?>

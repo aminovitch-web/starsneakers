@@ -40,7 +40,7 @@ body :focus-visible { outline: 2px solid var(--ss-gold-light); outline-offset: 3
     background: rgba(8, 8, 8, .96);
 }
 .site-header > a { flex: 0 0 auto; }
-.site-logo { display: block; width: clamp(130px, 16vw, 190px); max-height: 68px; object-fit: contain; }
+.site-logo { display: block; width: clamp(150px, 20vw, 240px); max-height: 96px; object-fit: contain; }
 .site-header nav[aria-label="Navigation principale"] {
     position: relative;
     display: flex;
@@ -535,7 +535,7 @@ body > main :is(input:not([type="checkbox"]):not([type="radio"]), select, textar
 
 @media (max-width: 1040px) {
     .site-header { gap: 16px; min-height: 72px; padding: 8px 4%; }
-    .site-logo { width: clamp(125px, 22vw, 165px); }
+    .site-logo { width: clamp(145px, 22vw, 190px); }
     .site-header nav[aria-label="Navigation principale"] { justify-content: flex-end; }
     .nav-primary, .nav-actions, .nav-more { display: none; }
     .nav-mobile-menu { display: block; }

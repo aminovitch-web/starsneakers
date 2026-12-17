@@ -56,7 +56,7 @@ if ($role === 'client') {
                     <p>Pointure : <?= $escape($pending['size']) ?></p>
                     <p>Description : <?= nl2br($escape($pending['description'])) ?></p>
 
-                    <form method="post" action="?page=expertiseAssignment">
+                    <form method="post" action="<?= htmlspecialchars(($siteBasePath ?? '') . '/expertises/affecter', ENT_QUOTES, 'UTF-8') ?>">
                         <input type="hidden" name="csrf_token" value="<?= $escape($csrfToken) ?>">
                         <input type="hidden" name="id" value="<?= (int) $pending['id'] ?>">
                         <button type="submit">Prendre en charge</button>
@@ -92,7 +92,7 @@ if ($role === 'client') {
                 <?php endif; ?>
 
                 <?php if ($role === 'expert' && $item['status'] === 'in_progress'): ?>
-                    <form method="post" action="?page=expertiseCompletion">
+                    <form method="post" action="<?= htmlspecialchars(($siteBasePath ?? '') . '/expertises/terminer', ENT_QUOTES, 'UTF-8') ?>">
                         <input type="hidden" name="csrf_token" value="<?= $escape($csrfToken) ?>">
                         <input type="hidden" name="id" value="<?= $id ?>">
                         <fieldset>

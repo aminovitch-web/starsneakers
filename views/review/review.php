@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Avis sur une commande — Star Sneakers</title>
-    <link rel="stylesheet" href="style/review.css">
+    <link rel="stylesheet" href="<?= htmlspecialchars(getApplicationBasePath(), ENT_QUOTES, 'UTF-8') ?>/style/review.css">
 </head>
 <body>
 <?php require __DIR__ . '/../layouts/header.php'; ?>
@@ -45,7 +45,7 @@
         <?php endif; ?>
 
         <?php if ($review === null || $review['rating'] === null): ?>
-            <form class="review-form" method="post" action="?page=review&amp;id=<?= (int) $order['id'] ?>">
+            <form class="review-form" method="post" action="<?= htmlspecialchars(($siteBasePath ?? '') . '/commandes/' . (int) $order['id'] . '/avis', ENT_QUOTES, 'UTF-8') ?>">
                 <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
                 <input type="hidden" name="order_id" value="<?= (int) $order['id'] ?>">
 

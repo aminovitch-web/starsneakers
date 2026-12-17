@@ -76,7 +76,16 @@ function handleCommande(PDO $db): void
                     } elseif ($result['status'] === 'stock') {
                         $error = 'Le stock de « ' . $result['product'] . ' » ne permet plus cette commande. Modifiez votre panier.';
                     } else {
-                        header('Location: ?page=commande&id=' . (int) $result['id'], true, 303);
+                        $scriptPath = str_replace('\\', '/', (string) ($_SERVER['SCRIPT_NAME'] ?? '/public/index.php'));
+                        $scriptDirectory = strrpos($scriptPath, '/') === false ? '' : substr($scriptPath, 0, strrpos($scriptPath, '/'));
+                        $projectBasePath = str_ends_with($scriptDirectory, '/public')
+                            ? substr($scriptDirectory, 0, -7)
+                            : $scriptDirectory;
+                        $projectBasePath = rtrim($projectBasePath, '/');
+                        if ($projectBasePath === '.' || $projectBasePath === '/') {
+                            $projectBasePath = '';
+                        }
+                        header('Location: ' . $projectBasePath . '/commande/' . (int) $result['id'], true, 303);
                         exit;
                     }
                 } catch (Throwable $exception) {
@@ -88,7 +97,7 @@ function handleCommande(PDO $db): void
         }
     }
 
-    $orderId = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+    $orderId = filter_var($_GET['id'] ?? null, FILTER_VALIDATE_INT);
     $createdOrder = $orderId !== false && $orderId !== null && $orderId > 0
         ? getUserOrder($db, $userId, $orderId)
         : null;

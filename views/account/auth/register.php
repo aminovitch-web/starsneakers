@@ -40,7 +40,7 @@
 
     <!-- Formulaire d'inscription. -->
 
-    <form method="POST" action="?page=register">
+    <form class="register-form" method="POST" action="<?= htmlspecialchars(($siteBasePath ?? '') . '/inscription', ENT_QUOTES, 'UTF-8') ?>">
 
         <input
             type="hidden"
@@ -108,7 +108,7 @@
 
     <p>
         Vous avez déjà un compte ?
-        <a href="?page=login">Se connecter</a>
+        <a href="<?= htmlspecialchars(($siteBasePath ?? '') . '/connexion', ENT_QUOTES, 'UTF-8') ?>">Se connecter</a>
     </p>
 
 <?php else: ?>
@@ -140,7 +140,7 @@
 
     <!-- Formulaire de renvoi du lien. -->
 
-    <form method="POST" action="?page=resendVerification">
+    <form class="resend-verification-form" method="POST" action="<?= htmlspecialchars(($siteBasePath ?? '') . '/renvoyer-verification', ENT_QUOTES, 'UTF-8') ?>">
 
         <input
             type="hidden"
@@ -171,13 +171,13 @@
 
     <p>
         Vous avez déjà confirmé votre adresse e-mail ?
-        <a href="?page=login">Se connecter</a>
+        <a href="<?= htmlspecialchars(($siteBasePath ?? '') . '/connexion', ENT_QUOTES, 'UTF-8') ?>">Se connecter</a>
     </p>
 
     <!-- Retour vers une nouvelle inscription. -->
 
     <p>
-        <a href="?page=register">
+        <a href="<?= htmlspecialchars(($siteBasePath ?? '') . '/inscription', ENT_QUOTES, 'UTF-8') ?>">
             Retour à l'inscription
         </a>
     </p>

@@ -1,4 +1,6 @@
 <?php
 
-header('Location: public/index.php?page=home', true, 302);
+$routeParameters = $_GET;
+$routeParameters['page'] ??= 'home';
+header('Location: public/index.php?' . http_build_query($routeParameters), true, 302);
 exit;

@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+    <base href="<?= htmlspecialchars(getApplicationBasePath(), ENT_QUOTES, 'UTF-8') ?>/">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= $player ? 'Sneakers de ' . htmlspecialchars($player['first_name'] . ' ' . $player['last_name'], ENT_QUOTES, 'UTF-8') : 'Joueur introuvable' ?></title>
-    <link rel="stylesheet" href="style/carrousels.css?v=<?= filemtime(__DIR__ . '/../../public/style/carrousels.css') ?>">
+    <link rel="stylesheet" href="<?= htmlspecialchars(getApplicationBasePath(), ENT_QUOTES, 'UTF-8') ?>/style/carrousels.css?v=<?= filemtime(__DIR__ . '/../../public/style/carrousels.css') ?>">
     <style>
         .player-page { margin: 2rem auto; }
         .player-heading { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 2rem; }

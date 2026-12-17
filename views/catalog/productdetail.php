@@ -10,10 +10,11 @@ $playerName = trim(($sneaker['player_first_name'] ?? '') . ' ' . ($sneaker['play
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+    <base href="<?= htmlspecialchars(getApplicationBasePath(), ENT_QUOTES, 'UTF-8') ?>/">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= $sneaker !== null ? htmlspecialchars($sneaker['name'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . ' — Star Sneakers' : 'Sneaker introuvable — Star Sneakers' ?></title>
-    <link rel="stylesheet" href="style/productdetail.css">
+    <link rel="stylesheet" href="<?= htmlspecialchars(getApplicationBasePath(), ENT_QUOTES, 'UTF-8') ?>/style/productdetail.css">
 </head>
 <body class="product-detail-body">
 <?php require __DIR__ . '/../layouts/header.php'; ?>

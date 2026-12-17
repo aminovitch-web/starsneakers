@@ -29,7 +29,7 @@ function requireExpertiseActor(PDO $db, array $roles, array $methods): array
     $userId = $_SESSION['user_id'] ?? null;
 
     if (!is_int($userId) || $userId <= 0) {
-        header('Location: ?page=login', true, 303);
+        header('Location: ' . getApplicationBasePath() . '/connexion', true, 303);
         exit;
     }
 

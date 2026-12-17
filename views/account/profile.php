@@ -12,7 +12,7 @@
     <?php endif; ?>
 
     <?php if ($confirmationToken !== null): ?>
-        <form method="POST" action="?page=profile">
+        <form method="POST" action="<?= htmlspecialchars(($siteBasePath ?? '') . '/mon-compte', ENT_QUOTES, 'UTF-8') ?>">
             <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
             <input type="hidden" name="action" value="confirm_email">
             <input type="hidden" name="email_token" value="<?= htmlspecialchars($confirmationToken, ENT_QUOTES, 'UTF-8') ?>">
@@ -26,7 +26,7 @@
             ouvrez le lien reçu par e-mail dans ce navigateur en restant connecté.</p>
     <?php endif; ?>
 
-    <form id="profile-edit" method="POST" action="?page=profile">
+    <form id="profile-edit" method="POST" action="<?= htmlspecialchars(($siteBasePath ?? '') . '/mon-compte', ENT_QUOTES, 'UTF-8') ?>">
         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
 
         <p>

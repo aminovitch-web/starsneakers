@@ -317,9 +317,9 @@ body > form {
     border-radius: var(--ss-radius);
     background: var(--ss-panel);
 }
-body:has(> form[action*="page=login"]) > h1,
-body:has(> form[action*="page=register"]) > h1 { width: min(480px, 92%); margin: 40px auto 18px; color: var(--ss-gold-light); }
-body:has(> form[action="?page=register"]) > form[action="?page=register"] {
+body:has(.login-form) > h1,
+body:has(.register-form) > h1 { width: min(480px, 92%); margin: 40px auto 18px; color: var(--ss-gold-light); }
+body:has(.register-form) > .register-form {
     display: grid;
     gap: .65rem;
     box-sizing: border-box;
@@ -330,13 +330,13 @@ body:has(> form[action="?page=register"]) > form[action="?page=register"] {
     border-radius: var(--ss-radius);
     background: var(--ss-panel);
 }
-body:has(> form[action="?page=register"]) > form[action="?page=register"] + p {
+body:has(.register-form) > .register-form + p {
     width: min(480px, 92%);
     margin: 20px auto 60px;
     color: var(--ss-muted);
     text-align: center;
 }
-body:has(> form[action="?page=register"]) > form[action="?page=register"] + p a {
+body:has(.register-form) > .register-form + p a {
     color: var(--ss-gold-light);
     font-weight: 700;
 }

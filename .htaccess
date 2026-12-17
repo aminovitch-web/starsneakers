@@ -1,0 +1,51 @@
+RewriteEngine On
+
+# Expose public assets from the project root.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(style|images|js)/(.*)$ public/$1/$2 [L]
+
+# Static page routes.
+RewriteRule ^accueil/?$ public/index.php?page=home [QSA,L]
+RewriteRule ^catalogue/?$ public/index.php?page=allCatalog [QSA,L]
+RewriteRule ^catalogue-classique/?$ public/index.php?page=catalog [QSA,L]
+RewriteRule ^a-propos(?:\.php)?/?$ public/index.php?page=about [QSA,L,NC]
+RewriteRule ^about\.php/?$ public/index.php?page=about [QSA,L,NC]
+RewriteRule ^contact/?$ public/index.php?page=contact [QSA,L]
+RewriteRule ^mentions-legales/?$ public/index.php?page=legalnotice [QSA,L]
+RewriteRule ^connexion/?$ public/index.php?page=login [QSA,L]
+RewriteRule ^inscription/?$ public/index.php?page=register [QSA,L]
+RewriteRule ^verification-email/?$ public/index.php?page=verifyEmail [QSA,L]
+RewriteRule ^renvoyer-verification/?$ public/index.php?page=resendVerification [QSA,L]
+RewriteRule ^deconnexion/?$ public/index.php?page=logout [QSA,L]
+RewriteRule ^mon-compte/?$ public/index.php?page=profile [QSA,L]
+RewriteRule ^favoris/?$ public/index.php?page=wishlist [QSA,L]
+RewriteRule ^panier/?$ public/index.php?page=cart [QSA,L]
+RewriteRule ^mes-commandes/?$ public/index.php?page=commande [QSA,L]
+RewriteRule ^messagerie/?$ public/index.php?page=messagerie [QSA,L]
+RewriteRule ^demander-expertise/?$ public/index.php?page=expertiseRequest [QSA,L]
+RewriteRule ^mes-expertises/?$ public/index.php?page=expertiseTracking [QSA,L]
+RewriteRule ^gestion-expertises/?$ public/index.php?page=expertiseTracking [QSA,L]
+RewriteRule ^expertises/affecter/?$ public/index.php?page=expertiseAssignment [QSA,L]
+RewriteRule ^expertises/terminer/?$ public/index.php?page=expertiseCompletion [QSA,L]
+RewriteRule ^expertises/notifier/?$ public/index.php?page=expertiseNotification [QSA,L]
+RewriteRule ^ajouter-produit/?$ public/index.php?page=contentcreator [QSA,L]
+RewriteRule ^modifier-produit/?$ public/index.php?page=contentcreatorEdit [QSA,L]
+RewriteRule ^equipes/?$ public/index.php?page=teams [QSA,L]
+RewriteRule ^joueurs/?$ public/index.php?page=players [QSA,L]
+RewriteRule ^sneakers/?$ public/index.php?page=sneakers [QSA,L]
+
+# Detail routes keep their real record id in the path.
+RewriteRule ^messagerie/([0-9]+)/?$ public/index.php?page=messagerie&id=$1 [QSA,L]
+RewriteRule ^sneakers/([0-9]+)/?$ public/index.php?page=sneakerDetail&id=$1 [QSA,L]
+RewriteRule ^equipes/([0-9]+)/joueurs/?$ public/index.php?page=teamPlayers&id=$1 [QSA,L]
+RewriteRule ^joueurs/([0-9]+)/sneakers/?$ public/index.php?page=sneakersbyplayer&id=$1 [QSA,L]
+RewriteRule ^expertises/([0-9]+)/certificat/?$ public/index.php?page=expertiseCertificate&id=$1 [QSA,L]
+RewriteRule ^expertises/([0-9]+)/certificat/pdf/?$ public/index.php?page=expertiseDownload&id=$1 [QSA,L]
+RewriteRule ^expertises/([0-9]+)/notifier/?$ public/index.php?page=expertiseNotification&id=$1 [QSA,L]
+RewriteRule ^commandes/([0-9]+)/avis/?$ public/index.php?page=review&id=$1 [QSA,L]
+RewriteRule ^commande/([0-9]+)/?$ public/index.php?page=commande&id=$1 [QSA,L]
+
+# Keep the front controller as the fallback for other application paths.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ public/index.php [QSA,L]

@@ -107,14 +107,14 @@
 .product-actions-wrap { width: min(100%, 430px); }
 .product-detail-page .product-actions { display: grid; gap: 10px; margin: 0; }
 .product-detail-page .product-actions form { margin: 0; }
-.product-detail-page .product-actions form[action="?page=cart"] { order: -1; }
+.product-detail-page .product-actions .product-cart-form { order: -1; }
 .product-detail-page .product-actions button { width: 100%; min-height: 48px; }
-.product-detail-page .product-actions form[action="?page=wishlist"] button {
+.product-detail-page .product-actions .product-favorite-form button {
     border-color: #555;
     background: transparent;
     color: #f1d996;
 }
-.product-detail-page .product-actions form[action="?page=wishlist"] button:hover { border-color: #d7b66b; background: rgba(215, 182, 107, .08); }
+.product-detail-page .product-actions .product-favorite-form button:hover { border-color: #d7b66b; background: rgba(215, 182, 107, .08); }
 .product-trust-note { max-width: 430px; margin: 15px 0 0; color: #a7a7a7; font-size: .8rem; }
 
 .product-details {

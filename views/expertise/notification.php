@@ -23,7 +23,7 @@ $escape = static fn ($value): string => htmlspecialchars(
     <p>Expertise n° <?= (int) $expertiseId ?></p>
     <p>Certificat : <?= $escape($certificate['certificate_number']) ?></p>
 
-    <form method="post" action="?page=expertiseNotification">
+    <form method="post" action="<?= htmlspecialchars(($siteBasePath ?? '') . '/expertises/' . (int) $expertiseId . '/notifier', ENT_QUOTES, 'UTF-8') ?>">
         <input type="hidden" name="csrf_token" value="<?= $escape($csrfToken) ?>">
         <input type="hidden" name="id" value="<?= (int) $expertiseId ?>">
         <p>

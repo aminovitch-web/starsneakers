@@ -22,7 +22,7 @@ function messagerieRequireActor(PDO $db): array // Vérifie la méthode, la conn
     } // Termine le contrôle de méthode.
     $userId = $_SESSION['user_id'] ?? null; // Récupère l'identifiant de session.
     if (!is_int($userId) || $userId < 1) { // Vérifie que le visiteur est connecté.
-        header('Location: ?page=login', true, 303); // Redirige un visiteur anonyme vers la connexion.
+        header('Location: ' . getApplicationBasePath() . '/connexion', true, 303); // Redirige un visiteur anonyme vers la connexion.
         exit; // Interrompt le contrôleur après la redirection.
     } // Termine le contrôle de connexion.
     try { // Protège l'accès à la base pendant la vérification du compte.

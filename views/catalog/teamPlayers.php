@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+    <base href="<?= htmlspecialchars(getApplicationBasePath(), ENT_QUOTES, 'UTF-8') ?>/">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= $team ? 'Joueurs - ' . htmlspecialchars($team['name'], ENT_QUOTES, 'UTF-8') : 'Équipe introuvable' ?></title>
-    <link rel="stylesheet" href="style/carrousels.css?v=<?= filemtime(__DIR__ . '/../../public/style/carrousels.css') ?>">
-    <script src="js/carroussel.js?v=<?= filemtime(__DIR__ . '/../../public/js/carroussel.js') ?>" defer></script>
+    <link rel="stylesheet" href="<?= htmlspecialchars(getApplicationBasePath(), ENT_QUOTES, 'UTF-8') ?>/style/carrousels.css?v=<?= filemtime(__DIR__ . '/../../public/style/carrousels.css') ?>">
+    <script src="<?= htmlspecialchars(getApplicationBasePath(), ENT_QUOTES, 'UTF-8') ?>/js/carroussel.js?v=<?= filemtime(__DIR__ . '/../../public/js/carroussel.js') ?>" defer></script>
 </head>
 <body>
 <?php require __DIR__ . '/../layouts/header.php'; ?>

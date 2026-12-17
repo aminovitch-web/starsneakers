@@ -11,7 +11,7 @@ function handleReview(PDO $db): void
     $submittedComment = '';
     $submittedRating = 0;
 
-    $orderId = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+    $orderId = filter_var($_GET['id'] ?? null, FILTER_VALIDATE_INT);
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $postedOrderId = filter_var($_POST['order_id'] ?? null, FILTER_VALIDATE_INT);
         if ($postedOrderId !== false && $postedOrderId !== null) {

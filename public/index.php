@@ -1,3 +1,4 @@
+
 <?php
 
 session_start();
@@ -8,7 +9,7 @@ require_once __DIR__ . '/../controllers/account/authController.php';
 require_once __DIR__ . '/../controllers/account/profileController.php';
 require_once __DIR__ . '/../controllers/admin/expertise/expertiseController.php';
 require_once __DIR__ . '/../controllers/admin/contentcreator/contentcreatorController.php';
-require_once __DIR__ . '/../controllers/messagerie/messagerieController.php'; // Charge le contrôleur MVC de la messagerie.
+require_once __DIR__ . '/../controllers/messagerie/messagerieController.php';
 require_once __DIR__ . '/../controllers/cart/cartController.php';
 require_once __DIR__ . '/../controllers/whishlist/whislistController.php';
 require_once __DIR__ . '/../controllers/catalog/catalogController.php';
@@ -16,6 +17,7 @@ require_once __DIR__ . '/../controllers/review/reviewController.php';
 
 $sessionUserId = $_SESSION['user_id'] ?? null;
 $signedInUser = null;
+
 if ($sessionUserId !== null) {
     try {
         $signedInUser = is_int($sessionUserId)
@@ -37,15 +39,21 @@ if ($sessionUserId !== null) {
 $appUrl = getPublicAppUrl($env);
 
 
-// Récupération de la page demandée.
+// ========================================
+// RÉCUPÉRATION DE LA PAGE DEMANDÉE
+// ========================================
+
 $page = $_GET['page'] ?? 'home';
 
-
-// Vérification du paramètre de routage.
 if (!is_string($page)) {
     http_response_code(400);
     exit('Requête invalide.');
 }
+
+
+// ========================================
+// CORRESPONDANCE DES URL PROPRES
+// ========================================
 
 $cleanPagePaths = [
     'home' => '/accueil',
@@ -83,12 +91,144 @@ $cleanPagePaths = [
     'review' => '/commandes',
 ];
 
-if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET' && isset($cleanPagePaths[$page])) {
+
+// ========================================
+// GESTION DES URL PROPRES DU CATALOGUE
+// ========================================
+
+if (
+    ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET'
+    && $page === 'allCatalog'
+) {
+
+    // Détermination automatique du dossier de l'application.
+    $scriptPath = str_replace(
+        '\\',
+        '/',
+        (string) ($_SERVER['SCRIPT_NAME'] ?? '/public/index.php')
+    );
+
+    $scriptDirectory = strrpos($scriptPath, '/') === false
+        ? ''
+        : substr($scriptPath, 0, strrpos($scriptPath, '/'));
+
+    if (str_ends_with($scriptDirectory, '/public')) {
+        $projectBasePath = substr($scriptDirectory, 0, -7);
+    } else {
+        $projectBasePath = $scriptDirectory;
+    }
+
+    $projectBasePath = rtrim($projectBasePath, '/');
+
+    if ($projectBasePath === '.') {
+        $projectBasePath = '';
+    }
+
+    $cataloguePath = $projectBasePath . '/catalogue';
+
+    // URL actuellement demandée.
+    $currentPath = parse_url(
+        $_SERVER['REQUEST_URI'] ?? '/',
+        PHP_URL_PATH
+    );
+
+    // Récupération des paramètres.
+    $search = $_GET['search'] ?? '';
+    $category = $_GET['category'] ?? 'all';
+
+    if (!is_string($search) || !is_string($category)) {
+        http_response_code(400);
+        exit('Paramètres de recherche invalides.');
+    }
+
+    $search = trim($search);
+    $category = trim($category);
+
+    // Construction de la nouvelle URL.
+    $targetPath = $cataloguePath;
+
+    if ($search !== '') {
+
+        $targetPath .= '/' . rawurlencode($search);
+
+        if ($category !== '' && $category !== 'all') {
+            $targetPath .= '/' . rawurlencode($category);
+        }
+    }
+
+    // Récupération des paramètres présents dans l'URL initiale.
+    $requestQuery = [];
+
+    parse_str(
+        (string) (parse_url(
+            $_SERVER['REQUEST_URI'] ?? '/',
+            PHP_URL_QUERY
+        ) ?? ''),
+        $requestQuery
+    );
+
+    // Conservation des éventuels autres paramètres.
+    $query = $_GET;
+
+    unset($query['page']);
+
+    if ($search !== '') {
+        unset($query['search'], $query['category']);
+    }
+
+    // Redirection uniquement si nécessaire.
+    $needsRedirect = (
+        $currentPath !== $targetPath
+        || array_key_exists('page', $requestQuery)
+    );
+
+    if ($needsRedirect) {
+
+        $queryString = http_build_query($query);
+
+        $redirectUrl = $targetPath;
+
+        if ($queryString !== '') {
+            $redirectUrl .= '?' . $queryString;
+        }
+
+        header('Location: ' . $redirectUrl, true, 302);
+        exit;
+    }
+}
+
+
+// ========================================
+// GESTION GÉNÉRALE DES AUTRES URL PROPRES
+// ========================================
+
+if (
+    ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET'
+    && isset($cleanPagePaths[$page])
+    && $page !== 'allCatalog'
+) {
+
     $cleanPath = $cleanPagePaths[$page];
-    $routeId = filter_var($_GET['id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
-    $idPages = ['messagerie', 'sneakerDetail', 'teamPlayers', 'sneakersbyplayer', 'expertiseCertificate', 'expertiseDownload', 'expertiseNotification', 'review'];
+
+    $routeId = filter_var(
+        $_GET['id'] ?? null,
+        FILTER_VALIDATE_INT,
+        ['options' => ['min_range' => 1]]
+    );
+
+    $idPages = [
+        'messagerie',
+        'sneakerDetail',
+        'teamPlayers',
+        'sneakersbyplayer',
+        'expertiseCertificate',
+        'expertiseDownload',
+        'expertiseNotification',
+        'review'
+    ];
 
     if ($routeId !== false && $routeId !== null) {
+
         $cleanPath = match ($page) {
             'messagerie' => '/messagerie/' . $routeId,
             'sneakerDetail' => '/sneakers/' . $routeId,
@@ -103,34 +243,82 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET' && isset($cleanPagePaths[$pa
         };
     }
 
-    $scriptPath = str_replace('\\', '/', (string) ($_SERVER['SCRIPT_NAME'] ?? '/public/index.php'));
-    $scriptDirectory = strrpos($scriptPath, '/') === false ? '' : substr($scriptPath, 0, strrpos($scriptPath, '/'));
+    $scriptPath = str_replace(
+        '\\',
+        '/',
+        (string) ($_SERVER['SCRIPT_NAME'] ?? '/public/index.php')
+    );
+
+    $scriptDirectory = strrpos($scriptPath, '/') === false
+        ? ''
+        : substr($scriptPath, 0, strrpos($scriptPath, '/'));
+
     if (str_ends_with($scriptDirectory, '/public')) {
         $projectBasePath = substr($scriptDirectory, 0, -7);
     } else {
         $projectBasePath = $scriptDirectory;
     }
+
     $projectBasePath = rtrim($projectBasePath, '/');
+
     if ($projectBasePath === '.') {
         $projectBasePath = '';
     }
+
     $targetPath = $projectBasePath . $cleanPath;
-    $currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
+
+    $currentPath = parse_url(
+        $_SERVER['REQUEST_URI'] ?? '/',
+        PHP_URL_PATH
+    );
+
     $requestQuery = [];
-    parse_str((string) (parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_QUERY) ?? ''), $requestQuery);
+
+    parse_str(
+        (string) (parse_url(
+            $_SERVER['REQUEST_URI'] ?? '/',
+            PHP_URL_QUERY
+        ) ?? ''),
+        $requestQuery
+    );
+
     $query = $_GET;
+
     unset($query['page']);
-    if ($routeId !== false && $routeId !== null && (in_array($page, $idPages, true) || $page === 'commande')) {
+
+    if (
+        $routeId !== false
+        && $routeId !== null
+        && (
+            in_array($page, $idPages, true)
+            || $page === 'commande'
+        )
+    ) {
         unset($query['id']);
     }
 
-    if ($currentPath !== $targetPath || array_key_exists('page', $requestQuery)) {
+    if (
+        $currentPath !== $targetPath
+        || array_key_exists('page', $requestQuery)
+    ) {
+
         $queryString = http_build_query($query);
-        header('Location: ' . $targetPath . ($queryString === '' ? '' : '?' . $queryString), true, 302);
+
+        header(
+            'Location: ' . $targetPath
+            . ($queryString === '' ? '' : '?' . $queryString),
+            true,
+            302
+        );
+
         exit;
     }
 }
 
+
+// ========================================
+// ROUTAGE DES PAGES
+// ========================================
 
 switch ($page) {
 
@@ -207,34 +395,32 @@ switch ($page) {
         handleCreatorOrders($db);
         break;
 
-    case 'messagerie': // Route la page et les formulaires de messagerie.
-        handleMessagerie($db, $appUrl); // Confie le traitement et l’adresse du site au contrôleur.
-        break; // Termine la route de messagerie.
-
+    case 'messagerie':
+        handleMessagerie($db, $appUrl);
+        break;
 
 
     // ========================================
     // GESTION DU CATALOGUE DE PRODUITS
     // ========================================
-   
+
     case 'catalog':
     case 'allCatalog':
         handleCatalog($db);
         break;
-
 
     case 'sneakers':
         handleSneakers($db);
         break;
 
     case 'sneakerDetail':
-        $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
+        $id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
         handleSneakerDetail($db, $id);
         break;
 
     case 'players':
-    handlePlayers($db);
-    break;
+        handlePlayers($db);
+        break;
 
     case 'teams':
         handleTeams($db);
@@ -246,9 +432,14 @@ switch ($page) {
         break;
 
     case 'sneakersbyplayer':
-        $playerId = isset($_GET['id']) ? (int)$_GET['id'] : 0;
+        $playerId = isset($_GET['id']) ? (int) $_GET['id'] : 0;
         handleAllSneakersbyPlayerId($db, $playerId);
         break;
+
+
+    // ========================================
+    // FAVORIS, PANIER ET COMMANDES
+    // ========================================
 
     case 'wishlist':
         handleWishlist($db);
@@ -267,14 +458,12 @@ switch ($page) {
         break;
 
 
-
     // ========================================
     // PAGE D'ACCUEIL
     // ========================================
 
     case 'home':
         handleHome($db);
-
         break;
 
     case 'about':
@@ -288,6 +477,8 @@ switch ($page) {
     case 'legalnotice':
         require __DIR__ . '/../views/mentions-legales/mentions-legales.php';
         break;
+
+
     // ========================================
     // GESTION DES PAGES INEXISTANTES
     // ========================================

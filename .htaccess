@@ -1,8 +1,17 @@
+
 RewriteEngine On
 
 # Expose public assets from the project root.
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^(style|images|js)/(.*)$ public/$1/$2 [L]
+
+# Catalogue avec recherche et catégorie dans l'URL.
+# Exemple : /catalogue/Chicago/teams
+RewriteRule ^catalogue/([^/]+)/([^/]+)/?$ public/index.php?page=allCatalog&search=$1&category=$2 [B,QSA,L]
+
+# Catalogue avec recherche uniquement.
+# Exemple : /catalogue/Chicago
+RewriteRule ^catalogue/([^/]+)/?$ public/index.php?page=allCatalog&search=$1 [B,QSA,L]
 
 # Static page routes.
 RewriteRule ^accueil/?$ public/index.php?page=home [QSA,L]

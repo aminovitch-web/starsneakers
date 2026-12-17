@@ -35,7 +35,7 @@ function handleCatalog(PDO $db): void
         ? getPlayersByCatalogSearch($db, $searchTerm)
         : [];
     $sneakers = in_array($selectedCategory, ['all', 'sneakers'], true)
-        ? getSneakersByCatalogSearch($db, $searchTerm)
+        ? getSneakersByCatalogSearch($db, $searchTerm, $_SESSION['user_id'] ?? null)
         : [];
     $csrfToken = getCatalogCsrfToken();
     require __DIR__ . '/../../views/catalog/AllCatalog.php';

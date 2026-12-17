@@ -23,14 +23,11 @@ function getAllSneakers(PDO $db): array
     return $sneakers;
 }
 
-function getSneakersByCatalogSearch(PDO $db, string $searchTerm): array
+function getSneakersByCatalogSearch(PDO $db, string $searchTerm, ?int $userId = null): array
 {
     $searchTerm = trim($searchTerm);
-    if ($searchTerm === '') {
-        return getAllSneakers($db);
-    }
-
-    $sql = 'SELECT p.id, p.image, p.name
+    $sql = 'SELECT p.id, p.image, p.name, p.price, p.stock, pl.first_name, pl.last_name, t.name AS team_name,
+                   EXISTS (SELECT 1 FROM wishlists w WHERE w.product_id = p.id AND w.user_id = :userId) AS favorite
             FROM products AS p
             LEFT JOIN players AS pl ON pl.id = p.player_id
             LEFT JOIN teams AS t ON t.id = pl.team_id
@@ -49,6 +46,7 @@ function getSneakersByCatalogSearch(PDO $db, string $searchTerm): array
     $likeTerm = '%' . $searchTerm . '%';
     $stmt = $db->prepare($sql);
     $stmt->execute([
+        'userId' => $userId,
         'productName' => $likeTerm,
         'brand' => $likeTerm,
         'description' => $likeTerm,

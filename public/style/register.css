@@ -1,23 +1,60 @@
 /* Le formulaire reste lisible sur le fond commun du site. */
-body:has(> h1) {
+body:has(.register-form, .resend-verification-form) {
     min-height: 100vh;
     background-color: #08090d;
     background-image:
-        linear-gradient(rgba(5, 6, 10, .16), rgba(5, 6, 10, .3)),
-        url("../../database/fond%20ecran/clemence4.webp");
+        linear-gradient(rgba(5, 6, 10, .76), rgba(5, 6, 10, .82)),
+        url("../images/theme/clemence4.webp");
     background-position: center, center;
     background-size: cover, cover;
     background-repeat: no-repeat, no-repeat;
     background-attachment: fixed, fixed;
 }
 
-body:has(> h1) > form {
+body:has(.register-form, .resend-verification-form) > form {
     background-color: rgba(17, 17, 17, .9);
     backdrop-filter: blur(2px);
 }
 
+/* Étape de confirmation : garder les messages et le formulaire ensemble. */
+body:has(> .resend-verification-form) > :is(h1, h2, p, .resend-verification-form) {
+    box-sizing: border-box;
+    width: min(620px, calc(100% - 32px));
+    margin-left: auto;
+    margin-right: auto;
+}
+
+body:has(> .resend-verification-form) > h1 {
+    margin-top: 40px;
+    margin-bottom: 20px;
+    color: #f1d996;
+}
+
+body:has(> .resend-verification-form) > h2 {
+    margin-top: 32px;
+    margin-bottom: 12px;
+    font-size: 1.3rem;
+}
+
+body:has(> .resend-verification-form) > p {
+    line-height: 1.6;
+    color: #e5e5e5;
+}
+
+body:has(> .resend-verification-form) > .resend-verification-form {
+    margin-top: 24px;
+    margin-bottom: 24px;
+}
+
+.resend-verification-form input[type="email"] {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+}
+
 @media (max-width: 700px) {
-    body:has(> h1) {
+    body:has(.register-form, .resend-verification-form) {
         background-attachment: scroll, scroll;
         background-position: center, 53% center;
     }

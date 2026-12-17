@@ -36,11 +36,11 @@ $sitePublicPath = $sitePublicPath ?? '';
 <body class="messagerie-body">
 <?php require __DIR__ . '/../layouts/header.php'; ?>
 <link rel="stylesheet" href="<?= $escape($sitePublicPath) ?>style/home-sections.css">
-<link rel="stylesheet" href="<?= $escape($sitePublicPath) ?>style/messagerie.css?v=1">
+<link rel="stylesheet" href="<?= $escape($sitePublicPath) ?>style/messagerie.css?v=<?= filemtime(__DIR__ . '/../../public/style/messagerie.css') ?>">
 
 <main class="messagerie-page">
     <nav class="messagerie-breadcrumb" aria-label="Fil d’Ariane">
-        <a href="?page=home">Accueil</a><span aria-hidden="true">/</span><span aria-current="page">Messagerie</span>
+        <a href="<?= $escape(($siteBasePath ?? '') . '/accueil') ?>">Accueil</a><span aria-hidden="true">/</span><span aria-current="page">Messagerie</span>
     </nav>
 
     <header class="messagerie-heading">
@@ -87,7 +87,7 @@ $sitePublicPath = $sitePublicPath ?? '';
                     $isSelected = $selectedConversation !== null && (int) $selectedConversation['id'] === (int) $conversation['id'];
                 ?>
                     <a class="conversation-item<?= $isSelected ? ' is-selected' : '' ?>"
-                       href="?page=messagerie&amp;id=<?= (int) $conversation['id'] ?>"
+                       href="<?= $escape(($siteBasePath ?? '') . '/messagerie/' . (int) $conversation['id']) ?>"
                        data-status="<?= $escape($conversation['status']) ?>"
                        data-search="<?= $escape($searchText) ?>"
                        <?= $isSelected ? 'aria-current="page"' : '' ?>>
@@ -127,7 +127,7 @@ $sitePublicPath = $sitePublicPath ?? '';
                 $threadOpen = $selectedConversation['status'] === 'open';
             ?>
                 <div class="thread-heading">
-                    <a class="thread-back" href="?page=messagerie" aria-label="Retour à la liste des conversations">← <span>Toutes les conversations</span></a>
+                    <a class="thread-back" href="<?= $escape(($siteBasePath ?? '') . '/messagerie') ?>" aria-label="Retour à la liste des conversations">← <span>Toutes les conversations</span></a>
                     <div class="thread-title-row">
                         <div>
                             <p class="thread-ticket-number">DEMANDE #<?= (int) $selectedConversation['id'] ?></p>
@@ -157,7 +157,7 @@ $sitePublicPath = $sitePublicPath ?? '';
 
                 <div class="thread-composer">
                     <?php if (in_array($role, ['expert', 'content_creator'], true) && $threadOpen): ?>
-                        <form class="reply-form" method="post" action="?page=messagerie&amp;id=<?= (int) $selectedConversation['id'] ?>">
+                        <form class="reply-form" method="post" action="<?= $escape(($siteBasePath ?? '') . '/messagerie/' . (int) $selectedConversation['id']) ?>">
                             <input type="hidden" name="csrf_token" value="<?= $escape($csrfToken) ?>">
                             <input type="hidden" name="action" value="reply">
                             <input type="hidden" name="conversation_id" value="<?= (int) $selectedConversation['id'] ?>">
@@ -165,7 +165,7 @@ $sitePublicPath = $sitePublicPath ?? '';
                             <textarea id="reply-<?= (int) $selectedConversation['id'] ?>" name="body" rows="3" maxlength="5000" placeholder="Écrire une réponse…" required></textarea>
                             <div class="composer-actions"><span>Les réponses sont envoyées par e-mail au client.</span><button class="messagerie-primary" type="submit">Envoyer la réponse <span aria-hidden="true">↑</span></button></div>
                         </form>
-                        <form class="close-ticket-form" method="post" action="?page=messagerie&amp;id=<?= (int) $selectedConversation['id'] ?>">
+                        <form class="close-ticket-form" method="post" action="<?= $escape(($siteBasePath ?? '') . '/messagerie/' . (int) $selectedConversation['id']) ?>">
                             <input type="hidden" name="csrf_token" value="<?= $escape($csrfToken) ?>"><input type="hidden" name="action" value="close"><input type="hidden" name="conversation_id" value="<?= (int) $selectedConversation['id'] ?>">
                             <button type="submit" class="close-ticket-button">Clôturer cette demande</button>
                         </form>
@@ -182,7 +182,7 @@ $sitePublicPath = $sitePublicPath ?? '';
 
 <?php if ($role === 'client'): ?>
     <dialog class="new-request-dialog" aria-labelledby="new-request-title" <?= $createError ? 'data-auto-open' : '' ?>>
-        <form method="post" action="?page=messagerie" class="new-request-form">
+        <form method="post" action="<?= $escape(($siteBasePath ?? '') . '/messagerie') ?>" class="new-request-form">
             <input type="hidden" name="csrf_token" value="<?= $escape($csrfToken) ?>"><input type="hidden" name="action" value="create">
             <div class="dialog-heading"><div><p class="messagerie-eyebrow">SERVICE CLIENT</p><h2 id="new-request-title">Nouvelle demande</h2></div><button class="dialog-close" type="button" data-close-dialog aria-label="Fermer">×</button></div>
             <p class="dialog-intro">Décrivez votre besoin, notre équipe vous répondra dans cette conversation.</p>
@@ -196,7 +196,7 @@ $sitePublicPath = $sitePublicPath ?? '';
     </dialog>
 <?php endif; ?>
 
-<footer class="home-footer"><div class="home-footer-grid"><div><a href="?page=home"><img src="<?= $escape($sitePublicPath) ?>images/starsneakers/logo-star-sneakers.png?v=2" alt="Star Sneakers" loading="lazy"></a><p>L'esprit du basket, la culture sneaker.</p></div><div><h2>Navigation</h2><a href="?page=home">Accueil</a><a href="?page=allCatalog">Catalogue</a><a href="?page=about">À propos</a></div><div><h2>Services</h2><a href="?page=expertiseRequest">Demander une expertise</a><a href="?page=expertiseTracking">Mes expertises</a><a href="?page=messagerie">Messagerie</a></div><div><h2>Informations</h2><a href="?page=contact">Contact</a><a href="?page=legalnotice">Mentions légales</a></div></div><p class="home-copyright">&copy; <?= date('Y') ?> Star Sneakers. Tous droits réservés.</p></footer>
+<footer class="home-footer"><div class="home-footer-grid"><div><a href="<?= $escape(($siteBasePath ?? '') . '/accueil') ?>"><img src="<?= $escape($sitePublicPath) ?>images/starsneakers/logo-star-sneakers.png?v=2" alt="Star Sneakers" loading="lazy"></a><p>L'esprit du basket, la culture sneaker.</p></div><div><h2>Navigation</h2><a href="<?= $escape(($siteBasePath ?? '') . '/accueil') ?>">Accueil</a><a href="<?= $escape(($siteBasePath ?? '') . '/catalogue') ?>">Catalogue</a><a href="<?= $escape(($siteBasePath ?? '') . '/a-propos') ?>">À propos</a></div><div><h2>Services</h2><a href="<?= $escape(($siteBasePath ?? '') . '/demander-expertise') ?>">Demander une expertise</a><a href="<?= $escape(($siteBasePath ?? '') . '/mes-expertises') ?>">Mes expertises</a><a href="<?= $escape(($siteBasePath ?? '') . '/messagerie') ?>">Messagerie</a></div><div><h2>Informations</h2><a href="<?= $escape(($siteBasePath ?? '') . '/contact') ?>">Contact</a><a href="<?= $escape(($siteBasePath ?? '') . '/mentions-legales') ?>">Mentions légales</a></div></div><p class="home-copyright">&copy; <?= date('Y') ?> Star Sneakers. Tous droits réservés.</p></footer>
 <script src="<?= $escape($sitePublicPath) ?>js/messagerie.js?v=1" defer></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 <?php
 $escape = static fn ($value): string => htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-$shopAssetPath = str_ends_with(dirname($_SERVER['SCRIPT_NAME'] ?? ''), '/public') ? '' : 'public/';
+$shopAssetPath = htmlspecialchars(getApplicationBasePath() . '/', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 $productCount = count($products);
 ?>
 <!DOCTYPE html>
@@ -38,8 +38,8 @@ $productCount = count($products);
                         <strong><?= number_format((float) $product['price'], 2, ',', ' ') ?> €</strong>
                     </a>
                     <div class="shop-product-actions">
-                        <form method="post" action="?page=cart"><input type="hidden" name="csrf_token" value="<?= $escape($csrfToken) ?>"><input type="hidden" name="action" value="add"><input type="hidden" name="product_id" value="<?= (int) $product['id'] ?>"><button class="shop-primary" type="submit">Ajouter au panier</button></form>
-                        <form method="post" action="?page=wishlist"><input type="hidden" name="csrf_token" value="<?= $escape($csrfToken) ?>"><input type="hidden" name="action" value="remove"><input type="hidden" name="product_id" value="<?= (int) $product['id'] ?>"><button class="shop-remove" type="submit">Retirer des favoris</button></form>
+                    <form method="post" action="<?= htmlspecialchars(($siteBasePath ?? '') . '/panier', ENT_QUOTES, 'UTF-8') ?>"><input type="hidden" name="csrf_token" value="<?= $escape($csrfToken) ?>"><input type="hidden" name="action" value="add"><input type="hidden" name="product_id" value="<?= (int) $product['id'] ?>"><button class="shop-primary" type="submit">Ajouter au panier</button></form>
+                        <form method="post" action="<?= htmlspecialchars(($siteBasePath ?? '') . '/favoris', ENT_QUOTES, 'UTF-8') ?>"><input type="hidden" name="csrf_token" value="<?= $escape($csrfToken) ?>"><input type="hidden" name="action" value="remove"><input type="hidden" name="product_id" value="<?= (int) $product['id'] ?>"><button class="shop-remove" type="submit">Retirer des favoris</button></form>
                     </div>
                 </article>
             <?php endforeach; ?>

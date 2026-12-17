@@ -3,6 +3,13 @@
 
 <head>
 
+    <?php
+    $homeScriptPath = str_replace('\\', '/', (string) ($_SERVER['SCRIPT_NAME'] ?? '/public/index.php'));
+    $homeScriptDirectory = strrpos($homeScriptPath, '/') === false ? '' : substr($homeScriptPath, 0, strrpos($homeScriptPath, '/'));
+    $homeProjectPath = str_ends_with($homeScriptDirectory, '/public') ? substr($homeScriptDirectory, 0, -7) : $homeScriptDirectory;
+    $homeProjectPath = rtrim($homeProjectPath, '/');
+    ?>
+
     <meta charset="UTF-8">
 
     <meta
@@ -12,9 +19,7 @@
 
     <title>Accueil - Star Sneakers</title>
     <link rel="stylesheet" href="style/style.css?v=2">
-    <?php if (dirname($_SERVER['SCRIPT_NAME']) !== '/'): ?>
-        <link rel="stylesheet" href="style/home.css">
-    <?php endif; ?>
+    <link rel="stylesheet" href="<?= htmlspecialchars($homeProjectPath . '/style/home.css', ENT_QUOTES, 'UTF-8') ?>">
     <script src="js/home-teams.js?v=3" defer></script>
 
 </head>
@@ -83,7 +88,7 @@
                         <strong><?= number_format((float) $product['price'], 2, ',', ' ') ?> €</strong>
                         <?php if ((int) $product['stock'] < 1): ?><small>Indisponible</small><?php endif; ?>
                     </a>
-                    <form class="home-favorite" method="post" action="?page=wishlist">
+                    <form class="home-favorite" method="post" action="<?= htmlspecialchars(($siteBasePath ?? '') . '/favoris', ENT_QUOTES, 'UTF-8') ?>">
                         <input type="hidden" name="csrf_token" value="<?= $homeEscape($csrfToken) ?>">
                         <input type="hidden" name="action" value="<?= $favorite ? 'remove' : 'add' ?>">
                         <input type="hidden" name="product_id" value="<?= (int) $product['id'] ?>">

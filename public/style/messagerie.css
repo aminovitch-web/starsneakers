@@ -96,6 +96,31 @@ body.messagerie-body::before { content: none !important; display: none !importan
 .dialog-error { margin: 0 0 16px; }
 .dialog-actions { display: flex; justify-content: flex-end; gap: 10px; }
 .dialog-cancel { padding: 0 15px; border: 1px solid #48454b; border-radius: 8px; background: transparent; color: #e4e0e6; font: inherit; cursor: pointer; }
+/* Les contrôles de messagerie priment sur les styles généraux du thème. */
+body.messagerie-body .conversation-search-wrap input {
+    height: 100%; padding: 0; border: 0; background: transparent; box-shadow: none;
+}
+body.messagerie-body .conversation-search-wrap:focus-within { border-color: #d7b66b; }
+body.messagerie-body .conversation-search-wrap input:focus { outline: none; }
+body.messagerie-body .conversation-filters button {
+    padding: 7px 9px; border: 1px solid transparent; background: transparent;
+    color: #c7c5ca; font-weight: 600; transform: none;
+}
+body.messagerie-body .conversation-filters button:hover { background: #222027; color: #fff; }
+body.messagerie-body .conversation-filters button.is-active {
+    border-color: rgba(199, 157, 241, .35); background: rgba(122, 76, 158, .22); color: #e3c9ff;
+}
+body.messagerie-body .text-action, body.messagerie-body .close-ticket-button {
+    padding: 4px 0; border: 0; background: transparent; color: #e1c172; transform: none;
+}
+body.messagerie-body .text-action:hover, body.messagerie-body .close-ticket-button:hover {
+    background: transparent; color: #f1d996; text-decoration: underline; transform: none;
+}
+body.messagerie-body .dialog-close, body.messagerie-body .dialog-cancel {
+    border-color: #48454b; background: #1c1b1e; color: #e4e0e6;
+}
+body.messagerie-body .dialog-close { padding: 0; }
+body.messagerie-body .dialog-cancel { padding: 0 15px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 .home-footer { position: relative; z-index: 1; width: 100%; }
 

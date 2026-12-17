@@ -2,13 +2,13 @@ html {
     background: #090909;
 }
 
-body:not(:has(> form[action="?page=login"])):not(:has(> form[action="?page=register"])):not(:has(> form[action="?page=resendVerification"])) {
+body:not(:has(.login-form, .register-form, .resend-verification-form)) {
     position: relative;
     isolation: isolate;
     background: transparent !important;
 }
 
-body:not(:has(> form[action="?page=login"])):not(:has(> form[action="?page=register"])):not(:has(> form[action="?page=resendVerification"]))::before {
+body:not(:has(.login-form, .register-form, .resend-verification-form))::before {
     content: "";
     position: fixed;
     z-index: -1;
@@ -24,7 +24,7 @@ body:not(:has(> form[action="?page=login"])):not(:has(> form[action="?page=regis
 }
 
 @media (max-width: 700px) {
-    body:not(:has(> form[action="?page=login"])):not(:has(> form[action="?page=register"])):not(:has(> form[action="?page=resendVerification"]))::before {
+    body:not(:has(.login-form, .register-form, .resend-verification-form))::before {
         background-position: center, 58% center;
     }
 }

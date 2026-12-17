@@ -54,7 +54,7 @@
             <?php endforeach; ?>
         </div>
 
-        <form class="creator-form" method="post" enctype="multipart/form-data" action="?page=contentcreatorEdit">
+        <form class="creator-form" method="post" enctype="multipart/form-data" action="<?= htmlspecialchars(($siteBasePath ?? '') . '/modifier-produit', ENT_QUOTES, 'UTF-8') ?>">
             <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
             <input type="hidden" name="product_id" value="<?= (int) $selectedProductId ?>">
 
@@ -124,13 +124,13 @@
             <h2 id="delete-title">Supprimer</h2>
             <p>Un produit présent dans une commande ne peut pas être supprimé. La suppression du joueur retire aussi ses produits associés, ses favoris et les lignes de paniers ouverts.</p>
             <div class="delete-forms">
-                <form method="post" action="?page=contentcreatorEdit" onsubmit="return confirm('Supprimer ce produit ? Les lignes de paniers ouverts et favoris associés seront également retirés.');">
+                <form method="post" action="<?= htmlspecialchars(($siteBasePath ?? '') . '/modifier-produit', ENT_QUOTES, 'UTF-8') ?>" onsubmit="return confirm('Supprimer ce produit ? Les lignes de paniers ouverts et favoris associés seront également retirés.');">
                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
                     <input type="hidden" name="product_id" value="<?= (int) $selectedProductId ?>">
                     <input type="hidden" name="action" value="delete_product">
                     <button type="submit">Supprimer ce produit</button>
                 </form>
-                <form method="post" action="?page=contentcreatorEdit" onsubmit="return confirm('Supprimer ce joueur ainsi que tous ses produits associés ? Les lignes de paniers ouverts et favoris liés seront également retirés.');">
+                <form method="post" action="<?= htmlspecialchars(($siteBasePath ?? '') . '/modifier-produit', ENT_QUOTES, 'UTF-8') ?>" onsubmit="return confirm('Supprimer ce joueur ainsi que tous ses produits associés ? Les lignes de paniers ouverts et favoris liés seront également retirés.');">
                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
                     <input type="hidden" name="product_id" value="<?= (int) $selectedProductId ?>">
                     <input type="hidden" name="action" value="delete_player">

@@ -5,7 +5,7 @@ require_once __DIR__ . '/authController.php';
 function handleProfile(PDO $db, array|false|null $user, string $appUrl): void
 {
     if (!$user) {
-        header('Location: ?page=login', true, 303);
+        header('Location: ' . getApplicationBasePath() . '/connexion', true, 303);
         return;
     }
 

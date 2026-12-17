@@ -47,6 +47,90 @@ if (!is_string($page)) {
     exit('Requête invalide.');
 }
 
+$cleanPagePaths = [
+    'home' => '/accueil',
+    'allCatalog' => '/catalogue',
+    'catalog' => '/catalogue-classique',
+    'about' => '/a-propos',
+    'contact' => '/contact',
+    'legalnotice' => '/mentions-legales',
+    'login' => '/connexion',
+    'register' => '/inscription',
+    'verifyEmail' => '/verification-email',
+    'resendVerification' => '/renvoyer-verification',
+    'logout' => '/deconnexion',
+    'profile' => '/mon-compte',
+    'wishlist' => '/favoris',
+    'cart' => '/panier',
+    'commande' => '/mes-commandes',
+    'messagerie' => '/messagerie',
+    'expertiseRequest' => '/demander-expertise',
+    'expertiseTracking' => '/mes-expertises',
+    'expertiseAssignment' => '/expertises/affecter',
+    'expertiseCompletion' => '/expertises/terminer',
+    'expertiseNotification' => '/expertises/notifier',
+    'expertiseCertificate' => '/expertises',
+    'expertiseDownload' => '/expertises',
+    'contentcreator' => '/ajouter-produit',
+    'contentcreatorEdit' => '/modifier-produit',
+    'creatorOrders' => '/valider-commandes',
+    'sneakers' => '/sneakers',
+    'sneakerDetail' => '/sneakers',
+    'players' => '/joueurs',
+    'teams' => '/equipes',
+    'teamPlayers' => '/equipes',
+    'sneakersbyplayer' => '/joueurs',
+    'review' => '/commandes',
+];
+
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET' && isset($cleanPagePaths[$page])) {
+    $cleanPath = $cleanPagePaths[$page];
+    $routeId = filter_var($_GET['id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+    $idPages = ['messagerie', 'sneakerDetail', 'teamPlayers', 'sneakersbyplayer', 'expertiseCertificate', 'expertiseDownload', 'expertiseNotification', 'review'];
+
+    if ($routeId !== false && $routeId !== null) {
+        $cleanPath = match ($page) {
+            'messagerie' => '/messagerie/' . $routeId,
+            'sneakerDetail' => '/sneakers/' . $routeId,
+            'teamPlayers' => '/equipes/' . $routeId . '/joueurs',
+            'sneakersbyplayer' => '/joueurs/' . $routeId . '/sneakers',
+            'expertiseCertificate' => '/expertises/' . $routeId . '/certificat',
+            'expertiseDownload' => '/expertises/' . $routeId . '/certificat/pdf',
+            'expertiseNotification' => '/expertises/' . $routeId . '/notifier',
+            'review' => '/commandes/' . $routeId . '/avis',
+            'commande' => '/commande/' . $routeId,
+            default => $cleanPath,
+        };
+    }
+
+    $scriptPath = str_replace('\\', '/', (string) ($_SERVER['SCRIPT_NAME'] ?? '/public/index.php'));
+    $scriptDirectory = strrpos($scriptPath, '/') === false ? '' : substr($scriptPath, 0, strrpos($scriptPath, '/'));
+    if (str_ends_with($scriptDirectory, '/public')) {
+        $projectBasePath = substr($scriptDirectory, 0, -7);
+    } else {
+        $projectBasePath = $scriptDirectory;
+    }
+    $projectBasePath = rtrim($projectBasePath, '/');
+    if ($projectBasePath === '.') {
+        $projectBasePath = '';
+    }
+    $targetPath = $projectBasePath . $cleanPath;
+    $currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
+    $requestQuery = [];
+    parse_str((string) (parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_QUERY) ?? ''), $requestQuery);
+    $query = $_GET;
+    unset($query['page']);
+    if ($routeId !== false && $routeId !== null && (in_array($page, $idPages, true) || $page === 'commande')) {
+        unset($query['id']);
+    }
+
+    if ($currentPath !== $targetPath || array_key_exists('page', $requestQuery)) {
+        $queryString = http_build_query($query);
+        header('Location: ' . $targetPath . ($queryString === '' ? '' : '?' . $queryString), true, 302);
+        exit;
+    }
+}
+
 
 switch ($page) {
 

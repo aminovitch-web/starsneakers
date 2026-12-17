@@ -21,7 +21,7 @@
         <a class="verification-link" href="?page=login">Retour à la connexion</a>
     <?php else: ?>
         <p>Ton lien est valide. Confirme ton adresse pour activer ton compte.</p>
-        <form method="POST" action="?page=verifyEmail">
+        <form method="POST" action="<?= htmlspecialchars(($siteBasePath ?? '') . '/verification-email', ENT_QUOTES, 'UTF-8') ?>">
             <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
             <input type="hidden" name="token" value="<?= htmlspecialchars($token, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
             <button type="submit">Confirmer mon adresse e-mail</button>

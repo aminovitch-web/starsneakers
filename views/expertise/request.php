@@ -4,9 +4,7 @@
 $escape = static fn ($value): string => htmlspecialchars(
     (string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'
 );
-$requestAssetPath = str_ends_with(dirname($_SERVER['SCRIPT_NAME'] ?? ''), '/public')
-    ? ''
-    : 'public/';
+$requestAssetPath = htmlspecialchars(getApplicationBasePath() . '/', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -30,7 +28,7 @@ $requestAssetPath = str_ends_with(dirname($_SERVER['SCRIPT_NAME'] ?? ''), '/publ
         <section class="request-form-panel" aria-labelledby="request-form-title">
             <h2 id="request-form-title">Votre paire</h2>
             <p class="request-required-note"><span aria-hidden="true">*</span> Champs obligatoires</p>
-            <form method="post" action="?page=expertiseRequest">
+            <form method="post" action="<?= htmlspecialchars(($siteBasePath ?? '') . '/demander-expertise', ENT_QUOTES, 'UTF-8') ?>">
                 <input type="hidden" name="csrf_token" value="<?= $escape($csrfToken) ?>">
                 <div class="request-fields">
                     <p><label for="brand">Marque <span aria-hidden="true">*</span></label><input id="brand" name="brand" type="text" maxlength="100" value="<?= $escape($brand) ?>" placeholder="Ex. Nike, Adidas, Reebok" autocomplete="organization" required></p>

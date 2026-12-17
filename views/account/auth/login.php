@@ -22,7 +22,7 @@
 
 <?php endif; ?>
 
-<form method="POST" action="?page=login">
+<form class="login-form" method="POST" action="<?= htmlspecialchars(($siteBasePath ?? '') . '/connexion', ENT_QUOTES, 'UTF-8') ?>">
 
     <input
         type="hidden"
@@ -57,5 +57,5 @@
 
 <p>
     Vous n'avez pas de compte ?
-    <a href="?page=register">S'inscrire</a>
+    <a href="<?= htmlspecialchars(($siteBasePath ?? '') . '/inscription', ENT_QUOTES, 'UTF-8') ?>">S'inscrire</a>
 </p>

@@ -56,7 +56,7 @@
             <?php endforeach; ?>
         </ul>
         <p class="order-total">Total : <?= number_format($orderTotal, 2, ',', ' ') ?> €</p>
-        <form class="order-form" method="post" action="?page=commande">
+        <form class="order-form" method="post" action="<?= htmlspecialchars(($siteBasePath ?? '') . '/mes-commandes', ENT_QUOTES, 'UTF-8') ?>">
             <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
             <label for="shipping_address">Adresse de livraison</label>
             <textarea id="shipping_address" name="shipping_address" maxlength="255" required></textarea>

@@ -2,7 +2,7 @@
    STARSNEAKERS - PAGE CONNEXION
 ===================================== */
 
-body:has(form[action="?page=login"]) {
+body:has(.login-form) {
     margin: 0;
     background-color: #000000 !important;
     background-image:
@@ -21,7 +21,7 @@ body:has(form[action="?page=login"]) {
    TITRE CONNEXION
 ===================================== */
 
-body:has(form[action="?page=login"]) h1 {
+body:has(.login-form) h1 {
     width: 38%;
     margin-left: 55%;
     margin-top: 150px;
@@ -37,7 +37,7 @@ body:has(form[action="?page=login"]) h1 {
    FORMULAIRE A DROITE
 ===================================== */
 
-form[action="?page=login"] {
+.login-form {
     width: 38%;
     max-width: 500px;
     margin-left: 55%;
@@ -53,7 +53,7 @@ form[action="?page=login"] {
 
 /* Labels */
 
-form[action="?page=login"] label {
+.login-form label {
     color: #ffffff;
     font-size: 15px;
     margin-bottom: 12px;
@@ -61,8 +61,8 @@ form[action="?page=login"] label {
 
 /* Champs de saisie */
 
-form[action="?page=login"] input[type="email"],
-form[action="?page=login"] input[type="password"] {
+.login-form input[type="email"],
+.login-form input[type="password"] {
     width: 100%;
     height: 55px;
 
@@ -83,7 +83,7 @@ form[action="?page=login"] input[type="password"] {
 
 /* Champ sélectionné */
 
-form[action="?page=login"] input:focus {
+.login-form input:focus {
     outline: 2px solid #ffffff;
     outline-offset: 2px;
 }
@@ -92,7 +92,7 @@ form[action="?page=login"] input:focus {
    BOUTON CONNEXION
 ===================================== */
 
-form[action="?page=login"] button {
+.login-form button {
     width: 100%;
     height: 55px;
 
@@ -109,7 +109,7 @@ form[action="?page=login"] button {
     transition: 0.3s ease;
 }
 
-form[action="?page=login"] button:hover {
+.login-form button:hover {
     background-color: #000000;
     color: #ffffff;
 }
@@ -118,7 +118,7 @@ form[action="?page=login"] button:hover {
    LIEN INSCRIPTION
 ===================================== */
 
-form[action="?page=login"] + p {
+.login-form + p {
     width: 38%;
     max-width: 500px;
     margin-left: 55%;
@@ -130,7 +130,7 @@ form[action="?page=login"] + p {
     font-size: 14px;
 }
 
-form[action="?page=login"] + p a {
+.login-form + p a {
     color: #ffffff;
     font-weight: bold;
     text-decoration: underline;
@@ -139,7 +139,7 @@ form[action="?page=login"] + p a {
 
 /* Messages de succès et d'erreur */
 
-body:has(form[action="?page=login"]) h1 ~ p {
+body:has(.login-form) h1 ~ p {
     width: 38%;
     max-width: 500px;
     margin-left: 55%;
@@ -153,20 +153,20 @@ body:has(form[action="?page=login"]) h1 ~ p {
 
 @media (max-width: 768px) {
 
-    body:has(form[action="?page=login"]) h1 {
+    body:has(.login-form) h1 {
         width: 90%;
         margin: 35px auto;
         text-align: center;
         font-size: 32px;
     }
 
-    form[action="?page=login"] {
+    .login-form {
         width: 90%;
         margin: 0 auto;
     }
 
-    form[action="?page=login"] + p,
-    body:has(form[action="?page=login"]) h1 ~ p {
+    .login-form + p,
+    body:has(.login-form) h1 ~ p {
         width: 90%;
         margin: 25px auto;
         text-align: center;
@@ -174,13 +174,13 @@ body:has(form[action="?page=login"]) h1 ~ p {
 }
 
 /* Ajustements de la charte premium partagée, chargés après les règles historiques. */
-body:has(form[action="?page=login"]) h1 {
+body:has(.login-form) h1 {
     width: min(480px, 92%);
     margin: 42px auto 20px;
     color: #f1d996;
     text-align: left;
 }
-body:has(form[action="?page=login"]) form[action="?page=login"] {
+body:has(.login-form) .login-form {
     width: min(480px, 92%);
     margin: 0 auto;
     padding: 28px;
@@ -188,26 +188,26 @@ body:has(form[action="?page=login"]) form[action="?page=login"] {
     border-radius: 14px;
     background: #111111;
 }
-body:has(form[action="?page=login"]) form[action="?page=login"] input[type="email"],
-body:has(form[action="?page=login"]) form[action="?page=login"] input[type="password"] {
+body:has(.login-form) .login-form input[type="email"],
+body:has(.login-form) .login-form input[type="password"] {
     border-color: #404040;
     border-radius: 8px;
     background: #0d0d0d;
 }
-body:has(form[action="?page=login"]) form[action="?page=login"] button {
+body:has(.login-form) .login-form button {
     border: 1px solid #d7b66b;
     border-radius: 8px;
     background: #d7b66b;
     color: #15130d;
 }
-body:has(form[action="?page=login"]) form[action="?page=login"] + p {
+body:has(.login-form) .login-form + p {
     width: min(480px, 92%);
     margin: 20px auto 60px;
 }
-body:has(form[action="?page=login"]) form[action="?page=login"] + p a { color: #f1d996; }
+body:has(.login-form) .login-form + p a { color: #f1d996; }
 
 @media (max-width: 768px) {
-    body:has(form[action="?page=login"]) {
+    body:has(.login-form) {
         background-attachment: scroll, scroll;
         background-position: center, 58% center;
     }

@@ -126,7 +126,7 @@
 
                 <h2>Écrivez-nous</h2>
 
-                <form action="?page=contact" method="POST">
+                <form action="<?= htmlspecialchars(($siteBasePath ?? '') . '/contact', ENT_QUOTES, 'UTF-8') ?>" method="POST">
                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
 
                     <div class="ligne-formulaire">

@@ -88,3 +88,16 @@ function getPublicAppUrl(array $env): string
 
     return $scheme . '://' . $requestHost . $applicationPath;
 }
+
+/** Return the project path prefix for friendly page URLs. */
+function getApplicationBasePath(): string
+{
+    $scriptPath = str_replace('\\', '/', (string) ($_SERVER['SCRIPT_NAME'] ?? '/index.php'));
+    $scriptDirectory = strrpos($scriptPath, '/') === false ? '' : substr($scriptPath, 0, strrpos($scriptPath, '/'));
+
+    if (str_ends_with($scriptDirectory, '/public')) {
+        $scriptDirectory = substr($scriptDirectory, 0, -7);
+    }
+
+    return rtrim($scriptDirectory, '/');
+}

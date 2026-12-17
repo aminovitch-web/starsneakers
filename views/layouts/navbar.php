@@ -2,51 +2,51 @@
 
 $isConnected = isset($_SESSION['user_id']);
 $primaryLinks = [
-    ['Accueil', '?page=home'],
-    ['Catalogue', '?page=allCatalog'],
-    ['À propos', '?page=about'],
-    ['Contact', '?page=contact'],
+    ['Accueil', '/accueil'],
+    ['Catalogue', '/catalogue'],
+    ['À propos', '/a-propos'],
+    ['Contact', '/contact'],
 ];
 $quickLinks = [
-    ['Favoris', '?page=wishlist'],
-    ['Panier', '?page=cart'],
-    [$isConnected ? 'Mon compte' : 'Connexion', $isConnected ? '?page=profile' : '?page=login'],
+    ['Favoris', '/favoris'],
+    ['Panier', '/panier'],
+    [$isConnected ? 'Mon compte' : 'Connexion', $isConnected ? '/mon-compte' : '/connexion'],
 ];
 $serviceLinks = [
-    ['Mes commandes', '?page=commande'],
-    ['Équipes', '?page=teams'],
-    ['Sneakers', '?page=sneakers'],
-    ['Joueurs', '?page=players'],
+    ['Mes commandes', '/mes-commandes'],
+    ['Équipes', '/equipes'],
+    ['Sneakers', '/sneakers'],
+    ['Joueurs', '/joueurs'],
 ];
 
 if (in_array($navigationRole, ['client', 'expert', 'content_creator'], true)) {
-    $serviceLinks[] = ['Messagerie', '?page=messagerie'];
+    $serviceLinks[] = ['Messagerie', '/messagerie'];
 }
 if ($isConnected && $navigationRole === 'client') {
-    $serviceLinks[] = ['Demander une expertise', '?page=expertiseRequest'];
-    $serviceLinks[] = ['Mes expertises', '?page=expertiseTracking'];
+    $serviceLinks[] = ['Demander une expertise', '/demander-expertise'];
+    $serviceLinks[] = ['Mes expertises', '/mes-expertises'];
 } elseif ($isConnected && $navigationRole === 'expert') {
-    $serviceLinks[] = ['Gestion des expertises', '?page=expertiseTracking'];
+    $serviceLinks[] = ['Gestion des expertises', '/gestion-expertises'];
 } elseif ($isConnected && $navigationRole === 'content_creator') {
-    $serviceLinks[] = ['Ajouter un produit', '?page=contentcreator'];
-    $serviceLinks[] = ['Modifier un produit', '?page=contentcreatorEdit'];
-    $serviceLinks[] = ['Valider les commandes', '?page=creatorOrders'];
+    $serviceLinks[] = ['Ajouter un produit', '/ajouter-produit'];
+    $serviceLinks[] = ['Modifier un produit', '/modifier-produit'];
+    $serviceLinks[] = ['Valider les commandes', '/valider-commandes'];
 }
 if (!$isConnected) {
-    $serviceLinks[] = ['Créer un compte', '?page=register'];
+    $serviceLinks[] = ['Créer un compte', '/inscription'];
 }
 
-$renderNavLinks = static function (array $links) use ($sitePublicPath): void {
+$renderNavLinks = static function (array $links) use ($siteBasePath): void {
     foreach ($links as [$label, $href]): ?>
-        <a href="<?= $sitePublicPath . htmlspecialchars($href, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
+        <a href="<?= htmlspecialchars($siteBasePath . $href, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
             <?= htmlspecialchars($label, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>
         </a>
     <?php endforeach;
 };
 
-$renderLogoutForm = static function () use ($sitePublicPath): void {
+$renderLogoutForm = static function () use ($siteBasePath): void {
     if (isset($_SESSION['csrfToken'])): ?>
-        <form method="POST" action="<?= $sitePublicPath ?>?page=logout">
+        <form method="POST" action="<?= htmlspecialchars($siteBasePath . '/deconnexion', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
             <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrfToken'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
             <button type="submit">Se déconnecter</button>
         </form>

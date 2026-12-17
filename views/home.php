@@ -19,7 +19,7 @@
 
     <title>Accueil - Star Sneakers</title>
     <link rel="stylesheet" href="style/style.css?v=2">
-    <link rel="stylesheet" href="<?= htmlspecialchars($homeProjectPath . '/home.css', ENT_QUOTES, 'UTF-8') ?>">
+    <link rel="stylesheet" href="<?= htmlspecialchars($homeProjectPath . '/style/home.css', ENT_QUOTES, 'UTF-8') ?>">
     <script src="js/home-teams.js?v=3" defer></script>
 
 </head>

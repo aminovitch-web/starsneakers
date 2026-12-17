@@ -273,7 +273,7 @@ switch ($page) {
         break;
 
     case 'about':
-        require __DIR__ . '/../views/about.php';
+        require __DIR__ . '/../views/about/about.php';
         break;
 
     case 'contact':
@@ -281,7 +281,7 @@ switch ($page) {
         break;
 
     case 'legalnotice':
-        require __DIR__ . '/../views/mentions-legales.php';
+        require __DIR__ . '/../views/mentions-legales/mentions-legales.php';
         break;
     // ========================================
     // GESTION DES PAGES INEXISTANTES

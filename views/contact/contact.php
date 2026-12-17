@@ -14,7 +14,7 @@
 
 <body class="page-contact">
 
-    <?php require __DIR__ . '/layouts/header.php'; ?>
+    <?php require __DIR__ . '/../layouts/header.php'; ?>
 
     <main class="contact">
 
@@ -276,7 +276,7 @@
 
     </main>
 
-    <?php require __DIR__ . '/layouts/footer.php'; ?>
+    <?php require __DIR__ . '/../layouts/footer.php'; ?>
 
 </body>
 

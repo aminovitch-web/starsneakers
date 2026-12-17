@@ -113,3 +113,61 @@ function getOrderProducts(PDO $db, int $orderId): array
     $stmt->execute(['orderId' => $orderId]);
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
+
+function getPendingOrdersForValidation(PDO $db): array
+{
+    $stmt = $db->query(
+        'SELECT o.id, o.order_number, o.order_date, o.total_amount,
+                o.shipping_address, u.first_name AS customer_first_name,
+                u.last_name AS customer_last_name, u.email AS customer_email,
+                c.quantity, p.name AS product_name, p.price AS product_price
+         FROM orders AS o
+         LEFT JOIN users AS u ON u.id = o.user_id
+         LEFT JOIN carts AS c ON c.order_id = o.id
+         LEFT JOIN products AS p ON p.id = c.product_id
+         WHERE o.status = \'pending\'
+         ORDER BY o.order_date ASC, o.id ASC, c.id ASC'
+    );
+
+    $orders = [];
+    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $orderId = (int) $row['id'];
+        if (!isset($orders[$orderId])) {
+            $customerName = trim(($row['customer_first_name'] ?? '') . ' ' . ($row['customer_last_name'] ?? ''));
+            $orders[$orderId] = [
+                'id' => $orderId,
+                'order_number' => $row['order_number'],
+                'order_date' => $row['order_date'],
+                'total_amount' => $row['total_amount'],
+                'shipping_address' => $row['shipping_address'],
+                'customer_name' => $customerName !== '' ? $customerName : 'Client non identifié',
+                'customer_email' => $row['customer_email'] ?? '',
+                'items' => [],
+            ];
+        }
+
+        if ($row['product_name'] !== null) {
+            $quantity = (int) $row['quantity'];
+            $unitPrice = (float) $row['product_price'];
+            $orders[$orderId]['items'][] = [
+                'name' => $row['product_name'],
+                'quantity' => $quantity,
+                'unit_price' => $unitPrice,
+                'line_total' => $unitPrice * $quantity,
+            ];
+        }
+    }
+
+    return array_values($orders);
+}
+
+function validatePendingOrder(PDO $db, int $orderId): bool
+{
+    $stmt = $db->prepare(
+        'UPDATE orders SET status = \'paid\'
+         WHERE id = :orderId AND status = \'pending\''
+    );
+    $stmt->execute(['orderId' => $orderId]);
+
+    return $stmt->rowCount() === 1;
+}

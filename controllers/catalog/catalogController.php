@@ -3,12 +3,14 @@
 require_once __DIR__ . '/../../models/catalog/sneakerModel.php';
 require_once __DIR__ . '/../../models/catalog/playerModel.php';
 require_once __DIR__ . '/../../models/catalog/teamModel.php';
+require_once __DIR__ . '/../../models/review/reviewModel.php';
 
 function handleHome(PDO $db): void
 {
     $teams = getAllTeams($db);
     $featuredSneakers = getFeaturedSneakers($db, $_SESSION['user_id'] ?? null);
     $featuredPlayers = getPlayersWithAvailableSneakers($db);
+    $customerReviews = getRecentCustomerReviews($db);
     $csrfToken = getCatalogCsrfToken();
     require __DIR__ . '/../../views/home.php';
 }

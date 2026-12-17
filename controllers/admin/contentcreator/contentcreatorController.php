@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../../../models/admin/contentcreator/contentcreatorModel.php';
 require_once __DIR__ . '/../../../models/admin/expertise/expertiseModel.php';
 require_once __DIR__ . '/../../../models/catalog/teamModel.php';
+require_once __DIR__ . '/../../../models/order/orderModel.php';
 
 function contentCreatorFail(int $status, string $message): never
 {
@@ -364,4 +365,44 @@ function handleContentCreatorEdit(PDO $db): void
     }
 
     require __DIR__ . '/../../../views/contentcreator/modifcontentcreator.php';
+}
+
+function handleCreatorOrders(PDO $db): void
+{
+    requireContentCreatorRole($db);
+    $method = $_SERVER['REQUEST_METHOD'] ?? '';
+    if (!in_array($method, ['GET', 'POST'], true)) {
+        header('Allow: GET, POST');
+        contentCreatorFail(405, 'Méthode non autorisée.');
+    }
+
+    $csrfToken = getContentCreatorCsrfToken();
+    $errorMessage = '';
+    $successMessage = ($_GET['validated'] ?? '') === '1' ? 'La commande a été validée.' : '';
+
+    if ($method === 'POST') {
+        if (!validateContentCreatorCsrf($csrfToken)) {
+            contentCreatorFail(403, 'Requête invalide. Recharge la page et réessaie.');
+        }
+
+        $orderId = filter_var($_POST['order_id'] ?? null, FILTER_VALIDATE_INT);
+        if (($_POST['action'] ?? '') !== 'validate' || $orderId === false || $orderId === null || $orderId < 1) {
+            $errorMessage = 'Sélectionne une commande en attente.';
+        } else {
+            try {
+                if (validatePendingOrder($db, $orderId)) {
+                    header('Location: ?page=creatorOrders&validated=1', true, 303);
+                    exit;
+                }
+                $errorMessage = 'Cette commande est introuvable ou a déjà été traitée.';
+            } catch (Throwable $exception) {
+                error_log('Erreur pendant la validation d’une commande.');
+                http_response_code(500);
+                $errorMessage = 'La commande n’a pas pu être validée. Réessaie.';
+            }
+        }
+    }
+
+    $orders = getPendingOrdersForValidation($db);
+    require __DIR__ . '/../../../views/contentcreator/orders.php';
 }

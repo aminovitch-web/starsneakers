@@ -112,6 +112,12 @@ body .home-favorite button { background: #111; border-radius: 50%; }
 .home-discover :focus-visible { outline: 2px solid var(--ss-gold-light); outline-offset: -2px; }
 .home-team:hover span, .home-product-link:hover h3, .home-player:hover strong { text-decoration: underline; }
 .home-reassurance { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; width: min(1200px, 92%); margin: auto; padding: 2rem 0; }.home-reassurance div { display: flex; align-items: center; gap: .7rem; font-size: .9rem; }.home-reassurance span { color: var(--ss-gold); font-size: 1.4rem; }
+.home-review-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.home-review-card { display: flex; flex-direction: column; min-height: 190px; padding: 1.25rem; border: 1px solid var(--ss-line); background: #101010; }
+.home-review-stars { margin: 0 0 .75rem; color: var(--ss-gold-light); letter-spacing: .12em; }
+.home-review-comment { flex: 1; margin: 0; color: var(--ss-text); line-height: 1.65; overflow-wrap: anywhere; }
+.home-review-meta { display: flex; justify-content: space-between; gap: .75rem; margin-top: 1.25rem; color: var(--ss-muted); font-size: .85rem; }
+.home-reviews-empty { color: var(--ss-muted); }
 .home-footer { border-top: 1px solid var(--ss-line); background: #080808; }.home-footer-grid { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 2rem; width: min(1200px, 92%); margin: auto; padding: 3rem 0; }.home-footer img { width: 150px; height: auto; }.home-footer p { color: var(--ss-muted); }.home-footer h2 { margin: 0 0 .8rem; font-size: 1rem; }.home-footer-grid div > a:not(:first-child), .home-footer-grid div:not(:first-child) a { display: block; margin: .5rem 0; color: #dedede; text-decoration: none; }.home-footer a:hover { color: var(--ss-gold-light) !important; }.home-copyright { margin: 0; padding: 1rem 4%; border-top: 1px solid var(--ss-line); text-align: center; font-size: .8rem; }
 @media (max-width: 1100px) {
     .home-teams { --visible: 6; }
@@ -119,12 +125,13 @@ body .home-favorite button { background: #111; border-radius: 50%; }
 @media (max-width: 850px) {
     .home-teams { --visible: 4; }
     .home-product-grid, .home-reassurance, .home-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .home-review-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
     .home-section { margin-block: 32px; }
     .home-section-heading { flex-wrap: wrap; gap: .25rem; }
     .home-teams { --visible: 2; }
-    .home-player-grid, .home-auth { grid-template-columns: 1fr; }
+    .home-player-grid, .home-auth, .home-review-grid { grid-template-columns: 1fr; }
     .home-player { min-height: 280px; }
     .home-footer-grid { gap: 1rem; }
 }

@@ -24,7 +24,7 @@
     $skipSiteStylesheet = true;
     require __DIR__ . '/layouts/header.php';
     ?>
-    <link rel="stylesheet" href="style/home-sections.css?v=4">
+    <link rel="stylesheet" href="style/home-sections.css?v=5">
     <link rel="stylesheet" href="style/home-background.css?v=<?= filemtime(__DIR__ . '/../public/style/home-background.css') ?>">
 
     <section class="hero-accueil" aria-labelledby="titre-accueil">
@@ -107,6 +107,36 @@
             </div>
         </section>
         <section class="home-reassurance" aria-label="Nos services"><div><span aria-hidden="true">&#10022;</span> Expertise des sneakers</div><div><span aria-hidden="true">&#10022;</span> Certificats d'authenticité</div><div><span aria-hidden="true">&#10022;</span> Sneakers de collection</div><div><span aria-hidden="true">&#10022;</span> Service client</div></section>
+        <section class="home-section home-reviews" aria-labelledby="home-reviews-title">
+            <div class="home-section-heading">
+                <div>
+                    <h2 id="home-reviews-title">Les avis de nos clients</h2>
+                    <p>Des retours laissés après une commande validée.</p>
+                </div>
+            </div>
+            <?php if ($customerReviews === []): ?>
+                <p class="home-reviews-empty">Les avis clients apparaîtront ici après validation de leur commande.</p>
+            <?php else: ?>
+                <div class="home-review-grid">
+                    <?php foreach ($customerReviews as $review): ?>
+                        <?php
+                        $reviewRating = (int) $review['rating'];
+                        $reviewTimestamp = strtotime((string) $review['date']);
+                        $reviewDate = $reviewTimestamp === false ? '' : date('Y-m-d', $reviewTimestamp);
+                        $reviewDateLabel = $reviewTimestamp === false ? '' : date('d/m/Y', $reviewTimestamp);
+                        ?>
+                        <article class="home-review-card">
+                            <p class="home-review-stars" aria-label="Note <?= $reviewRating ?> sur 5" title="Note <?= $reviewRating ?> sur 5"><?= str_repeat('★', $reviewRating) . str_repeat('☆', 5 - $reviewRating) ?></p>
+                            <p class="home-review-comment"><?= nl2br($homeEscape($review['comment']), false) ?></p>
+                            <footer class="home-review-meta">
+                                <span>Client vérifié</span>
+                                <?php if ($reviewDate !== ''): ?><time datetime="<?= $homeEscape($reviewDate) ?>"><?= $homeEscape($reviewDateLabel) ?></time><?php endif; ?>
+                            </footer>
+                        </article>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
+        </section>
     </main>
     <footer class="home-footer"><div class="home-footer-grid"><div><a href="?page=home"><img src="images/starsneakers/logo-star-sneakers.png?v=2" alt="Star Sneakers" loading="lazy"></a><p>L'esprit du basket, la culture sneaker.</p></div><div><h2>Navigation</h2><a href="?page=home">Accueil</a><a href="?page=allCatalog">Catalogue</a><a href="?page=about">À propos</a></div><div><h2>Services</h2><a href="?page=expertiseRequest">Demander une expertise</a><a href="?page=expertiseTracking">Mes expertises</a><a href="?page=messagerie">Messagerie</a></div><div><h2>Informations</h2><a href="?page=contact">Contact</a><a href="?page=legalnotice">Mentions légales</a></div></div><p class="home-copyright">&copy; <?= date('Y') ?> Star Sneakers. Tous droits réservés.</p></footer>
 

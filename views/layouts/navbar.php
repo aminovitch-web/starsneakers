@@ -30,6 +30,7 @@ if ($isConnected && $navigationRole === 'client') {
 } elseif ($isConnected && $navigationRole === 'content_creator') {
     $serviceLinks[] = ['Ajouter un produit', '?page=contentcreator'];
     $serviceLinks[] = ['Modifier un produit', '?page=contentcreatorEdit'];
+    $serviceLinks[] = ['Valider les commandes', '?page=creatorOrders'];
 }
 if (!$isConnected) {
     $serviceLinks[] = ['Créer un compte', '?page=register'];

@@ -22,7 +22,7 @@
     <?php endif; ?>
 
     <?php if ($order === null): ?>
-        <p class="review-message">Cette commande n’existe pas, ne t’appartient pas ou son statut ne permet pas encore de laisser un avis.</p>
+        <p class="review-message">Cette commande n’existe pas, ne t’appartient pas ou n’a pas encore été validée.</p>
     <?php else: ?>
         <p class="review-order">Commande <strong><?= htmlspecialchars($order['order_number'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></strong></p>
 

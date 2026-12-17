@@ -30,7 +30,7 @@ function handleReview(PDO $db): void
             $error = 'Le formulaire a expiré. Rechargez la page et réessayez.';
         } elseif ($order === null) {
             http_response_code(404);
-            $error = 'Commande introuvable, non payée ou non accessible.';
+            $error = 'Commande introuvable, non validée ou non accessible.';
         } elseif ($review !== null && $review['rating'] !== null) {
             $error = 'Un avis a déjà été laissé pour cette commande.';
         } else {

@@ -14,7 +14,7 @@
 
 <body class="page-mentions">
 
-    <?php require __DIR__ . '/layouts/header.php'; ?>
+    <?php require __DIR__ . '/../layouts/header.php'; ?>
 
     <main class="mentions-legales">
 
@@ -260,7 +260,7 @@
 
     </main>
 
-    <?php require __DIR__ . '/layouts/footer.php'; ?>
+    <?php require __DIR__ . '/../layouts/footer.php'; ?>
 
 </body>
 

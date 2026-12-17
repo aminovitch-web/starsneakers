@@ -44,7 +44,7 @@ main * {
     border: 1px solid #c5a46d;
     background-image:
         linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
-        url("public/images/playersteam/Collection de baskets premium sous projecteurs.png");
+        url("../images/playersteam/Collection de baskets premium sous projecteurs.png");
     background-size: cover;
     background-position: center;
     text-align: center;

@@ -13,7 +13,7 @@
     <title>Accueil - Star Sneakers</title>
     <link rel="stylesheet" href="style/style.css?v=2">
     <?php if (dirname($_SERVER['SCRIPT_NAME']) !== '/'): ?>
-        <link rel="stylesheet" href="../home.css">
+        <link rel="stylesheet" href="style/home.css">
     <?php endif; ?>
     <script src="js/home-teams.js?v=3" defer></script>
 

@@ -191,7 +191,7 @@ function handleContact(PDO $db): void
         }
     }
 
-    require __DIR__ . '/../../views/contact.php';
+    require __DIR__ . '/../../views/contact/contact.php';
 }
 
 function sendMessagingReplyNotification(PDO $db, int $replyId, string $appUrl): bool

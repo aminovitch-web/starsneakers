@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Star Sneakers — Remplissage démo",
+  "version": "1.0.0",
+  "description": "Remplit le formulaire d’ajout avec les joueurs et visuels fictifs de la présentation.",
+  "permissions": ["menus", "activeTab"],
+  "host_permissions": [
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ],
+      "js": ["content.js"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["images/*.png"],
+      "matches": [
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ]
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "starsneakers-demo-autofill@example.local",
+      "strict_min_version": "109.0"
+    }
+  }
+}

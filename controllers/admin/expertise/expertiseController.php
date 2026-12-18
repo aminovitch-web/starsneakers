@@ -252,7 +252,10 @@ function handleExpertiseAssignment(PDO $db): void
     }
 
     if (!$isAssigned) {
-        expertiseFail(409, 'Cette demande n’est plus disponible.');
+        expertiseRedirect(
+            'expertiseTracking',
+            'Cette demande n’est plus disponible ou son demandeur n’est plus un client vérifié. La liste a été actualisée.'
+        );
     }
 
     expertiseRedirect('expertiseTracking', 'La demande vous a été attribuée.');

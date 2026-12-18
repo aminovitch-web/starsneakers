@@ -59,6 +59,15 @@ function getPendingExpertises(PDO $db): array
               AND NOT EXISTS (
                   SELECT 1 FROM assess a WHERE a.expertise_id = e.id
               )
+              AND EXISTS (
+                  SELECT 1
+                  FROM `request` req
+                  INNER JOIN users c ON c.id = req.user_id
+                  INNER JOIN roles cr ON cr.id = c.role_id
+                  WHERE req.expertise_id = e.id
+                    AND cr.name = 'client'
+                    AND c.email_verification_date IS NOT NULL
+              )
             ORDER BY e.id DESC";
 
     return $db->query($sql)->fetchAll(PDO::FETCH_ASSOC);
